@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Synthetic Biology · Research Forge — Protein &amp; Biotech</title>
   <meta name="description" content="Protein science and biotechnology: structure prediction, protein language models, protein design, docking and drug discovery, genomics, molecular dynamics, synthetic biology, single-cell analysis and lab automation.">
-  <link rel="canonical" href="/">
+  <meta name="color-scheme" content="light dark">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&display=swap">
@@ -17,23 +17,52 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="bar">
-  <div class="w barin">
-    <a class="brand" href="/"><img class="mark" src="/assets/mark.svg" alt="" width="26" height="26"><span>Research Forge — Protein &amp; Biotech</span></a>
-    <nav class="nav" aria-label="Primary">
+<header class="mh">
+  <div class="w">
+    <a class="brand" href="/" aria-label="Research Forge — Protein &amp; Biotech home">
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8"/><path d="M7.5 21.5l5.4-5.8 4.2 3.7 6.9-8" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="11.4" r="2.4"/></svg>
+      <span>Research Forge — Protein &amp; Biotech</span>
+    </a>
+    <nav class="pn" aria-label="Site">
       <a href="/papers/">Papers</a><a href="/topics/">Topics</a><a href="/radar/">Radar</a><a href="/prototypes/">Prototypes</a><a href="/library/">Library</a><a href="/issues/">Weekly Letter</a><a href="/about/">About</a>
     </nav>
-    <div class="bar-actions">
-      <a class="pill" href="/llms.txt" title="Site index for AI agents">llms.txt</a>
-      <a class="pill" href="/api/v1/index.json" title="JSON API">API</a>
-    </div>
+    <button class="sbtn js-only" id="openSearch" type="button" aria-label="Search (press /)">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+      <span>Search</span><kbd>/</kbd>
+    </button>
+    <button class="icon js-only" id="themeToggle" type="button" aria-label="Toggle dark theme" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3.8a8.2 8.2 0 0 1 0 16.4z" fill="currentColor"/></svg>
+    </button>
+    <a class="btn pri subtop" href="/llms.txt">For AI</a>
+    <details class="mnu">
+      <summary class="icon" aria-label="Menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </summary>
+      <nav aria-label="Menu">
+        <a href="/papers/">Papers</a><a href="/topics/">Topics</a><a href="/radar/">Radar</a><a href="/prototypes/">Prototypes</a><a href="/library/">Library</a><a href="/issues/">Weekly Letter</a><a href="/about/">About</a>
+        <a href="/llms.txt">llms.txt</a><a href="/api/v1/index.json">JSON API</a><a href="/feed.xml">RSS</a>
+      </nav>
+    </details>
   </div>
 </header>
+
+<dialog class="pal" id="searchDialog" aria-label="Search this site">
+  <div class="pal-box">
+    <div class="pal-head">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+      <input id="searchInput" type="search" placeholder="Search papers, topics, prototypes…" autocomplete="off" aria-label="Search papers, topics and prototypes">
+      <button class="icon" id="closeSearch" type="button" aria-label="Close search">✕</button>
+    </div>
+    <div class="pal-results" id="searchResults"><p class="pal-hint">Type to search the library. Press <kbd>Esc</kbd> to close.</p></div>
+    <div class="pal-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span></div>
+  </div>
+</dialog>
+
 <main id="main">
 
-<section class="mast w tight">
-  <nav class="crumbs"><a href="/">Home</a> / <a href="/topics/">Topics</a> / Synthetic Biology</nav>
-  <div class="kicker">2 papers</div>
+<section class="mast tight w">
+  <nav class="crumbs"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/topics/">Topics</a><span aria-hidden="true">/</span><span>Synthetic Biology</span></nav>
+  <p class="kicker"><i></i>synthetic-biology<span>2 papers</span></p>
   <h1>Synthetic Biology</h1>
   <p class="dek">Gene circuits, metabolic engineering, cell-free systems.</p>
 </section>
@@ -42,15 +71,23 @@
   <ol class="plist">
     
     <li class="pr">
-      <div class="pr-d"><span class="rank">8</span><span class="dot">·</span><span class="src src-arxiv">arxiv</span><span class="dot">·</span><span>2023-12-03</span><span class="dot">·</span><span>0 citations</span></div>
-      <h3><a href="/papers/2312-01272/">Multiscale Topology in Interactomic Network: From Transcriptome to Antiaddiction Drug Repurposing</a></h3>
-      <p class="dek2">Through rigorous literature validation, pathway analysis, and data-availability scrutiny, we identified three pivotal molecular targets, mTOR, mGluR5, and NMDAR, for drug repurposing from DrugBank.</p>
+      <div class="pr-d"><span class="rank">8</span><span>2023-12-03</span><span class="src src-arxiv">arxiv</span></div>
+      <div>
+        <h3><a href="/papers/2312-01272/">Multiscale Topology in Interactomic Network: From Transcriptome to Antiaddiction Drug Repurposing</a></h3>
+        <p class="dek2">Through rigorous literature validation, pathway analysis, and data-availability scrutiny, we identified three pivotal molecular targets, mTOR, mGluR5, and NMDAR, for drug repurposing from DrugBank.</p>
+        <div class="pm"><span>Hongyan Du, Guo-Wei Wei, Tingjun Hou</span><a class="topic" href="/topics/docking-drug-discovery/">Docking &amp; Drug Discovery</a></div>
+      </div>
+      <div class="pr-n"><span>0.078</span><small>score</small><span class="cites">0 cites</span></div>
     </li>
     
     <li class="pr">
-      <div class="pr-d"><span class="rank">20</span><span class="dot">·</span><span class="src src-arxiv">arxiv</span><span class="dot">·</span><span>2025-12-28</span><span class="dot">·</span><span>0 citations</span></div>
-      <h3><a href="/papers/2512-22820/">Epigenetic state encodes locus-specific chromatin mechanics</a></h3>
-      <p class="dek2">Pull-release simulations further predict a time-dependent susceptibility: H3K27ac-rich loci deform more under sustained forcing yet can resist brief, large impulses.</p>
+      <div class="pr-d"><span class="rank">20</span><span>2025-12-28</span><span class="src src-arxiv">arxiv</span></div>
+      <div>
+        <h3><a href="/papers/2512-22820/">Epigenetic state encodes locus-specific chromatin mechanics</a></h3>
+        <p class="dek2">Pull-release simulations further predict a time-dependent susceptibility: H3K27ac-rich loci deform more under sustained forcing yet can resist brief, large impulses.</p>
+        <div class="pm"><span>Guang Shi, D. Thirumalai</span><a class="topic" href="/topics/molecular-dynamics/">Molecular Dynamics</a></div>
+      </div>
+      <div class="pr-n"><span>0.029</span><small>score</small><span class="cites">0 cites</span></div>
     </li>
     
   </ol>
@@ -58,20 +95,29 @@
 </section>
 
 </main>
+
 <footer class="foot">
-  <div class="w footin">
-    <div>
-      <strong>Research Forge — Protein &amp; Biotech</strong>
-      <p>Protein science and biotechnology: structure prediction, protein language models, protein design, docking and drug discovery, genomics, molecular dynamics, synthetic biology, single-cell analysis and lab automation.</p>
-      <p class="muted">Week 2026-W52 · 22 papers · 9 topics · 5 prototypes · 3 repos</p>
+  <div class="w">
+    <div class="foot-main">
+      <div>
+        <a class="brand" href="/">
+          <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8"/><path d="M7.5 21.5l5.4-5.8 4.2 3.7 6.9-8" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="11.4" r="2.4"/></svg>
+          <span>Research Forge — Protein &amp; Biotech</span>
+        </a>
+        <p>Protein science and biotechnology: structure prediction, protein language models, protein design, docking and drug discovery, genomics, molecular dynamics, synthetic biology, single-cell analysis and lab automation.</p>
+        <p class="muted">Week 2026-W52 · 22 papers · 9 topics · 5 prototypes · 3 repos</p>
+      </div>
+      <div class="foot-cols">
+        <div><h4>Browse</h4><a href="/papers/">Papers</a><a href="/topics/">Topics</a><a href="/radar/">Code Radar</a><a href="/prototypes/">Prototypes</a></div>
+        <div><h4>Library</h4><a href="/library/">Datasets &amp; tools</a><a href="/issues/">Weekly Letter</a><a href="/about/">About</a></div>
+        <div><h4>For machines</h4><a href="/llms.txt">llms.txt</a><a href="/llms-full.txt">llms-full.txt</a><a href="/api/v1/index.json">JSON API</a><a href="/feed.xml">RSS</a><a href="/sitemap.xml">Sitemap</a></div>
+      </div>
     </div>
-    <div class="footlinks">
-      <a href="/papers/">Papers</a><a href="/topics/">Topics</a><a href="/radar/">Radar</a>
-      <a href="/prototypes/">Prototypes</a><a href="/library/">Library</a><a href="/issues/">Weekly Letter</a>
-      <a href="/llms.txt">llms.txt</a><a href="/api/v1/index.json">API</a><a href="/feed.xml">RSS</a>
+    <div class="fineprint">
+      <span>Metadata and abstracts only; originals are linked and no PDFs are redistributed. Summaries are original pipeline wording. Every page has a Markdown twin: append <code>index.md</code> to any route.</span>
+      <span>Generated by research-forge · config-driven · deterministic mock LLM · $0</span>
     </div>
   </div>
-  <div class="w fineprint">Metadata and abstracts are stored with links to originals; no PDFs are redistributed. Summaries are original pipeline wording. Generated by research-forge.</div>
 </footer>
 <script src="/assets/site.js" defer></script>
 </body>

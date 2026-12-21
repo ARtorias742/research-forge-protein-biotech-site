@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Research Forge — Protein &amp; Biotech</title>
   <meta name="description" content="Protein science and biotechnology: structure prediction, protein language models, protein design, docking and drug discovery, genomics, molecular dynamics, synthetic biology, single-cell analysis and lab automation.">
-  <link rel="canonical" href="/">
+  <meta name="color-scheme" content="light dark">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&display=swap">
@@ -17,22 +17,50 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="bar">
-  <div class="w barin">
-    <a class="brand" href="/"><img class="mark" src="/assets/mark.svg" alt="" width="26" height="26"><span>Research Forge — Protein &amp; Biotech</span></a>
-    <nav class="nav" aria-label="Primary">
-      <a href="/papers/">Papers</a><a href="/topics/">Topics</a><a href="/radar/" class="on">Radar</a><a href="/prototypes/">Prototypes</a><a href="/library/">Library</a><a href="/issues/">Weekly Letter</a><a href="/about/">About</a>
+<header class="mh">
+  <div class="w">
+    <a class="brand" href="/" aria-label="Research Forge — Protein &amp; Biotech home">
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8"/><path d="M7.5 21.5l5.4-5.8 4.2 3.7 6.9-8" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="11.4" r="2.4"/></svg>
+      <span>Research Forge — Protein &amp; Biotech</span>
+    </a>
+    <nav class="pn" aria-label="Site">
+      <a href="/papers/">Papers</a><a href="/topics/">Topics</a><a href="/radar/" aria-current="page">Radar</a><a href="/prototypes/">Prototypes</a><a href="/library/">Library</a><a href="/issues/">Weekly Letter</a><a href="/about/">About</a>
     </nav>
-    <div class="bar-actions">
-      <a class="pill" href="/llms.txt" title="Site index for AI agents">llms.txt</a>
-      <a class="pill" href="/api/v1/index.json" title="JSON API">API</a>
-    </div>
+    <button class="sbtn js-only" id="openSearch" type="button" aria-label="Search (press /)">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+      <span>Search</span><kbd>/</kbd>
+    </button>
+    <button class="icon js-only" id="themeToggle" type="button" aria-label="Toggle dark theme" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3.8a8.2 8.2 0 0 1 0 16.4z" fill="currentColor"/></svg>
+    </button>
+    <a class="btn pri subtop" href="/llms.txt">For AI</a>
+    <details class="mnu">
+      <summary class="icon" aria-label="Menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </summary>
+      <nav aria-label="Menu">
+        <a href="/papers/">Papers</a><a href="/topics/">Topics</a><a href="/radar/">Radar</a><a href="/prototypes/">Prototypes</a><a href="/library/">Library</a><a href="/issues/">Weekly Letter</a><a href="/about/">About</a>
+        <a href="/llms.txt">llms.txt</a><a href="/api/v1/index.json">JSON API</a><a href="/feed.xml">RSS</a>
+      </nav>
+    </details>
   </div>
 </header>
+
+<dialog class="pal" id="searchDialog" aria-label="Search this site">
+  <div class="pal-box">
+    <div class="pal-head">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+      <input id="searchInput" type="search" placeholder="Search papers, topics, prototypes…" autocomplete="off" aria-label="Search papers, topics and prototypes">
+      <button class="icon" id="closeSearch" type="button" aria-label="Close search">✕</button>
+    </div>
+    <div class="pal-results" id="searchResults"><p class="pal-hint">Type to search the library. Press <kbd>Esc</kbd> to close.</p></div>
+    <div class="pal-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span></div>
+  </div>
+</dialog>
+
 <main id="main">
-<section class="mast w tight">
-  <nav class="crumbs"><a href="/">Home</a> / Radar</nav>
-  <div class="kicker">Repository radar</div>
+<section class="mast w">
+  <p class="kicker"><i></i>Repository radar<span>3 repos</span></p>
   <h1>Code Radar</h1>
   <p class="dek">Public repositories linked from screened papers and buildability analysis. We link to originals and never mirror code.</p>
 </section>
@@ -45,22 +73,22 @@
       <tr>
         <td><a href="https://github.com/instadeepai/metalic" rel="noopener"><code>instadeepai/metalic</code> ↗</a></td>
         <td><a href="/papers/2410-08355/">Metalic: Meta-Learning In-Context with Protein Language Models</a></td>
-        <td>Protein Language Models</td>
-        <td class="small muted">Code linked from Metalic: Meta-Learning In-Context with Protein Language Models</td>
+        <td><span class="tag">Protein Language Models</span></td>
+        <td style="font-size:12.5px;color:var(--muted)">Code linked from Metalic: Meta-Learning In-Context with Protein Language Models</td>
       </tr>
       
       <tr>
         <td><a href="https://github.com/SinaTabakhi/MAGNET" rel="noopener"><code>SinaTabakhi/MAGNET</code> ↗</a></td>
         <td><a href="/papers/2506-22901/">Missing-Modality-Aware Graph Neural Network for Cancer Classification</a></td>
-        <td>Structure Prediction</td>
-        <td class="small muted">Code linked from Missing-Modality-Aware Graph Neural Network for Cancer Classification</td>
+        <td><span class="tag">Structure Prediction</span></td>
+        <td style="font-size:12.5px;color:var(--muted)">Code linked from Missing-Modality-Aware Graph Neural Network for Cancer Classification</td>
       </tr>
       
       <tr>
         <td><a href="https://github.com/DeepGraphLearning/esm-s" rel="noopener"><code>DeepGraphLearning/esm-s</code> ↗</a></td>
         <td><a href="/papers/2402-05856/">Structure-Informed Protein Language Model</a></td>
-        <td>Protein Language Models</td>
-        <td class="small muted">Code linked from Structure-Informed Protein Language Model</td>
+        <td><span class="tag">Protein Language Models</span></td>
+        <td style="font-size:12.5px;color:var(--muted)">Code linked from Structure-Informed Protein Language Model</td>
       </tr>
       
     </tbody>
@@ -69,20 +97,29 @@
 </section>
 
 </main>
+
 <footer class="foot">
-  <div class="w footin">
-    <div>
-      <strong>Research Forge — Protein &amp; Biotech</strong>
-      <p>Protein science and biotechnology: structure prediction, protein language models, protein design, docking and drug discovery, genomics, molecular dynamics, synthetic biology, single-cell analysis and lab automation.</p>
-      <p class="muted">Week 2026-W52 · 22 papers · 9 topics · 5 prototypes · 3 repos</p>
+  <div class="w">
+    <div class="foot-main">
+      <div>
+        <a class="brand" href="/">
+          <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8"/><path d="M7.5 21.5l5.4-5.8 4.2 3.7 6.9-8" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="11.4" r="2.4"/></svg>
+          <span>Research Forge — Protein &amp; Biotech</span>
+        </a>
+        <p>Protein science and biotechnology: structure prediction, protein language models, protein design, docking and drug discovery, genomics, molecular dynamics, synthetic biology, single-cell analysis and lab automation.</p>
+        <p class="muted">Week 2026-W52 · 22 papers · 9 topics · 5 prototypes · 3 repos</p>
+      </div>
+      <div class="foot-cols">
+        <div><h4>Browse</h4><a href="/papers/">Papers</a><a href="/topics/">Topics</a><a href="/radar/">Code Radar</a><a href="/prototypes/">Prototypes</a></div>
+        <div><h4>Library</h4><a href="/library/">Datasets &amp; tools</a><a href="/issues/">Weekly Letter</a><a href="/about/">About</a></div>
+        <div><h4>For machines</h4><a href="/llms.txt">llms.txt</a><a href="/llms-full.txt">llms-full.txt</a><a href="/api/v1/index.json">JSON API</a><a href="/feed.xml">RSS</a><a href="/sitemap.xml">Sitemap</a></div>
+      </div>
     </div>
-    <div class="footlinks">
-      <a href="/papers/">Papers</a><a href="/topics/">Topics</a><a href="/radar/">Radar</a>
-      <a href="/prototypes/">Prototypes</a><a href="/library/">Library</a><a href="/issues/">Weekly Letter</a>
-      <a href="/llms.txt">llms.txt</a><a href="/api/v1/index.json">API</a><a href="/feed.xml">RSS</a>
+    <div class="fineprint">
+      <span>Metadata and abstracts only; originals are linked and no PDFs are redistributed. Summaries are original pipeline wording. Every page has a Markdown twin: append <code>index.md</code> to any route.</span>
+      <span>Generated by research-forge · config-driven · deterministic mock LLM · $0</span>
     </div>
   </div>
-  <div class="w fineprint">Metadata and abstracts are stored with links to originals; no PDFs are redistributed. Summaries are original pipeline wording. Generated by research-forge.</div>
 </footer>
 <script src="/assets/site.js" defer></script>
 </body>

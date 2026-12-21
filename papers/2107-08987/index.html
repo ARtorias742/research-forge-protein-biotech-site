@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Analysis of training and seed bias in small molecules generated with a conditional graph-based variational autoencoder -- Insights for practical AI-driven molecule generation · Research Forge — Protein &amp; Biotech</title>
   <meta name="description" content="Analysis of training and seed bias in small molecules generated with a conditional graph-based variational autoencoder -- Insights for practical AI-driven molecule generation — The application of deep learning to generative molecule design has shown early promise for accelerating lead series development. However, questions remain conc…">
-  <link rel="canonical" href="/">
+  <meta name="color-scheme" content="light dark">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&display=swap">
@@ -17,49 +17,77 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="bar">
-  <div class="w barin">
-    <a class="brand" href="/"><img class="mark" src="/assets/mark.svg" alt="" width="26" height="26"><span>Research Forge — Protein &amp; Biotech</span></a>
-    <nav class="nav" aria-label="Primary">
+<header class="mh">
+  <div class="w">
+    <a class="brand" href="/" aria-label="Research Forge — Protein &amp; Biotech home">
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8"/><path d="M7.5 21.5l5.4-5.8 4.2 3.7 6.9-8" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="11.4" r="2.4"/></svg>
+      <span>Research Forge — Protein &amp; Biotech</span>
+    </a>
+    <nav class="pn" aria-label="Site">
       <a href="/papers/">Papers</a><a href="/topics/">Topics</a><a href="/radar/">Radar</a><a href="/prototypes/">Prototypes</a><a href="/library/">Library</a><a href="/issues/">Weekly Letter</a><a href="/about/">About</a>
     </nav>
-    <div class="bar-actions">
-      <a class="pill" href="/llms.txt" title="Site index for AI agents">llms.txt</a>
-      <a class="pill" href="/api/v1/index.json" title="JSON API">API</a>
-    </div>
+    <button class="sbtn js-only" id="openSearch" type="button" aria-label="Search (press /)">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+      <span>Search</span><kbd>/</kbd>
+    </button>
+    <button class="icon js-only" id="themeToggle" type="button" aria-label="Toggle dark theme" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3.8a8.2 8.2 0 0 1 0 16.4z" fill="currentColor"/></svg>
+    </button>
+    <a class="btn pri subtop" href="/llms.txt">For AI</a>
+    <details class="mnu">
+      <summary class="icon" aria-label="Menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </summary>
+      <nav aria-label="Menu">
+        <a href="/papers/">Papers</a><a href="/topics/">Topics</a><a href="/radar/">Radar</a><a href="/prototypes/">Prototypes</a><a href="/library/">Library</a><a href="/issues/">Weekly Letter</a><a href="/about/">About</a>
+        <a href="/llms.txt">llms.txt</a><a href="/api/v1/index.json">JSON API</a><a href="/feed.xml">RSS</a>
+      </nav>
+    </details>
   </div>
 </header>
+
+<dialog class="pal" id="searchDialog" aria-label="Search this site">
+  <div class="pal-box">
+    <div class="pal-head">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+      <input id="searchInput" type="search" placeholder="Search papers, topics, prototypes…" autocomplete="off" aria-label="Search papers, topics and prototypes">
+      <button class="icon" id="closeSearch" type="button" aria-label="Close search">✕</button>
+    </div>
+    <div class="pal-results" id="searchResults"><p class="pal-hint">Type to search the library. Press <kbd>Esc</kbd> to close.</p></div>
+    <div class="pal-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span></div>
+  </div>
+</dialog>
+
 <main id="main">
 
-<section class="mast w tight">
-  <nav class="crumbs"><a href="/">Home</a> / <a href="/papers/">Papers</a> / arxiv:2107.08987</nav>
-  <div class="kicker"><a href="/topics/docking-drug-discovery/">Docking &amp; Drug Discovery</a> · Rank #17</div>
+<section class="mast pmast w">
+  <nav class="crumbs"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/papers/">Papers</a><span aria-hidden="true">/</span><span>2107.08987</span></nav>
+  <p class="kicker"><span class="vtag" data-v="arxiv">arxiv</span><a href="/topics/docking-drug-discovery/">Docking &amp; Drug Discovery</a><span>Rank #17</span></p>
   <h1>Analysis of training and seed bias in small molecules generated with a conditional graph-based variational autoencoder -- Insights for practical AI-driven molecule generation</h1>
+  <p class="dek">Leveraging a massive, labeled dataset corresponding to the dopamine D2 receptor, our graph-based generative model is shown to excel in producing desired conditioned activities and favorable unconditioned physical properties in ge…</p>
   <p class="authors">Seung-gu Kang, Joseph A. Morrone, Jeffrey K. Weber, Wendy D. Cornell</p>
-  <div class="mast-meta">
-    <span>Released <b>2021-07-19</b></span>
-    <span>Citations <b>0</b></span>
-    <span>Influential <b>0</b></span>
-    <span>Score <b>0.0409</b></span>
+  <div class="mast-foot">
+    <div class="kit">
+      <a class="btn pri" href="https://arxiv.org/abs/2107.08987v3" rel="noopener">Read the paper ↗</a>
+      <a class="btn" href="https://arxiv.org/pdf/2107.08987v3" rel="noopener">PDF ↗</a>
+      <a class="btn" href="/papers/2107-08987/index.md">View as Markdown</a>
+      <a class="btn" href="/llms.txt">Site index for AI</a>
+    </div>
   </div>
-  <div class="actions">
-    <a class="btn pri" href="https://arxiv.org/abs/2107.08987v3" rel="noopener">Read the paper ↗</a>
-    <a class="btn" href="https://arxiv.org/pdf/2107.08987v3" rel="noopener">PDF ↗</a>
-    <a class="btn" href="/papers/2107-08987/index.md">View as Markdown</a>
-    <a class="btn" href="/llms.txt">Site index for AI</a>
-  </div>
+  <p class="receipt">Featured in week 2026-W52 · rank #17 · score 0.0409 · 0 citations · 0 influential</p>
 </section>
-<section class="w grid2">
+
+<div class="w twocol">
   <div>
     <article class="prose">
-      <h2>Abstract</h2>
-      <p>The application of deep learning to generative molecule design has shown early promise for accelerating lead series development. However, questions remain concerning how factors like training, dataset, and seed bias impact the technology&#39;s utility to medicine and computational chemists. In this work, we analyze the impact of seed and training bias on the output of an activity-conditioned graph-based variational autoencoder (VAE). Leveraging a massive, labeled dataset corresponding to the dopamine D2 receptor, our graph-based generative model is shown to excel in producing desired conditioned activities and favorable unconditioned physical properties in generated molecules. We implement an activity swapping method that allows for the activation, deactivation, or retention of activity of molecular seeds, and we apply independent deep learning classifiers to verify the generative results. Overall, we uncover relationships between noise, molecular seeds, and training set selection across a range of latent-space sampling procedures, providing important insights for practical AI-driven molecule generation.</p>
+      <h2 id="abstract">Abstract</h2>
+      <p class="abstract">The application of deep learning to generative molecule design has shown early promise for accelerating lead series development. However, questions remain concerning how factors like training, dataset, and seed bias impact the technology&#39;s utility to medicine and computational chemists. In this work, we analyze the impact of seed and training bias on the output of an activity-conditioned graph-based variational autoencoder (VAE). Leveraging a massive, labeled dataset corresponding to the dopamine D2 receptor, our graph-based generative model is shown to excel in producing desired conditioned activities and favorable unconditioned physical properties in generated molecules. We implement an activity swapping method that allows for the activation, deactivation, or retention of activity of molecular seeds, and we apply independent deep learning classifiers to verify the generative results. Overall, we uncover relationships between noise, molecular seeds, and training set selection across a range of latent-space sampling procedures, providing important insights for practical AI-driven molecule generation.</p>
       
 
       
       
       <h2>Structured summary</h2>
-      <div class="warnbox">Generated by the pipeline from the abstract with model <code>mock-summarizer-v1</code> (confidence 0.708). Original wording; every key number links to its source. <strong>1 claim(s) flagged for weak support.</strong></div>
+      <div class="warnbox">Generated by the pipeline from the abstract with model <code>mock-summarizer-v1</code> · confidence 0.708 · original wording · every key number carries a source link. <strong>1 claim(s) flagged for weak support.</strong></div>
       <dl class="kv">
         <dt>Problem</dt><dd>However, questions remain concerning how factors like training, dataset, and seed bias impact the technology&#39;s utility to medicine and computational chemists.</dd>
         <dt>Method</dt><dd>However, questions remain concerning how factors like training, dataset, and seed bias impact the technology&#39;s utility to medicine and computational chemists.</dd>
@@ -78,8 +106,8 @@
       
       <h2>Buildability analysis</h2>
       <div class="ratings">
-        <div class="rating"><span class="big">5/5</span><span>Reproducibility difficulty</span><p class="small">baseline: method requires re-implementation from the abstract; +1: no code link found; +1: no reported numeric results in the abstract</p></div>
-        <div class="rating"><span class="big">3/5</span><span>Application potential</span><p class="small">baseline: potential for adaptation is plausible but unverified; +1: practical cues: design, application, practical</p></div>
+        <div class="rating"><span class="big">5/5</span><strong>Reproducibility difficulty</strong><p>baseline: method requires re-implementation from the abstract; +1: no code link found; +1: no reported numeric results in the abstract</p></div>
+        <div class="rating"><span class="big">3/5</span><strong>Application potential</strong><p>baseline: potential for adaptation is plausible but unverified; +1: practical cues: design, application, practical</p></div>
       </div>
       <dl class="kv">
         <dt>Method family</dt><dd>—</dd>
@@ -94,66 +122,100 @@
       
     </article>
   </div>
-  <aside>
+
+  <aside class="side">
+    <div class="card">
+      <h3>Facts</h3>
+      <dl class="facts" style="border-top:0;margin-bottom:0">
+        <div><dt>Released</dt><dd>2021-07-19</dd></div>
+        <div><dt>Rank</dt><dd>#17 · 0.0409</dd></div>
+        <div><dt>Citations</dt><dd class="n">0</dd></div>
+        <div><dt>Influential</dt><dd>0</dd></div>
+        <div><dt>Venue</dt><dd>Not listed</dd></div>
+        <div><dt>Source</dt><dd>arxiv · 2107.08987v3</dd></div>
+      </dl>
+    </div>
     <div class="card">
       <h3>Score breakdown</h3>
       <ul class="factors">
         
-        <li><div class="frow"><span>recency</span><b>0.000</b></div>
+        <li>
+          <div class="frow"><span>recency</span><b>0.000</b></div>
           <div class="bar"><i style="width: 0%"></i></div>
-          <p class="small muted">age 1981d, half-life 45d</p></li>
+          <p class="muted" style="font-size:11.5px;margin:4px 0 0">age 1981d, half-life 45d</p>
+        </li>
         
-        <li><div class="frow"><span>citation velocity</span><b>0.000</b></div>
+        <li>
+          <div class="frow"><span>citation velocity</span><b>0.000</b></div>
           <div class="bar"><i style="width: 0%"></i></div>
-          <p class="small muted">0.0 cites/yr, 0 total</p></li>
+          <p class="muted" style="font-size:11.5px;margin:4px 0 0">0.0 cites/yr, 0 total</p>
+        </li>
         
-        <li><div class="frow"><span>author signal</span><b>0.000</b></div>
+        <li>
+          <div class="frow"><span>author signal</span><b>0.000</b></div>
           <div class="bar"><i style="width: 0%"></i></div>
-          <p class="small muted">0% match to configured author signals</p></li>
+          <p class="muted" style="font-size:11.5px;margin:4px 0 0">0% match to configured author signals</p>
+        </li>
         
-        <li><div class="frow"><span>venue signal</span><b>0.000</b></div>
+        <li>
+          <div class="frow"><span>venue signal</span><b>0.000</b></div>
           <div class="bar"><i style="width: 0%"></i></div>
-          <p class="small muted">venue=unknown</p></li>
+          <p class="muted" style="font-size:11.5px;margin:4px 0 0">venue=unknown</p>
+        </li>
         
-        <li><div class="frow"><span>code data</span><b>0.000</b></div>
+        <li>
+          <div class="frow"><span>code data</span><b>0.000</b></div>
           <div class="bar"><i style="width: 0%"></i></div>
-          <p class="small muted">code=False, datasets=0</p></li>
+          <p class="muted" style="font-size:11.5px;margin:4px 0 0">code=False, datasets=0</p>
+        </li>
         
-        <li><div class="frow"><span>domain relevance</span><b>0.041</b></div>
+        <li>
+          <div class="frow"><span>domain relevance</span><b>0.041</b></div>
           <div class="bar"><i style="width: 4.1%"></i></div>
-          <p class="small muted">0 keyword hits, embedding similarity to 12 seeds</p></li>
+          <p class="muted" style="font-size:11.5px;margin:4px 0 0">0 keyword hits, embedding similarity to 12 seeds</p>
+        </li>
         
       </ul>
-      <p class="small muted">score=0.0409: recency=0.000 (age 1981d, half-life 45d); citation_velocity=0.000 (0.0 cites/yr, 0 total); author_signal=0.000 (0% match to configured author signals); venue_signal=0.000 (venue=unknown); code_data=0.000 (code=False, datasets=0); domain_relevance=0.041 (0 keyword hits, embedding similarity to 12 seeds)</p>
     </div>
     
-    <div class="card"><h3>Topics</h3>
-      <div class="trow"><a class="tag" href="/topics/docking-drug-discovery/">Docking &amp; Drug Discovery</a><span class="small muted">0.41</span></div>
+    <div class="card">
+      <h3>Topics</h3>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:7px"><a class="tag" href="/topics/docking-drug-discovery/">Docking &amp; Drug Discovery</a><span style="font:600 11px var(--mono);color:var(--muted)">0.41</span></div>
     </div>
     
     
-    <div class="card"><h3>Citation tracking</h3>
-      <p class="small">0 citations (0 influential), 0 cites/yr. Source: Semantic Scholar metadata (cached).</p>
-      <p class="small"><a href="https://arxiv.org/abs/2107.08987v3" rel="noopener">Original paper ↗</a></p>
+    <div class="card">
+      <h3>Citation tracking</h3>
+      <p style="font-size:13px;color:var(--muted)">0 citations (0 influential), 0 cites/yr. Source: Semantic Scholar metadata (cached).</p>
+      <p style="font-size:13px;margin:0"><a href="https://arxiv.org/abs/2107.08987v3" rel="noopener">Original paper ↗</a></p>
     </div>
   </aside>
-</section>
+</div>
 
 </main>
+
 <footer class="foot">
-  <div class="w footin">
-    <div>
-      <strong>Research Forge — Protein &amp; Biotech</strong>
-      <p>Protein science and biotechnology: structure prediction, protein language models, protein design, docking and drug discovery, genomics, molecular dynamics, synthetic biology, single-cell analysis and lab automation.</p>
-      <p class="muted">Week 2026-W52 · 22 papers · 9 topics · 5 prototypes · 3 repos</p>
+  <div class="w">
+    <div class="foot-main">
+      <div>
+        <a class="brand" href="/">
+          <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8"/><path d="M7.5 21.5l5.4-5.8 4.2 3.7 6.9-8" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="11.4" r="2.4"/></svg>
+          <span>Research Forge — Protein &amp; Biotech</span>
+        </a>
+        <p>Protein science and biotechnology: structure prediction, protein language models, protein design, docking and drug discovery, genomics, molecular dynamics, synthetic biology, single-cell analysis and lab automation.</p>
+        <p class="muted">Week 2026-W52 · 22 papers · 9 topics · 5 prototypes · 3 repos</p>
+      </div>
+      <div class="foot-cols">
+        <div><h4>Browse</h4><a href="/papers/">Papers</a><a href="/topics/">Topics</a><a href="/radar/">Code Radar</a><a href="/prototypes/">Prototypes</a></div>
+        <div><h4>Library</h4><a href="/library/">Datasets &amp; tools</a><a href="/issues/">Weekly Letter</a><a href="/about/">About</a></div>
+        <div><h4>For machines</h4><a href="/llms.txt">llms.txt</a><a href="/llms-full.txt">llms-full.txt</a><a href="/api/v1/index.json">JSON API</a><a href="/feed.xml">RSS</a><a href="/sitemap.xml">Sitemap</a></div>
+      </div>
     </div>
-    <div class="footlinks">
-      <a href="/papers/">Papers</a><a href="/topics/">Topics</a><a href="/radar/">Radar</a>
-      <a href="/prototypes/">Prototypes</a><a href="/library/">Library</a><a href="/issues/">Weekly Letter</a>
-      <a href="/llms.txt">llms.txt</a><a href="/api/v1/index.json">API</a><a href="/feed.xml">RSS</a>
+    <div class="fineprint">
+      <span>Metadata and abstracts only; originals are linked and no PDFs are redistributed. Summaries are original pipeline wording. Every page has a Markdown twin: append <code>index.md</code> to any route.</span>
+      <span>Generated by research-forge · config-driven · deterministic mock LLM · $0</span>
     </div>
   </div>
-  <div class="w fineprint">Metadata and abstracts are stored with links to originals; no PDFs are redistributed. Summaries are original pipeline wording. Generated by research-forge.</div>
 </footer>
 <script src="/assets/site.js" defer></script>
 </body>

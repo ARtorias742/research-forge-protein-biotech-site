@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Research Forge — Protein &amp; Biotech</title>
   <meta name="description" content="Protein science and biotechnology: structure prediction, protein language models, protein design, docking and drug discovery, genomics, molecular dynamics, synthetic biology, single-cell analysis and lab automation.">
-  <link rel="canonical" href="/">
+  <meta name="color-scheme" content="light dark">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&display=swap">
@@ -17,105 +17,234 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="bar">
-  <div class="w barin">
-    <a class="brand" href="/"><img class="mark" src="/assets/mark.svg" alt="" width="26" height="26"><span>Research Forge — Protein &amp; Biotech</span></a>
-    <nav class="nav" aria-label="Primary">
+<header class="mh">
+  <div class="w">
+    <a class="brand" href="/" aria-label="Research Forge — Protein &amp; Biotech home">
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8"/><path d="M7.5 21.5l5.4-5.8 4.2 3.7 6.9-8" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="11.4" r="2.4"/></svg>
+      <span>Research Forge — Protein &amp; Biotech</span>
+    </a>
+    <nav class="pn" aria-label="Site">
       <a href="/papers/">Papers</a><a href="/topics/">Topics</a><a href="/radar/">Radar</a><a href="/prototypes/">Prototypes</a><a href="/library/">Library</a><a href="/issues/">Weekly Letter</a><a href="/about/">About</a>
     </nav>
-    <div class="bar-actions">
-      <a class="pill" href="/llms.txt" title="Site index for AI agents">llms.txt</a>
-      <a class="pill" href="/api/v1/index.json" title="JSON API">API</a>
-    </div>
+    <button class="sbtn js-only" id="openSearch" type="button" aria-label="Search (press /)">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+      <span>Search</span><kbd>/</kbd>
+    </button>
+    <button class="icon js-only" id="themeToggle" type="button" aria-label="Toggle dark theme" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3.8a8.2 8.2 0 0 1 0 16.4z" fill="currentColor"/></svg>
+    </button>
+    <a class="btn pri subtop" href="/llms.txt">For AI</a>
+    <details class="mnu">
+      <summary class="icon" aria-label="Menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </summary>
+      <nav aria-label="Menu">
+        <a href="/papers/">Papers</a><a href="/topics/">Topics</a><a href="/radar/">Radar</a><a href="/prototypes/">Prototypes</a><a href="/library/">Library</a><a href="/issues/">Weekly Letter</a><a href="/about/">About</a>
+        <a href="/llms.txt">llms.txt</a><a href="/api/v1/index.json">JSON API</a><a href="/feed.xml">RSS</a>
+      </nav>
+    </details>
   </div>
 </header>
+
+<dialog class="pal" id="searchDialog" aria-label="Search this site">
+  <div class="pal-box">
+    <div class="pal-head">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+      <input id="searchInput" type="search" placeholder="Search papers, topics, prototypes…" autocomplete="off" aria-label="Search papers, topics and prototypes">
+      <button class="icon" id="closeSearch" type="button" aria-label="Close search">✕</button>
+    </div>
+    <div class="pal-results" id="searchResults"><p class="pal-hint">Type to search the library. Press <kbd>Esc</kbd> to close.</p></div>
+    <div class="pal-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span></div>
+  </div>
+</dialog>
+
 <main id="main">
 <section class="mast w">
-  <div class="kicker">Protein &amp; Biotech · Week 2026-W52</div>
-  <h1>Research Forge — Protein &amp; Biotech</h1>
+  <p class="kicker"><i></i>Protein &amp; Biotech<span>Week 2026-W52</span><span>2026-12-21</span></p>
+  <h1>Protein &amp; Biotech research, ranked weekly.</h1>
   <p class="dek">Protein science and biotechnology: structure prediction, protein language models, protein design, docking and drug discovery, genomics, molecular dynamics, synthetic biology, single-cell analysis and lab automation.</p>
-  <div class="mast-meta">
-    <span><b>22</b> screened papers</span>
-    <span><b>9</b> topics</span>
-    <span><b>5</b> prototypes</span>
-    <span><b>3</b> repos</span>
+  <div class="mast-foot">
+    <dl class="ticker">
+      <div><dt>Papers screened</dt><dd>22</dd></div>
+      <div><dt>Topics</dt><dd>9</dd></div>
+      <div><dt>Prototypes</dt><dd>5</dd></div>
+      <div><dt>Repos on radar</dt><dd>3</dd></div>
+    </dl>
+    <div class="kit">
+      <a class="btn pri" href="/issues/2026-W52/">Read the weekly letter</a>
+      <a class="btn" href="/papers/">Browse papers</a>
+      <a class="btn" href="/llms.txt">For AI agents</a>
+    </div>
   </div>
 </section>
 
 <section class="w grid2">
   <div>
-    <div class="sechead"><h2>This week's picks</h2><a href="/papers/">All papers →</a></div>
+    <div class="sechead"><h2>This week's top picks</h2><a href="/papers/">All papers →</a></div>
     <ol class="plist">
       
       <li class="pr">
         <div class="pr-d">
           <span class="rank">1</span>
-          <span class="dot">·</span>
+          <span>2024-10-10</span>
           <span class="src src-arxiv">arxiv</span>
-          <span class="dot">·</span><a class="topic" href="/topics/protein-language-models/">Protein Language Models</a>
         </div>
-        <h3><a href="/papers/2410-08355/">Metalic: Meta-Learning In-Context with Protein Language Models</a></h3>
-        <p class="pm">Jacob Beck, Shikha Surana, Manus McAuliffe, Oliver Bent, Thomas D. Barrett, Juan Jose Garau Luis, Paul Duckwo… · 2024-10-10 · 0 citations · score 0.278</p>
-        <p class="dek2">Our fine-tuned models achieve strong results with 18 times fewer parameters than state-of-the-art models.</p>
+        <div>
+          <h3><a href="/papers/2410-08355/">Metalic: Meta-Learning In-Context with Protein Language Models</a></h3>
+          <p class="dek2">Our fine-tuned models achieve strong results with 18 times fewer parameters than state-of-the-art models.</p>
+          <div class="pm">
+            <span>Jacob Beck, Shikha Surana, Manus McAuliffe, Oliver Bent, Thomas D. Barrett, Juan Jose Gar…</span>
+            <a class="topic" href="/topics/protein-language-models/">Protein Language Models</a>
+            <span class="chip">code</span>
+            
+          </div>
+        </div>
+        <div class="pr-n">
+          <span>0.278</span>
+          <small>score</small>
+          <span class="cites">0 cites</span>
+        </div>
       </li>
       
       <li class="pr">
         <div class="pr-d">
           <span class="rank">2</span>
-          <span class="dot">·</span>
+          <span>2026-10-26</span>
           <span class="src src-arxiv">arxiv</span>
-          <span class="dot">·</span><a class="topic" href="/topics/molecular-dynamics/">Molecular Dynamics</a>
         </div>
-        <h3><a href="/papers/2610-35204/">mdRNAcat: A Molecular Dynamics RNA Catalog of REST2 Conformational Ensembles</a></h3>
-        <p class="pm">Anton E. Dorn, Emile de Bruyn, Fabrice von der Lehr, Philipp Knechtges, Stefan Kesselheim, Alexander Schug · 2026-10-26 · 0 citations · score 0.208</p>
-        <p class="dek2">Here, we introduce mdRNAcat, a curated dataset of all-atom molecular dynamics (MD) simulations of 48 RNA systems selected to promote sequence diversity.</p>
+        <div>
+          <h3><a href="/papers/2610-35204/">mdRNAcat: A Molecular Dynamics RNA Catalog of REST2 Conformational Ensembles</a></h3>
+          <p class="dek2">Here, we introduce mdRNAcat, a curated dataset of all-atom molecular dynamics (MD) simulations of 48 RNA systems selected to promote sequence diversity.</p>
+          <div class="pm">
+            <span>Anton E. Dorn, Emile de Bruyn, Fabrice von der Lehr, Philipp Knechtges, Stefan Kesselheim…</span>
+            <a class="topic" href="/topics/molecular-dynamics/">Molecular Dynamics</a>
+            
+            <span class="chip">data</span>
+          </div>
+        </div>
+        <div class="pr-n">
+          <span>0.208</span>
+          <small>score</small>
+          <span class="cites">0 cites</span>
+        </div>
       </li>
       
       <li class="pr">
         <div class="pr-d">
           <span class="rank">3</span>
-          <span class="dot">·</span>
+          <span>2024-02-07</span>
           <span class="src src-arxiv">arxiv</span>
-          <span class="dot">·</span><a class="topic" href="/topics/protein-language-models/">Protein Language Models</a>
         </div>
-        <h3><a href="/papers/2402-05856/">Structure-Informed Protein Language Model</a></h3>
-        <p class="pm">Zuobai Zhang, Jiarui Lu, Vijil Chenthamarakshan, Aurélie Lozano, Payel Das, Jian Tang · 2024-02-07 · 0 citations · score 0.186</p>
-        <p class="dek2">Experimental results reveal consistent improvements in function annotation accuracy for EC number and GO term prediction.</p>
+        <div>
+          <h3><a href="/papers/2402-05856/">Structure-Informed Protein Language Model</a></h3>
+          <p class="dek2">Experimental results reveal consistent improvements in function annotation accuracy for EC number and GO term prediction.</p>
+          <div class="pm">
+            <span>Zuobai Zhang, Jiarui Lu, Vijil Chenthamarakshan, Aurélie Lozano, Payel Das, Jian Tang</span>
+            <a class="topic" href="/topics/protein-language-models/">Protein Language Models</a>
+            <span class="chip">code</span>
+            
+          </div>
+        </div>
+        <div class="pr-n">
+          <span>0.186</span>
+          <small>score</small>
+          <span class="cites">0 cites</span>
+        </div>
       </li>
       
       <li class="pr">
         <div class="pr-d">
           <span class="rank">4</span>
-          <span class="dot">·</span>
+          <span>2020-03-20</span>
           <span class="src src-arxiv">arxiv</span>
-          <span class="dot">·</span><a class="topic" href="/topics/single-cell-analysis/">Single-Cell Analysis</a>
         </div>
-        <h3><a href="/papers/2003-09432/">Distinguishing Cell Phenotype Using Cell Epigenotype</a></h3>
-        <p class="pm">Thomas P. Wytock, Adilson E. Motter · 2020-03-20 · 0 citations · score 0.145</p>
-        <p class="dek2">We achieve these benefits by applying a k-nearest-neighbors algorithm after projecting our data onto the eigenvectors of the correlation matrix inferred from many observations of gene expression or chromatin conformation.</p>
+        <div>
+          <h3><a href="/papers/2003-09432/">Distinguishing Cell Phenotype Using Cell Epigenotype</a></h3>
+          <p class="dek2">We achieve these benefits by applying a k-nearest-neighbors algorithm after projecting our data onto the eigenvectors of the correlation matrix inferred from many observations of gene expression or chromatin conformatio…</p>
+          <div class="pm">
+            <span>Thomas P. Wytock, Adilson E. Motter</span>
+            <a class="topic" href="/topics/single-cell-analysis/">Single-Cell Analysis</a>
+            
+            
+          </div>
+        </div>
+        <div class="pr-n">
+          <span>0.145</span>
+          <small>score</small>
+          <span class="cites">0 cites</span>
+        </div>
       </li>
       
       <li class="pr">
         <div class="pr-d">
           <span class="rank">5</span>
-          <span class="dot">·</span>
+          <span>2015-08-27</span>
           <span class="src src-arxiv">arxiv</span>
-          <span class="dot">·</span><a class="topic" href="/topics/genomics/">Genomics</a>
         </div>
-        <h3><a href="/papers/1508-06916/">Nucleosome positioning: resources and tools online</a></h3>
-        <p class="pm">Vladimir B. Teif · 2015-08-27 · 0 citations · score 0.143</p>
-        <p class="dek2">These include almost 300 experimental datasets of genome-wide nucleosome occupancy profiles determined in different cell types and more than 40 computational tools for the analysis of experimental nucleosome positioning data and …</p>
+        <div>
+          <h3><a href="/papers/1508-06916/">Nucleosome positioning: resources and tools online</a></h3>
+          <p class="dek2">These include almost 300 experimental datasets of genome-wide nucleosome occupancy profiles determined in different cell types and more than 40 computational tools for the analysis of experimental nucleosome positioning…</p>
+          <div class="pm">
+            <span>Vladimir B. Teif</span>
+            <a class="topic" href="/topics/genomics/">Genomics</a>
+            
+            
+          </div>
+        </div>
+        <div class="pr-n">
+          <span>0.143</span>
+          <small>score</small>
+          <span class="cites">0 cites</span>
+        </div>
       </li>
       
     </ol>
+
+    
+    <div class="sechead"><h2>Prototypes built this week</h2><a href="/prototypes/">All prototypes →</a></div>
+    <div class="cards">
+      
+      <a class="pcard reveal" href="/prototypes/2410-08355/">
+        <div class="tagrow"><span class="tag">sequence_embedding_property</span><span class="status st-not_attempted">not_attempted</span></div>
+        <h3>Metalic: Meta-Learning In-Context with Protein Language Models</h3>
+        <p>Difficulty 1/5 · Application potential 5/5</p>
+      </a>
+      
+      <a class="pcard reveal" href="/prototypes/2610-35204/">
+        <div class="tagrow"><span class="tag">md_toy</span><span class="status st-not_attempted">not_attempted</span></div>
+        <h3>mdRNAcat: A Molecular Dynamics RNA Catalog of REST2 Conformational Ensembles</h3>
+        <p>Difficulty 3/5 · Application potential 4/5</p>
+      </a>
+      
+      <a class="pcard reveal" href="/prototypes/2003-09432/">
+        <div class="tagrow"><span class="tag">scrna_clustering</span><span class="status st-not_attempted">not_attempted</span></div>
+        <h3>Distinguishing Cell Phenotype Using Cell Epigenotype</h3>
+        <p>Difficulty 4/5 · Application potential 4/5</p>
+      </a>
+      
+      <a class="pcard reveal" href="/prototypes/2312-17495/">
+        <div class="tagrow"><span class="tag">ligand_property</span><span class="status st-not_attempted">not_attempted</span></div>
+        <h3>Integrating Chemical Language and Molecular Graph in Multimodal Fused Deep Learning for Drug Property Prediction</h3>
+        <p>Difficulty 4/5 · Application potential 4/5</p>
+      </a>
+      
+      <a class="pcard reveal" href="/prototypes/2110-07531/">
+        <div class="tagrow"><span class="tag">secondary_structure</span><span class="status st-failed">failed</span></div>
+        <h3>Deep learning models for predicting RNA degradation via dual crowdsourcing</h3>
+        <p>Difficulty 3/5 · Application potential 4/5</p>
+      </a>
+      
+    </div>
+    
   </div>
-  <aside>
+
+  <aside class="side">
     <div class="card">
       <h3>Weekly Letter</h3>
       
         
-        <p class="small">Weekly Letter 2026-W52: 22 papers ranked. Top picks: #1 Metalic: Meta-Learning In-Context with Protein Language Models; #2 mdRNAcat: A Molecular Dynamics RNA Catalog of REST2 Conformational Ensembles; #3 Structure-Infor…</p>
-        <a class="btn" href="/issues/2026-W52/">Read the letter →</a>
+        <p style="font-size:13.5px;color:var(--muted)">Weekly Letter 2026-W52: 22 papers ranked. Top picks: #1 Metalic: Meta-Learning In-Context with Protein Language Models; #2 mdRNAcat: A Molecular Dynamics RNA Catalog of REST2 Conformational Ensembles; #3 Structure-Informed Protein Language…</p>
+        <a class="btn pri" href="/issues/2026-W52/">Read the letter</a>
       
     </div>
     <div class="card">
@@ -125,67 +254,37 @@
       </ul>
     </div>
     <div class="card">
-      <h3>For AI agents</h3>
-      <p class="small">Every page has a Markdown twin. Append <code>index.md</code> to any route.</p>
-      <p class="small"><a href="/llms.txt">llms.txt</a> · <a href="/api/v1/index.json">api/v1/index.json</a> · <a href="/feed.xml">RSS</a> · <a href="/sitemap.xml">Sitemap</a></p>
+      <h3>Open to agents</h3>
+      <p style="font-size:13px;color:var(--muted)">Every page has a Markdown twin — append <code>index.md</code> to any route. Full site index and JSON API are one click away.</p>
+      <p style="font-size:13px"><a href="/llms.txt">llms.txt</a> · <a href="/api/v1/index.json">JSON API</a> · <a href="/feed.xml">RSS</a> · <a href="/sitemap.xml">Sitemap</a></p>
     </div>
   </aside>
 </section>
 
-
-<section class="w">
-  <div class="sechead"><h2>Prototypes</h2><a href="/prototypes/">All prototypes →</a></div>
-  <div class="cards">
-    
-    <a class="pcard" href="/prototypes/2410-08355/">
-      <div class="tagrow"><span class="tag">sequence_embedding_property</span><span class="status st-not_attempted">not_attempted</span></div>
-      <h3>Metalic: Meta-Learning In-Context with Protein Language Models</h3>
-      <p class="small">Difficulty 1/5 · Potential 5/5</p>
-    </a>
-    
-    <a class="pcard" href="/prototypes/2610-35204/">
-      <div class="tagrow"><span class="tag">md_toy</span><span class="status st-not_attempted">not_attempted</span></div>
-      <h3>mdRNAcat: A Molecular Dynamics RNA Catalog of REST2 Conformational Ensembles</h3>
-      <p class="small">Difficulty 3/5 · Potential 4/5</p>
-    </a>
-    
-    <a class="pcard" href="/prototypes/2003-09432/">
-      <div class="tagrow"><span class="tag">scrna_clustering</span><span class="status st-not_attempted">not_attempted</span></div>
-      <h3>Distinguishing Cell Phenotype Using Cell Epigenotype</h3>
-      <p class="small">Difficulty 4/5 · Potential 4/5</p>
-    </a>
-    
-    <a class="pcard" href="/prototypes/2312-17495/">
-      <div class="tagrow"><span class="tag">ligand_property</span><span class="status st-not_attempted">not_attempted</span></div>
-      <h3>Integrating Chemical Language and Molecular Graph in Multimodal Fused Deep Learning for Drug Property Prediction</h3>
-      <p class="small">Difficulty 4/5 · Potential 4/5</p>
-    </a>
-    
-    <a class="pcard" href="/prototypes/2110-07531/">
-      <div class="tagrow"><span class="tag">secondary_structure</span><span class="status st-failed">failed</span></div>
-      <h3>Deep learning models for predicting RNA degradation via dual crowdsourcing</h3>
-      <p class="small">Difficulty 3/5 · Potential 4/5</p>
-    </a>
-    
-  </div>
-</section>
-
-
 </main>
+
 <footer class="foot">
-  <div class="w footin">
-    <div>
-      <strong>Research Forge — Protein &amp; Biotech</strong>
-      <p>Protein science and biotechnology: structure prediction, protein language models, protein design, docking and drug discovery, genomics, molecular dynamics, synthetic biology, single-cell analysis and lab automation.</p>
-      <p class="muted">Week 2026-W52 · 22 papers · 9 topics · 5 prototypes · 3 repos</p>
+  <div class="w">
+    <div class="foot-main">
+      <div>
+        <a class="brand" href="/">
+          <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8"/><path d="M7.5 21.5l5.4-5.8 4.2 3.7 6.9-8" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="11.4" r="2.4"/></svg>
+          <span>Research Forge — Protein &amp; Biotech</span>
+        </a>
+        <p>Protein science and biotechnology: structure prediction, protein language models, protein design, docking and drug discovery, genomics, molecular dynamics, synthetic biology, single-cell analysis and lab automation.</p>
+        <p class="muted">Week 2026-W52 · 22 papers · 9 topics · 5 prototypes · 3 repos</p>
+      </div>
+      <div class="foot-cols">
+        <div><h4>Browse</h4><a href="/papers/">Papers</a><a href="/topics/">Topics</a><a href="/radar/">Code Radar</a><a href="/prototypes/">Prototypes</a></div>
+        <div><h4>Library</h4><a href="/library/">Datasets &amp; tools</a><a href="/issues/">Weekly Letter</a><a href="/about/">About</a></div>
+        <div><h4>For machines</h4><a href="/llms.txt">llms.txt</a><a href="/llms-full.txt">llms-full.txt</a><a href="/api/v1/index.json">JSON API</a><a href="/feed.xml">RSS</a><a href="/sitemap.xml">Sitemap</a></div>
+      </div>
     </div>
-    <div class="footlinks">
-      <a href="/papers/">Papers</a><a href="/topics/">Topics</a><a href="/radar/">Radar</a>
-      <a href="/prototypes/">Prototypes</a><a href="/library/">Library</a><a href="/issues/">Weekly Letter</a>
-      <a href="/llms.txt">llms.txt</a><a href="/api/v1/index.json">API</a><a href="/feed.xml">RSS</a>
+    <div class="fineprint">
+      <span>Metadata and abstracts only; originals are linked and no PDFs are redistributed. Summaries are original pipeline wording. Every page has a Markdown twin: append <code>index.md</code> to any route.</span>
+      <span>Generated by research-forge · config-driven · deterministic mock LLM · $0</span>
     </div>
   </div>
-  <div class="w fineprint">Metadata and abstracts are stored with links to originals; no PDFs are redistributed. Summaries are original pipeline wording. Generated by research-forge.</div>
 </footer>
 <script src="/assets/site.js" defer></script>
 </body>

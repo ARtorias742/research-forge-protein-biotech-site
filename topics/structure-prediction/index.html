@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Structure Prediction · Research Forge — Protein &amp; Biotech</title>
   <meta name="description" content="Protein science and biotechnology: structure prediction, protein language models, protein design, docking and drug discovery, genomics, molecular dynamics, synthetic biology, single-cell analysis and lab automation.">
-  <link rel="canonical" href="/">
+  <meta name="color-scheme" content="light dark">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&display=swap">
@@ -17,23 +17,52 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="bar">
-  <div class="w barin">
-    <a class="brand" href="/"><img class="mark" src="/assets/mark.svg" alt="" width="26" height="26"><span>Research Forge — Protein &amp; Biotech</span></a>
-    <nav class="nav" aria-label="Primary">
+<header class="mh">
+  <div class="w">
+    <a class="brand" href="/" aria-label="Research Forge — Protein &amp; Biotech home">
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8"/><path d="M7.5 21.5l5.4-5.8 4.2 3.7 6.9-8" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="11.4" r="2.4"/></svg>
+      <span>Research Forge — Protein &amp; Biotech</span>
+    </a>
+    <nav class="pn" aria-label="Site">
       <a href="/papers/">Papers</a><a href="/topics/">Topics</a><a href="/radar/">Radar</a><a href="/prototypes/">Prototypes</a><a href="/library/">Library</a><a href="/issues/">Weekly Letter</a><a href="/about/">About</a>
     </nav>
-    <div class="bar-actions">
-      <a class="pill" href="/llms.txt" title="Site index for AI agents">llms.txt</a>
-      <a class="pill" href="/api/v1/index.json" title="JSON API">API</a>
-    </div>
+    <button class="sbtn js-only" id="openSearch" type="button" aria-label="Search (press /)">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+      <span>Search</span><kbd>/</kbd>
+    </button>
+    <button class="icon js-only" id="themeToggle" type="button" aria-label="Toggle dark theme" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3.8a8.2 8.2 0 0 1 0 16.4z" fill="currentColor"/></svg>
+    </button>
+    <a class="btn pri subtop" href="/llms.txt">For AI</a>
+    <details class="mnu">
+      <summary class="icon" aria-label="Menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </summary>
+      <nav aria-label="Menu">
+        <a href="/papers/">Papers</a><a href="/topics/">Topics</a><a href="/radar/">Radar</a><a href="/prototypes/">Prototypes</a><a href="/library/">Library</a><a href="/issues/">Weekly Letter</a><a href="/about/">About</a>
+        <a href="/llms.txt">llms.txt</a><a href="/api/v1/index.json">JSON API</a><a href="/feed.xml">RSS</a>
+      </nav>
+    </details>
   </div>
 </header>
+
+<dialog class="pal" id="searchDialog" aria-label="Search this site">
+  <div class="pal-box">
+    <div class="pal-head">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+      <input id="searchInput" type="search" placeholder="Search papers, topics, prototypes…" autocomplete="off" aria-label="Search papers, topics and prototypes">
+      <button class="icon" id="closeSearch" type="button" aria-label="Close search">✕</button>
+    </div>
+    <div class="pal-results" id="searchResults"><p class="pal-hint">Type to search the library. Press <kbd>Esc</kbd> to close.</p></div>
+    <div class="pal-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span></div>
+  </div>
+</dialog>
+
 <main id="main">
 
-<section class="mast w tight">
-  <nav class="crumbs"><a href="/">Home</a> / <a href="/topics/">Topics</a> / Structure Prediction</nav>
-  <div class="kicker">11 papers</div>
+<section class="mast tight w">
+  <nav class="crumbs"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/topics/">Topics</a><span aria-hidden="true">/</span><span>Structure Prediction</span></nav>
+  <p class="kicker"><i></i>structure-prediction<span>11 papers</span></p>
   <h1>Structure Prediction</h1>
   <p class="dek">Protein/RNA structure prediction, folding, complex modelling.</p>
 </section>
@@ -42,69 +71,113 @@
   <ol class="plist">
     
     <li class="pr">
-      <div class="pr-d"><span class="rank">12</span><span class="dot">·</span><span class="src src-arxiv">arxiv</span><span class="dot">·</span><span>2010-04-30</span><span class="dot">·</span><span>0 citations</span></div>
-      <h3><a href="/papers/1004-5514/">Statistical-mechanical lattice models for protein-DNA binding in chromatin</a></h3>
-      <p class="dek2">The results have a number of applications for quantitative models for the regulation of gene expression.</p>
+      <div class="pr-d"><span class="rank">12</span><span>2010-04-30</span><span class="src src-arxiv">arxiv</span></div>
+      <div>
+        <h3><a href="/papers/1004-5514/">Statistical-mechanical lattice models for protein-DNA binding in chromatin</a></h3>
+        <p class="dek2">The results have a number of applications for quantitative models for the regulation of gene expression.</p>
+        <div class="pm"><span>Vladimir B. Teif, Karsten Rippe</span><a class="topic" href="/topics/genomics/">Genomics</a></div>
+      </div>
+      <div class="pr-n"><span>0.055</span><small>score</small><span class="cites">0 cites</span></div>
     </li>
     
     <li class="pr">
-      <div class="pr-d"><span class="rank">22</span><span class="dot">·</span><span class="src src-arxiv">arxiv</span><span class="dot">·</span><span>2010-07-26</span><span class="dot">·</span><span>0 citations</span></div>
-      <h3><a href="/papers/1007-4521/">Rules for biological regulation based on error minimization</a></h3>
-      <p class="dek2">It may also apply to other biological regulation systems, such as those involving protein-protein interactions.</p>
+      <div class="pr-d"><span class="rank">22</span><span>2010-07-26</span><span class="src src-arxiv">arxiv</span></div>
+      <div>
+        <h3><a href="/papers/1007-4521/">Rules for biological regulation based on error minimization</a></h3>
+        <p class="dek2">It may also apply to other biological regulation systems, such as those involving protein-protein interactions.</p>
+        <div class="pm"><span>Guy Shinar, Erez Dekel, Tsvi Tlusty, Uri Alon</span><a class="topic" href="/topics/genomics/">Genomics</a></div>
+      </div>
+      <div class="pr-n"><span>0.010</span><small>score</small><span class="cites">0 cites</span></div>
     </li>
     
     <li class="pr">
-      <div class="pr-d"><span class="rank">10</span><span class="dot">·</span><span class="src src-arxiv">arxiv</span><span class="dot">·</span><span>2019-11-17</span><span class="dot">·</span><span>0 citations</span></div>
-      <h3><a href="/papers/1911-07125/">Opportunities for artificial intelligence in advancing precision medicine</a></h3>
-      <p class="dek2">Significantly, AI and systems biology have embraced big data challenges and may enable novel biotechnology-derived therapies to facilitate the implementation of precision medicine approaches.</p>
+      <div class="pr-d"><span class="rank">10</span><span>2019-11-17</span><span class="src src-arxiv">arxiv</span></div>
+      <div>
+        <h3><a href="/papers/1911-07125/">Opportunities for artificial intelligence in advancing precision medicine</a></h3>
+        <p class="dek2">Significantly, AI and systems biology have embraced big data challenges and may enable novel biotechnology-derived therapies to facilitate the implementation of precision medicine approaches.</p>
+        <div class="pm"><span>Fabian V. Filipp</span><a class="topic" href="/topics/genomics/">Genomics</a></div>
+      </div>
+      <div class="pr-n"><span>0.056</span><small>score</small><span class="cites">0 cites</span></div>
     </li>
     
     <li class="pr">
-      <div class="pr-d"><span class="rank">19</span><span class="dot">·</span><span class="src src-arxiv">arxiv</span><span class="dot">·</span><span>2020-12-07</span><span class="dot">·</span><span>0 citations</span></div>
-      <h3><a href="/papers/2012-04035/">ATOM3D: Tasks On Molecules in Three Dimensions</a></h3>
-      <p class="dek2">To address this, we present ATOM3D, a collection of both novel and existing benchmark datasets spanning several key classes of biomolecules.</p>
+      <div class="pr-d"><span class="rank">19</span><span>2020-12-07</span><span class="src src-arxiv">arxiv</span></div>
+      <div>
+        <h3><a href="/papers/2012-04035/">ATOM3D: Tasks On Molecules in Three Dimensions</a></h3>
+        <p class="dek2">To address this, we present ATOM3D, a collection of both novel and existing benchmark datasets spanning several key classes of biomolecules.</p>
+        <div class="pm"><span>Raphael J. L. Townshend, Martin Vögele, Patricia Suriana, Alexander Derry, Alexander Powe…</span></div>
+      </div>
+      <div class="pr-n"><span>0.036</span><small>score</small><span class="cites">0 cites</span></div>
     </li>
     
     <li class="pr">
-      <div class="pr-d"><span class="rank">16</span><span class="dot">·</span><span class="src src-arxiv">arxiv</span><span class="dot">·</span><span>2021-04-11</span><span class="dot">·</span><span>0 citations</span></div>
-      <h3><a href="/papers/2104-04883/">Graph Representation Learning in Biomedicine</a></h3>
-      <p class="dek2">We also capture the breadth of ways in which representation learning has dramatically improved the state-of-the-art in biomedical machine learning.</p>
+      <div class="pr-d"><span class="rank">16</span><span>2021-04-11</span><span class="src src-arxiv">arxiv</span></div>
+      <div>
+        <h3><a href="/papers/2104-04883/">Graph Representation Learning in Biomedicine</a></h3>
+        <p class="dek2">We also capture the breadth of ways in which representation learning has dramatically improved the state-of-the-art in biomedical machine learning.</p>
+        <div class="pm"><span>Michelle M. Li, Kexin Huang, Marinka Zitnik</span><a class="topic" href="/topics/genomics/">Genomics</a></div>
+      </div>
+      <div class="pr-n"><span>0.044</span><small>score</small><span class="cites">0 cites</span></div>
     </li>
     
     <li class="pr">
-      <div class="pr-d"><span class="rank">13</span><span class="dot">·</span><span class="src src-arxiv">arxiv</span><span class="dot">·</span><span>2021-10-14</span><span class="dot">·</span><span>0 citations</span></div>
-      <h3><a href="/papers/2110-07531/">Deep learning models for predicting RNA degradation via dual crowdsourcing</a></h3>
-      <p class="dek2">Messenger RNA-based medicines hold immense potential, as evidenced by their rapid deployment as COVID-19 vaccines.</p>
+      <div class="pr-d"><span class="rank">13</span><span>2021-10-14</span><span class="src src-arxiv">arxiv</span></div>
+      <div>
+        <h3><a href="/papers/2110-07531/">Deep learning models for predicting RNA degradation via dual crowdsourcing</a></h3>
+        <p class="dek2">Messenger RNA-based medicines hold immense potential, as evidenced by their rapid deployment as COVID-19 vaccines.</p>
+        <div class="pm"><span>Hannah K. Wayment-Steele, Wipapat Kladwang, Andrew M. Watkins, Do Soon Kim, Bojan Tunguz,…</span><a class="topic" href="/topics/docking-drug-discovery/">Docking &amp; Drug Discovery</a></div>
+      </div>
+      <div class="pr-n"><span>0.048</span><small>score</small><span class="cites">0 cites</span></div>
     </li>
     
     <li class="pr">
-      <div class="pr-d"><span class="rank">14</span><span class="dot">·</span><span class="src src-arxiv">arxiv</span><span class="dot">·</span><span>2022-01-03</span><span class="dot">·</span><span>0 citations</span></div>
-      <h3><a href="/papers/2201-00889/">Biased Hypothesis Formation From Projection Pursuit</a></h3>
-      <p class="dek2">Including diverse perspectives during data exploration enhances interpretability of the multivariate characterization of similarities and differences.</p>
+      <div class="pr-d"><span class="rank">14</span><span>2022-01-03</span><span class="src src-arxiv">arxiv</span></div>
+      <div>
+        <h3><a href="/papers/2201-00889/">Biased Hypothesis Formation From Projection Pursuit</a></h3>
+        <p class="dek2">Including diverse perspectives during data exploration enhances interpretability of the multivariate characterization of similarities and differences.</p>
+        <div class="pm"><span>John Patterson, Chris Avery, Tyler Grear, Donald J. Jacobs</span><a class="topic" href="/topics/molecular-dynamics/">Molecular Dynamics</a></div>
+      </div>
+      <div class="pr-n"><span>0.047</span><small>score</small><span class="cites">0 cites</span></div>
     </li>
     
     <li class="pr">
-      <div class="pr-d"><span class="rank">7</span><span class="dot">·</span><span class="src src-arxiv">arxiv</span><span class="dot">·</span><span>2023-12-29</span><span class="dot">·</span><span>0 citations</span></div>
-      <h3><a href="/papers/2312-17495/">Integrating Chemical Language and Molecular Graph in Multimodal Fused Deep Learning for Drug Property Prediction</a></h3>
-      <p class="dek2">Compared with mono-modal models, our multimodal fused deep learning (MMFDL) models outperform single models in accuracy, reliability, and resistance capability against noise.</p>
+      <div class="pr-d"><span class="rank">7</span><span>2023-12-29</span><span class="src src-arxiv">arxiv</span></div>
+      <div>
+        <h3><a href="/papers/2312-17495/">Integrating Chemical Language and Molecular Graph in Multimodal Fused Deep Learning for Drug Property Prediction</a></h3>
+        <p class="dek2">Compared with mono-modal models, our multimodal fused deep learning (MMFDL) models outperform single models in accuracy, reliability, and resistance capability against noise.</p>
+        <div class="pm"><span>Xiaohua Lu, Liangxu Xie, Lei Xu, Rongzhi Mao, Shan Chang, Xiaojun Xu</span><a class="topic" href="/topics/docking-drug-discovery/">Docking &amp; Drug Discovery</a></div>
+      </div>
+      <div class="pr-n"><span>0.089</span><small>score</small><span class="cites">0 cites</span></div>
     </li>
     
     <li class="pr">
-      <div class="pr-d"><span class="rank">3</span><span class="dot">·</span><span class="src src-arxiv">arxiv</span><span class="dot">·</span><span>2024-02-07</span><span class="dot">·</span><span>0 citations</span></div>
-      <h3><a href="/papers/2402-05856/">Structure-Informed Protein Language Model</a></h3>
-      <p class="dek2">Experimental results reveal consistent improvements in function annotation accuracy for EC number and GO term prediction.</p>
+      <div class="pr-d"><span class="rank">3</span><span>2024-02-07</span><span class="src src-arxiv">arxiv</span></div>
+      <div>
+        <h3><a href="/papers/2402-05856/">Structure-Informed Protein Language Model</a></h3>
+        <p class="dek2">Experimental results reveal consistent improvements in function annotation accuracy for EC number and GO term prediction.</p>
+        <div class="pm"><span>Zuobai Zhang, Jiarui Lu, Vijil Chenthamarakshan, Aurélie Lozano, Payel Das, Jian Tang</span><a class="topic" href="/topics/protein-language-models/">Protein Language Models</a></div>
+      </div>
+      <div class="pr-n"><span>0.186</span><small>score</small><span class="cites">0 cites</span></div>
     </li>
     
     <li class="pr">
-      <div class="pr-d"><span class="rank">6</span><span class="dot">·</span><span class="src src-arxiv">arxiv</span><span class="dot">·</span><span>2025-06-28</span><span class="dot">·</span><span>0 citations</span></div>
-      <h3><a href="/papers/2506-22901/">Missing-Modality-Aware Graph Neural Network for Cancer Classification</a></h3>
-      <p class="dek2">However, most of these methods rely on inflexible, patient-agnostic fusion strategies and do not scale computationally to the combinatorial growth of missing-modality patterns as the number of modalities increases.</p>
+      <div class="pr-d"><span class="rank">6</span><span>2025-06-28</span><span class="src src-arxiv">arxiv</span></div>
+      <div>
+        <h3><a href="/papers/2506-22901/">Missing-Modality-Aware Graph Neural Network for Cancer Classification</a></h3>
+        <p class="dek2">However, most of these methods rely on inflexible, patient-agnostic fusion strategies and do not scale computationally to the combinatorial growth of missing-modality patterns as the number of modalities increases.</p>
+        <div class="pm"><span>Sina Tabakhi, Chen, Chen, Haiping Lu</span></div>
+      </div>
+      <div class="pr-n"><span>0.125</span><small>score</small><span class="cites">0 cites</span></div>
     </li>
     
     <li class="pr">
-      <div class="pr-d"><span class="rank">20</span><span class="dot">·</span><span class="src src-arxiv">arxiv</span><span class="dot">·</span><span>2025-12-28</span><span class="dot">·</span><span>0 citations</span></div>
-      <h3><a href="/papers/2512-22820/">Epigenetic state encodes locus-specific chromatin mechanics</a></h3>
-      <p class="dek2">Pull-release simulations further predict a time-dependent susceptibility: H3K27ac-rich loci deform more under sustained forcing yet can resist brief, large impulses.</p>
+      <div class="pr-d"><span class="rank">20</span><span>2025-12-28</span><span class="src src-arxiv">arxiv</span></div>
+      <div>
+        <h3><a href="/papers/2512-22820/">Epigenetic state encodes locus-specific chromatin mechanics</a></h3>
+        <p class="dek2">Pull-release simulations further predict a time-dependent susceptibility: H3K27ac-rich loci deform more under sustained forcing yet can resist brief, large impulses.</p>
+        <div class="pm"><span>Guang Shi, D. Thirumalai</span><a class="topic" href="/topics/molecular-dynamics/">Molecular Dynamics</a></div>
+      </div>
+      <div class="pr-n"><span>0.029</span><small>score</small><span class="cites">0 cites</span></div>
     </li>
     
   </ol>
@@ -112,20 +185,29 @@
 </section>
 
 </main>
+
 <footer class="foot">
-  <div class="w footin">
-    <div>
-      <strong>Research Forge — Protein &amp; Biotech</strong>
-      <p>Protein science and biotechnology: structure prediction, protein language models, protein design, docking and drug discovery, genomics, molecular dynamics, synthetic biology, single-cell analysis and lab automation.</p>
-      <p class="muted">Week 2026-W52 · 22 papers · 9 topics · 5 prototypes · 3 repos</p>
+  <div class="w">
+    <div class="foot-main">
+      <div>
+        <a class="brand" href="/">
+          <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8"/><path d="M7.5 21.5l5.4-5.8 4.2 3.7 6.9-8" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="11.4" r="2.4"/></svg>
+          <span>Research Forge — Protein &amp; Biotech</span>
+        </a>
+        <p>Protein science and biotechnology: structure prediction, protein language models, protein design, docking and drug discovery, genomics, molecular dynamics, synthetic biology, single-cell analysis and lab automation.</p>
+        <p class="muted">Week 2026-W52 · 22 papers · 9 topics · 5 prototypes · 3 repos</p>
+      </div>
+      <div class="foot-cols">
+        <div><h4>Browse</h4><a href="/papers/">Papers</a><a href="/topics/">Topics</a><a href="/radar/">Code Radar</a><a href="/prototypes/">Prototypes</a></div>
+        <div><h4>Library</h4><a href="/library/">Datasets &amp; tools</a><a href="/issues/">Weekly Letter</a><a href="/about/">About</a></div>
+        <div><h4>For machines</h4><a href="/llms.txt">llms.txt</a><a href="/llms-full.txt">llms-full.txt</a><a href="/api/v1/index.json">JSON API</a><a href="/feed.xml">RSS</a><a href="/sitemap.xml">Sitemap</a></div>
+      </div>
     </div>
-    <div class="footlinks">
-      <a href="/papers/">Papers</a><a href="/topics/">Topics</a><a href="/radar/">Radar</a>
-      <a href="/prototypes/">Prototypes</a><a href="/library/">Library</a><a href="/issues/">Weekly Letter</a>
-      <a href="/llms.txt">llms.txt</a><a href="/api/v1/index.json">API</a><a href="/feed.xml">RSS</a>
+    <div class="fineprint">
+      <span>Metadata and abstracts only; originals are linked and no PDFs are redistributed. Summaries are original pipeline wording. Every page has a Markdown twin: append <code>index.md</code> to any route.</span>
+      <span>Generated by research-forge · config-driven · deterministic mock LLM · $0</span>
     </div>
   </div>
-  <div class="w fineprint">Metadata and abstracts are stored with links to originals; no PDFs are redistributed. Summaries are original pipeline wording. Generated by research-forge.</div>
 </footer>
 <script src="/assets/site.js" defer></script>
 </body>

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Integrating Chemical Language and Molecular Graph in Multimodal Fused Deep Learning for Drug Property Prediction · Research Forge — Protein &amp; Biotech</title>
   <meta name="description" content="Protein science and biotechnology: structure prediction, protein language models, protein design, docking and drug discovery, genomics, molecular dynamics, synthetic biology, single-cell analysis and lab automation.">
-  <link rel="canonical" href="/">
+  <meta name="color-scheme" content="light dark">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&display=swap">
@@ -17,38 +17,72 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="bar">
-  <div class="w barin">
-    <a class="brand" href="/"><img class="mark" src="/assets/mark.svg" alt="" width="26" height="26"><span>Research Forge — Protein &amp; Biotech</span></a>
-    <nav class="nav" aria-label="Primary">
+<header class="mh">
+  <div class="w">
+    <a class="brand" href="/" aria-label="Research Forge — Protein &amp; Biotech home">
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8"/><path d="M7.5 21.5l5.4-5.8 4.2 3.7 6.9-8" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="11.4" r="2.4"/></svg>
+      <span>Research Forge — Protein &amp; Biotech</span>
+    </a>
+    <nav class="pn" aria-label="Site">
       <a href="/papers/">Papers</a><a href="/topics/">Topics</a><a href="/radar/">Radar</a><a href="/prototypes/">Prototypes</a><a href="/library/">Library</a><a href="/issues/">Weekly Letter</a><a href="/about/">About</a>
     </nav>
-    <div class="bar-actions">
-      <a class="pill" href="/llms.txt" title="Site index for AI agents">llms.txt</a>
-      <a class="pill" href="/api/v1/index.json" title="JSON API">API</a>
-    </div>
+    <button class="sbtn js-only" id="openSearch" type="button" aria-label="Search (press /)">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+      <span>Search</span><kbd>/</kbd>
+    </button>
+    <button class="icon js-only" id="themeToggle" type="button" aria-label="Toggle dark theme" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3.8a8.2 8.2 0 0 1 0 16.4z" fill="currentColor"/></svg>
+    </button>
+    <a class="btn pri subtop" href="/llms.txt">For AI</a>
+    <details class="mnu">
+      <summary class="icon" aria-label="Menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </summary>
+      <nav aria-label="Menu">
+        <a href="/papers/">Papers</a><a href="/topics/">Topics</a><a href="/radar/">Radar</a><a href="/prototypes/">Prototypes</a><a href="/library/">Library</a><a href="/issues/">Weekly Letter</a><a href="/about/">About</a>
+        <a href="/llms.txt">llms.txt</a><a href="/api/v1/index.json">JSON API</a><a href="/feed.xml">RSS</a>
+      </nav>
+    </details>
   </div>
 </header>
+
+<dialog class="pal" id="searchDialog" aria-label="Search this site">
+  <div class="pal-box">
+    <div class="pal-head">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+      <input id="searchInput" type="search" placeholder="Search papers, topics, prototypes…" autocomplete="off" aria-label="Search papers, topics and prototypes">
+      <button class="icon" id="closeSearch" type="button" aria-label="Close search">✕</button>
+    </div>
+    <div class="pal-results" id="searchResults"><p class="pal-hint">Type to search the library. Press <kbd>Esc</kbd> to close.</p></div>
+    <div class="pal-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span></div>
+  </div>
+</dialog>
+
 <main id="main">
 
-<section class="mast w tight">
-  <nav class="crumbs"><a href="/">Home</a> / <a href="/prototypes/">Prototypes</a> / 2312-17495</nav>
-  <div class="kicker">Template <code>ligand_property</code></div>
+<section class="mast pmast w">
+  <nav class="crumbs"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/prototypes/">Prototypes</a><span aria-hidden="true">/</span><span>2312-17495</span></nav>
+  <p class="kicker"><i></i>Template <code>ligand_property</code><span class="status st-not_attempted">not_attempted</span></p>
   <h1>Integrating Chemical Language and Molecular Graph in Multimodal Fused Deep Learning for Drug Property Prediction</h1>
-  <div class="mast-meta">
-    <span>Status <b><span class="status st-not_attempted">not_attempted</span></b></span>
-    <span>Difficulty <b>4/5</b></span>
-    <span>Potential <b>4/5</b></span>
-  </div>
-  <div class="actions">
-    <a class="btn pri" href="/papers/2312-17495/">Paper page →</a>
-    <a class="btn" href="/prototypes/2312-17495/index.md">Markdown twin</a>
+  <p class="dek">Property-level prototype with passing verification tests, a seeded benchmark artifact and an audited reproduction report.</p>
+  <div class="mast-foot">
+    <dl class="ticker">
+      <div><dt>Difficulty</dt><dd>4/5</dd></div>
+      <div><dt>Potential</dt><dd>4/5</dd></div>
+      <div><dt>Tests</dt><dd>4</dd></div>
+      <div><dt>Verdict</dt><dd style="font-size:20px;padding-top:6px">NOT ATTEMPTED</dd></div>
+    </dl>
+    <div class="kit">
+      <a class="btn pri" href="/papers/2312-17495/">Paper page →</a>
+      <a class="btn" href="/prototypes/2312-17495/index.md">Markdown twin</a>
+    </div>
   </div>
 </section>
-<section class="w prose">
-  <div class="warnbox">This prototype is an educational / toy-scale reproduction. Read <code>REPRODUCTION_REPORT.md</code> below before relying on any number. Reports are generated from <code>reproduction_report.json</code> and pass automated honesty checks before publication.</div>
-  <h2>README</h2>
-  <pre class="md"># Integrating Chemical Language and Molecular Graph in Multimodal Fused Deep Learning for Drug Property Prediction
+<section class="w twocol">
+  <div class="prose">
+    <div class="warnbox">This prototype is an educational / toy-scale reproduction. Read <code>REPRODUCTION_REPORT.md</code> below before relying on any number. Reports are generated from <code>reproduction_report.json</code> and pass automated honesty checks before publication.</div>
+    <h2>README</h2>
+    <pre class="md"># Integrating Chemical Language and Molecular Graph in Multimodal Fused Deep Learning for Drug Property Prediction
 
 - **Paper:** [2312.17495](https://arxiv.org/abs/2312.17495v2)
 - **Prototype template:** `ligand_property` — Ligand-Property Model
@@ -102,8 +136,8 @@ Biopython, RDKit, OpenMM, PyTorch, ESM/OpenFold wrappers (optional, check licens
 See `REPRODUCTION_REPORT.md`. Verdicts are generated only from measured artifacts
 and pre-declared tolerances; out-of-scope paper claims are marked NOT ATTEMPTED.
 </pre>
-  <h2 id="reproduction-report">Reproduction Report</h2>
-  <pre class="md"># Reproduction Report: Integrating Chemical Language and Molecular Graph in Multimodal Fused Deep Learning for Drug Property Prediction
+    <h2 id="reproduction-report">Reproduction Report</h2>
+    <pre class="md"># Reproduction Report: Integrating Chemical Language and Molecular Graph in Multimodal Fused Deep Learning for Drug Property Prediction
 
 ## 0. Summary
 
@@ -201,23 +235,52 @@ Commands were verified by execution.
 - Missing input: NOTICE: BIOSAFETY NOTICE: prototypes are educational, use synthetic/public data, and must never be used to enhance pathogen transmissibility or virulence, design toxins, or evade biosecurity screening.
 - Missing input: NOTICE: Benchmark on public datasets with split-by-sequence-identity to avoid leakage.
 </pre>
+  </div>
+  <aside class="side">
+    
+    <div class="card">
+      <h3>Audit summary</h3>
+      <dl class="facts" style="border-top:0;margin-bottom:0">
+        <div><dt>Overall verdict</dt><dd>NOT ATTEMPTED</dd></div>
+        <div><dt>Confidence</dt><dd>Medium</dd></div>
+        <div><dt>Claims scoped</dt><dd>1</dd></div>
+        <div><dt>Verification tests</dt><dd>4</dd></div>
+      </dl>
+    </div>
+    
+    <div class="card">
+      <h3>Files</h3>
+      <ul class="tlist">
+        <li><code>README.md</code></li><li><code>benchmark.py</code></li><li><code>demo.ipynb</code></li><li><code>requirements.txt</code></li><li><code>src/method.py</code></li><li><code>tests/test_method.py</code></li>
+      </ul>
+    </div>
+  </aside>
 </section>
 
 </main>
+
 <footer class="foot">
-  <div class="w footin">
-    <div>
-      <strong>Research Forge — Protein &amp; Biotech</strong>
-      <p>Protein science and biotechnology: structure prediction, protein language models, protein design, docking and drug discovery, genomics, molecular dynamics, synthetic biology, single-cell analysis and lab automation.</p>
-      <p class="muted">Week 2026-W52 · 22 papers · 9 topics · 5 prototypes · 3 repos</p>
+  <div class="w">
+    <div class="foot-main">
+      <div>
+        <a class="brand" href="/">
+          <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8"/><path d="M7.5 21.5l5.4-5.8 4.2 3.7 6.9-8" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="11.4" r="2.4"/></svg>
+          <span>Research Forge — Protein &amp; Biotech</span>
+        </a>
+        <p>Protein science and biotechnology: structure prediction, protein language models, protein design, docking and drug discovery, genomics, molecular dynamics, synthetic biology, single-cell analysis and lab automation.</p>
+        <p class="muted">Week 2026-W52 · 22 papers · 9 topics · 5 prototypes · 3 repos</p>
+      </div>
+      <div class="foot-cols">
+        <div><h4>Browse</h4><a href="/papers/">Papers</a><a href="/topics/">Topics</a><a href="/radar/">Code Radar</a><a href="/prototypes/">Prototypes</a></div>
+        <div><h4>Library</h4><a href="/library/">Datasets &amp; tools</a><a href="/issues/">Weekly Letter</a><a href="/about/">About</a></div>
+        <div><h4>For machines</h4><a href="/llms.txt">llms.txt</a><a href="/llms-full.txt">llms-full.txt</a><a href="/api/v1/index.json">JSON API</a><a href="/feed.xml">RSS</a><a href="/sitemap.xml">Sitemap</a></div>
+      </div>
     </div>
-    <div class="footlinks">
-      <a href="/papers/">Papers</a><a href="/topics/">Topics</a><a href="/radar/">Radar</a>
-      <a href="/prototypes/">Prototypes</a><a href="/library/">Library</a><a href="/issues/">Weekly Letter</a>
-      <a href="/llms.txt">llms.txt</a><a href="/api/v1/index.json">API</a><a href="/feed.xml">RSS</a>
+    <div class="fineprint">
+      <span>Metadata and abstracts only; originals are linked and no PDFs are redistributed. Summaries are original pipeline wording. Every page has a Markdown twin: append <code>index.md</code> to any route.</span>
+      <span>Generated by research-forge · config-driven · deterministic mock LLM · $0</span>
     </div>
   </div>
-  <div class="w fineprint">Metadata and abstracts are stored with links to originals; no PDFs are redistributed. Summaries are original pipeline wording. Generated by research-forge.</div>
 </footer>
 <script src="/assets/site.js" defer></script>
 </body>

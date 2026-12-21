@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Integrating Chemical Language and Molecular Graph in Multimodal Fused Deep Learning for Drug Property Prediction · Research Forge — Protein &amp; Biotech</title>
+  <meta name="description" content="Integrating Chemical Language and Molecular Graph in Multimodal Fused Deep Learning for Drug Property Prediction — Accurately predicting molecular properties is a challenging but essential task in drug discovery. Recently, many mono-modal deep learning methods have been suc…">
+  <link rel="canonical" href="/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&display=swap">
+  <link rel="stylesheet" href="/assets/site.css">
+  <link rel="describedby" href="/llms.txt" type="text/plain" title="Site index for AI (llms.txt)">
+  <link rel="alternate" type="application/rss+xml" title="Weekly Letter (RSS)" href="/feed.xml">
+  <link rel="alternate" type="text/markdown" href="/papers/2312-17495/index.md" title="This page as Markdown">
+  <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <div class="w barin">
+    <a class="brand" href="/"><img class="mark" src="/assets/mark.svg" alt="" width="26" height="26"><span>Research Forge — Protein &amp; Biotech</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/papers/">Papers</a><a href="/topics/">Topics</a><a href="/radar/">Radar</a><a href="/prototypes/">Prototypes</a><a href="/library/">Library</a><a href="/issues/">Weekly Letter</a><a href="/about/">About</a>
+    </nav>
+    <div class="bar-actions">
+      <a class="pill" href="/llms.txt" title="Site index for AI agents">llms.txt</a>
+      <a class="pill" href="/api/v1/index.json" title="JSON API">API</a>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<section class="mast w tight">
+  <nav class="crumbs"><a href="/">Home</a> / <a href="/papers/">Papers</a> / arxiv:2312.17495</nav>
+  <div class="kicker"><a href="/topics/docking-drug-discovery/">Docking &amp; Drug Discovery</a> · Rank #7</div>
+  <h1>Integrating Chemical Language and Molecular Graph in Multimodal Fused Deep Learning for Drug Property Prediction</h1>
+  <p class="authors">Xiaohua Lu, Liangxu Xie, Lei Xu, Rongzhi Mao, Shan Chang, Xiaojun Xu</p>
+  <div class="mast-meta">
+    <span>Released <b>2023-12-29</b></span>
+    <span>Citations <b>0</b></span>
+    <span>Influential <b>0</b></span>
+    <span>Score <b>0.0887</b></span>
+  </div>
+  <div class="actions">
+    <a class="btn pri" href="https://arxiv.org/abs/2312.17495v2" rel="noopener">Read the paper ↗</a>
+    <a class="btn" href="https://arxiv.org/pdf/2312.17495v2" rel="noopener">PDF ↗</a>
+    <a class="btn" href="/papers/2312-17495/index.md">View as Markdown</a>
+    <a class="btn" href="/llms.txt">Site index for AI</a>
+  </div>
+</section>
+<section class="w grid2">
+  <div>
+    <article class="prose">
+      <h2>Abstract</h2>
+      <p>Accurately predicting molecular properties is a challenging but essential task in drug discovery. Recently, many mono-modal deep learning methods have been successfully applied to molecular property prediction. However, the inherent limitation of mono-modal learning arises from relying solely on one modality of molecular representation, which restricts a comprehensive understanding of drug molecules and hampers their resilience against data noise. To overcome the limitations, we construct multimodal deep learning models to cover different molecular representations. We convert drug molecules into three molecular representations, SMILES-encoded vectors, ECFP fingerprints, and molecular graphs. To process the modal information, Transformer-Encoder, bi-directional gated recurrent units (BiGRU), and graph convolutional network (GCN) are utilized for feature learning respectively, which can enhance the model capability to acquire complementary and naturally occurring bioinformatics information. We evaluated our triple-modal model on six molecule datasets. Different from bi-modal learning models, we adopt five fusion methods to capture the specific features and leverage the contribution of each modal information better. Compared with mono-modal models, our multimodal fused deep learning (MMFDL) models outperform single models in accuracy, reliability, and resistance capability against noise. Moreover, we demonstrate its generalization ability in the prediction of binding constants for protein-ligand complex molecules in the refined set of PDBbind. The advantage of the multimodal model lies in its ability to process diverse sources of data using proper models and suitable fusion methods, which would enhance the noise resistance of the model while obtaining data diversity.</p>
+      
+
+      
+      
+      <h2>Structured summary</h2>
+      <div class="warnbox">Generated by the pipeline from the abstract with model <code>mock-summarizer-v1</code> (confidence 0.708). Original wording; every key number links to its source. <strong>1 claim(s) flagged for weak support.</strong></div>
+      <dl class="kv">
+        <dt>Problem</dt><dd>However, the inherent limitation of mono-modal learning arises from relying solely on one modality of molecular representation, which restricts a comprehensive understanding of drug molecules and hampers their resilience against data noise.</dd>
+        <dt>Method</dt><dd>Recently, many mono-modal deep learning methods have been successfully applied to molecular property prediction.</dd>
+        <dt>Key result</dt><dd>Compared with mono-modal models, our multimodal fused deep learning (MMFDL) models outperform single models in accuracy, reliability, and resistance capability against noise.</dd>
+        <dt>Claimed novelty</dt><dd>Novelty is not explicitly claimed in the abstract.</dd>
+        <dt>Assumptions</dt><dd><ul><li>Not explicitly stated in the abstract.</li></ul></dd>
+        <dt>Limitations</dt><dd><ul><li>However, the inherent limitation of mono-modal learning arises from relying solely on one modality of molecular representation, which restricts a comprehensive understanding of drug molecules and hampers their resilience against data noise.</li><li>To overcome the limitations, we construct multimodal deep learning models to cover different molecular representations.</li></ul></dd>
+        <dt>Datasets</dt><dd>—</dd>
+        
+      </dl>
+      
+      <h3>Flagged unsupported claims</h3><ul><li>claimed_novelty: little lexical support in abstract</li></ul>
+      
+
+      
+      
+      <h2>Buildability analysis</h2>
+      <div class="ratings">
+        <div class="rating"><span class="big">4/5</span><span>Reproducibility difficulty</span><p class="small">baseline: method requires re-implementation from the abstract; +1: no code link found; -1: matches a domain prototype template (ligand_property); +1: no reported numeric results in the abstract</p></div>
+        <div class="rating"><span class="big">4/5</span><span>Application potential</span><p class="small">baseline: potential for adaptation is plausible but unverified; +1: aligned with a practical prototype template (ligand_property); +1: practical cues: prediction</p></div>
+      </div>
+      <dl class="kv">
+        <dt>Method family</dt><dd>ligand_property</dd>
+        <dt>Algorithm steps</dt><dd><ol><li>To overcome the limitations, we construct multimodal deep learning models to cover different molecular representations.</li><li>We convert drug molecules into three molecular representations, SMILES-encoded vectors, ECFP fingerprints, and molecular graphs.</li><li>We evaluated our triple-modal model on six molecule datasets.</li><li>Different from bi-modal learning models, we adopt five fusion methods to capture the specific features and leverage the contribution of each modal information better.</li><li>Moreover, we demonstrate its generalization ability in the prediction of binding constants for protein-ligand complex molecules in the refined set of PDBbind.</li></ol></dd>
+        <dt>Inputs</dt><dd>paper abstract and metadata; toy/synthetic inputs per template ligand_property</dd>
+        <dt>Outputs</dt><dd>measured properties / benchmark results; REPRODUCTION_REPORT.md</dd>
+        <dt>Compute needs</dt><dd>CPU-sufficient prototype; original compute not fully specified in the abstract.</dd>
+        <dt>Datasets</dt><dd>—</dd>
+        
+        
+      </dl>
+      
+    </article>
+  </div>
+  <aside>
+    <div class="card">
+      <h3>Score breakdown</h3>
+      <ul class="factors">
+        
+        <li><div class="frow"><span>recency</span><b>0.000</b></div>
+          <div class="bar"><i style="width: 0%"></i></div>
+          <p class="small muted">age 1088d, half-life 45d</p></li>
+        
+        <li><div class="frow"><span>citation velocity</span><b>0.000</b></div>
+          <div class="bar"><i style="width: 0%"></i></div>
+          <p class="small muted">0.0 cites/yr, 0 total</p></li>
+        
+        <li><div class="frow"><span>author signal</span><b>0.000</b></div>
+          <div class="bar"><i style="width: 0%"></i></div>
+          <p class="small muted">0% match to configured author signals</p></li>
+        
+        <li><div class="frow"><span>venue signal</span><b>0.000</b></div>
+          <div class="bar"><i style="width: 0%"></i></div>
+          <p class="small muted">venue=unknown</p></li>
+        
+        <li><div class="frow"><span>code data</span><b>0.000</b></div>
+          <div class="bar"><i style="width: 0%"></i></div>
+          <p class="small muted">code=False, datasets=0</p></li>
+        
+        <li><div class="frow"><span>domain relevance</span><b>0.089</b></div>
+          <div class="bar"><i style="width: 8.9%"></i></div>
+          <p class="small muted">3 keyword hits, embedding similarity to 12 seeds</p></li>
+        
+      </ul>
+      <p class="small muted">score=0.0887: recency=0.000 (age 1088d, half-life 45d); citation_velocity=0.000 (0.0 cites/yr, 0 total); author_signal=0.000 (0% match to configured author signals); venue_signal=0.000 (venue=unknown); code_data=0.000 (code=False, datasets=0); domain_relevance=0.089 (3 keyword hits, embedding similarity to 12 seeds)</p>
+    </div>
+    
+    <div class="card"><h3>Topics</h3>
+      <div class="trow"><a class="tag" href="/topics/docking-drug-discovery/">Docking &amp; Drug Discovery</a><span class="small muted">0.636</span></div><div class="trow"><a class="tag" href="/topics/structure-prediction/">Structure Prediction</a><span class="small muted">0.428</span></div><div class="trow"><a class="tag" href="/topics/protein-language-models/">Protein Language Models</a><span class="small muted">0.214</span></div>
+    </div>
+    
+    
+    <div class="card"><h3>Prototype</h3>
+      <p class="small">Template <code>ligand_property</code> · status <span class="status st-not_attempted">not_attempted</span></p>
+      <a class="btn" href="/prototypes/2312-17495/">Open prototype & report →</a>
+    </div>
+    
+    <div class="card"><h3>Citation tracking</h3>
+      <p class="small">0 citations (0 influential), 0 cites/yr. Source: Semantic Scholar metadata (cached).</p>
+      <p class="small"><a href="https://arxiv.org/abs/2312.17495v2" rel="noopener">Original paper ↗</a></p>
+    </div>
+  </aside>
+</section>
+
+</main>
+<footer class="foot">
+  <div class="w footin">
+    <div>
+      <strong>Research Forge — Protein &amp; Biotech</strong>
+      <p>Protein science and biotechnology: structure prediction, protein language models, protein design, docking and drug discovery, genomics, molecular dynamics, synthetic biology, single-cell analysis and lab automation.</p>
+      <p class="muted">Week 2026-W52 · 22 papers · 9 topics · 5 prototypes · 3 repos</p>
+    </div>
+    <div class="footlinks">
+      <a href="/papers/">Papers</a><a href="/topics/">Topics</a><a href="/radar/">Radar</a>
+      <a href="/prototypes/">Prototypes</a><a href="/library/">Library</a><a href="/issues/">Weekly Letter</a>
+      <a href="/llms.txt">llms.txt</a><a href="/api/v1/index.json">API</a><a href="/feed.xml">RSS</a>
+    </div>
+  </div>
+  <div class="w fineprint">Metadata and abstracts are stored with links to originals; no PDFs are redistributed. Summaries are original pipeline wording. Generated by research-forge.</div>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

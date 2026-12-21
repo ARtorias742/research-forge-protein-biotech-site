@@ -1,0 +1,95 @@
+{
+  "domain": "protein-biotech",
+  "issues": [
+    {
+      "week": "2026-W52",
+      "title": "Weekly Letter — 2026-W52",
+      "date": "2026-12-21",
+      "paper_ids": [
+        "2410.08355",
+        "2610.35204",
+        "2402.05856",
+        "2003.09432",
+        "1508.06916",
+        "2506.22901",
+        "2312.17495",
+        "2312.01272",
+        "2412.13722",
+        "1911.07125",
+        "2403.01078",
+        "1004.5514",
+        "2110.07531",
+        "2201.00889",
+        "2505.11610",
+        "2104.04883",
+        "2107.08987",
+        "2211.03208",
+        "2012.04035",
+        "2512.22820",
+        "2601.16151",
+        "1007.4521"
+      ],
+      "top_picks": [
+        {
+          "paper_id": "2410.08355",
+          "rank": 1,
+          "title": "Metalic: Meta-Learning In-Context with Protein Language Models",
+          "score": 0.277941,
+          "topics": [
+            "protein-language-models",
+            "protein-design",
+            "genomics"
+          ],
+          "one_line": "Our fine-tuned models achieve strong results with 18 times fewer parameters than state-of-the-art models."
+        },
+        {
+          "paper_id": "2610.35204",
+          "rank": 2,
+          "title": "mdRNAcat: A Molecular Dynamics RNA Catalog of REST2 Conformational Ensembles",
+          "score": 0.208354,
+          "topics": [
+            "molecular-dynamics",
+            "genomics"
+          ],
+          "one_line": "Here, we introduce mdRNAcat, a curated dataset of all-atom molecular dynamics (MD) simulations of 48 RNA systems selected to promote sequence diversity."
+        },
+        {
+          "paper_id": "2402.05856",
+          "rank": 3,
+          "title": "Structure-Informed Protein Language Model",
+          "score": 0.185973,
+          "topics": [
+            "protein-language-models",
+            "structure-prediction",
+            "genomics"
+          ],
+          "one_line": "Experimental results reveal consistent improvements in function annotation accuracy for EC number and GO term prediction."
+        }
+      ],
+      "rising_topics": [
+        {
+          "topic": "genomics",
+          "count": 13
+        },
+        {
+          "topic": "structure-prediction",
+          "count": 11
+        },
+        {
+          "topic": "docking-drug-discovery",
+          "count": 11
+        },
+        {
+          "topic": "protein-language-models",
+          "count": 5
+        },
+        {
+          "topic": "single-cell-analysis",
+          "count": 5
+        }
+      ],
+      "text": "Weekly Letter 2026-W52: 22 papers ranked. Top picks: #1 Metalic: Meta-Learning In-Context with Protein Language Models; #2 mdRNAcat: A Molecular Dynamics RNA Catalog of REST2 Conformational Ensembles; #3 Structure-Informed Protein Language Model. Active topics: genomics (13), structure-prediction (11), docking-drug-discovery (11), protein-language-models (5), single-cell-analysis (5).",
+      "issue_number": 1
+    }
+  ]
+}

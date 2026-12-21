@@ -1,0 +1,131 @@
+{
+  "domain": "protein-biotech",
+  "topics": [
+    {
+      "id": "structure-prediction",
+      "name": "Structure Prediction",
+      "description": "Protein/RNA structure prediction, folding, complex modelling.",
+      "count": 11,
+      "paper_ids": [
+        "1004.5514",
+        "1007.4521",
+        "1911.07125",
+        "2012.04035",
+        "2104.04883",
+        "2110.07531",
+        "2201.00889",
+        "2312.17495",
+        "2402.05856",
+        "2506.22901",
+        "2512.22820"
+      ]
+    },
+    {
+      "id": "protein-language-models",
+      "name": "Protein Language Models",
+      "description": "PLMs, sequence embeddings, mutation effect prediction.",
+      "count": 5,
+      "paper_ids": [
+        "2012.04035",
+        "2104.04883",
+        "2312.17495",
+        "2402.05856",
+        "2410.08355"
+      ]
+    },
+    {
+      "id": "protein-design",
+      "name": "Protein Design",
+      "description": "De novo design, optimization, binder and enzyme design.",
+      "count": 2,
+      "paper_ids": [
+        "2410.08355",
+        "2505.11610"
+      ]
+    },
+    {
+      "id": "docking-drug-discovery",
+      "name": "Docking & Drug Discovery",
+      "description": "Molecular docking, virtual screening, ADMET, ligand properties.",
+      "count": 11,
+      "paper_ids": [
+        "1004.5514",
+        "2012.04035",
+        "2107.08987",
+        "2110.07531",
+        "2201.00889",
+        "2211.03208",
+        "2312.01272",
+        "2312.17495",
+        "2412.13722",
+        "2505.11610",
+        "2601.16151"
+      ]
+    },
+    {
+      "id": "genomics",
+      "name": "Genomics",
+      "description": "Sequence analysis, variant calling, gene regulation, omics.",
+      "count": 13,
+      "paper_ids": [
+        "1004.5514",
+        "1007.4521",
+        "1508.06916",
+        "1911.07125",
+        "2012.04035",
+        "2104.04883",
+        "2110.07531",
+        "2402.05856",
+        "2403.01078",
+        "2410.08355",
+        "2512.22820",
+        "2601.16151",
+        "2610.35204"
+      ]
+    },
+    {
+      "id": "molecular-dynamics",
+      "name": "Molecular Dynamics",
+      "description": "MD simulation methods, force fields, enhanced sampling.",
+      "count": 3,
+      "paper_ids": [
+        "2201.00889",
+        "2512.22820",
+        "2610.35204"
+      ]
+    },
+    {
+      "id": "synthetic-biology",
+      "name": "Synthetic Biology",
+      "description": "Gene circuits, metabolic engineering, cell-free systems.",
+      "count": 2,
+      "paper_ids": [
+        "2312.01272",
+        "2512.22820"
+      ]
+    },
+    {
+      "id": "single-cell-analysis",
+      "name": "Single-Cell Analysis",
+      "description": "scRNA-seq, clustering, cell type annotation, trajectory inference.",
+      "count": 5,
+      "paper_ids": [
+        "1508.06916",
+        "1911.07125",
+        "2003.09432",
+        "2312.01272",
+        "2403.01078"
+      ]
+    },
+    {
+      "id": "lab-automation",
+      "name": "Lab Automation",
+      "description": "Robotic labs, high-throughput screening, protocols.",
+      "count": 2,
+      "paper_ids": [
+        "1911.07125",
+        "2211.03208"
+      ]
+    }
+  ]
+}

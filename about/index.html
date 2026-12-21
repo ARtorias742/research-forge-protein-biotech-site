@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Research Forge — Protein &amp; Biotech</title>
+  <meta name="description" content="Protein science and biotechnology: structure prediction, protein language models, protein design, docking and drug discovery, genomics, molecular dynamics, synthetic biology, single-cell analysis and lab automation.">
+  <link rel="canonical" href="/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&display=swap">
+  <link rel="stylesheet" href="/assets/site.css">
+  <link rel="describedby" href="/llms.txt" type="text/plain" title="Site index for AI (llms.txt)">
+  <link rel="alternate" type="application/rss+xml" title="Weekly Letter (RSS)" href="/feed.xml">
+  <link rel="alternate" type="text/markdown" href="/about/index.md" title="This page as Markdown">
+  <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <div class="w barin">
+    <a class="brand" href="/"><img class="mark" src="/assets/mark.svg" alt="" width="26" height="26"><span>Research Forge — Protein &amp; Biotech</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/papers/">Papers</a><a href="/topics/">Topics</a><a href="/radar/">Radar</a><a href="/prototypes/">Prototypes</a><a href="/library/">Library</a><a href="/issues/">Weekly Letter</a><a href="/about/" class="on">About</a>
+    </nav>
+    <div class="bar-actions">
+      <a class="pill" href="/llms.txt" title="Site index for AI agents">llms.txt</a>
+      <a class="pill" href="/api/v1/index.json" title="JSON API">API</a>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="mast w tight">
+  <nav class="crumbs"><a href="/">Home</a> / About</nav>
+  <div class="kicker">How this site is made</div>
+  <h1>About Research Forge — Protein &amp; Biotech</h1>
+  <p class="dek">Protein science and biotechnology: structure prediction, protein language models, protein design, docking and drug discovery, genomics, molecular dynamics, synthetic biology, single-cell analysis and lab automation.</p>
+</section>
+<section class="w prose">
+  <h2>The pipeline</h2>
+  <ol>
+    <li><b>Ingest</b> — arXiv API (1 request / 3 s, cached), Semantic Scholar citations, Crossref, optional bioRxiv / NASA NTRS; dedupe by DOI, arXiv id and title.</li>
+    <li><b>Screen &amp; rank</b> — weighted recency, citation velocity, author/venue signals, code/data presence and embedding relevance to the domain seed list, with per-factor explanations.</li>
+    <li><b>Summarize</b> — schema-validated structured summaries with confidence and an unsupported-claims check against the abstract.</li>
+    <li><b>Classify</b> — multi-label mapping to the fixed domain taxonomy.</li>
+    <li><b>Buildability</b> — algorithm steps, inputs/outputs, existing code, datasets, compute needs and 1–5 difficulty/potential ratings with reasons.</li>
+    <li><b>Prototype + validation</b> — renders domain templates, runs unit/property tests and benchmarks, then produces an audited <code>REPRODUCTION_REPORT.md</code> and JSON sidecar.</li>
+    <li><b>Publish</b> — this static site, Markdown twins for every page, <code>llms.txt</code>, JSON API, RSS and sitemap.</li>
+  </ol>
+  <h2>Honesty rules</h2>
+  <ul>
+    <li>Never fabricate results. If a reproduction fails or cannot be attempted, the report says so.</li>
+    <li>Every generated claim links to its source. Summaries use original wording.</li>
+    <li>Reports separate <code>[PAPER]</code>, <code>[MEASURED]</code> and <code>[INTERPRETATION]</code> statements and fail publication if automated honesty checks fail.</li>
+    <li>Metadata and abstracts only; originals are linked; no PDF redistribution.</li>
+    <li>Domain safety rules (e.g., biosafety exclusion, flight-certification disclaimers, not-medical-advice) are enforced by config and tested in core.</li>
+  </ul>
+  <h2>For AI agents</h2>
+  <p>Start at <a href="/llms.txt">/llms.txt</a> or <a href="/api/v1/index.json">/api/v1/index.json</a>. Append <code>index.md</code> to any page route for its Markdown twin.</p>
+</section>
+
+</main>
+<footer class="foot">
+  <div class="w footin">
+    <div>
+      <strong>Research Forge — Protein &amp; Biotech</strong>
+      <p>Protein science and biotechnology: structure prediction, protein language models, protein design, docking and drug discovery, genomics, molecular dynamics, synthetic biology, single-cell analysis and lab automation.</p>
+      <p class="muted">Week 2026-W52 · 22 papers · 9 topics · 5 prototypes · 3 repos</p>
+    </div>
+    <div class="footlinks">
+      <a href="/papers/">Papers</a><a href="/topics/">Topics</a><a href="/radar/">Radar</a>
+      <a href="/prototypes/">Prototypes</a><a href="/library/">Library</a><a href="/issues/">Weekly Letter</a>
+      <a href="/llms.txt">llms.txt</a><a href="/api/v1/index.json">API</a><a href="/feed.xml">RSS</a>
+    </div>
+  </div>
+  <div class="w fineprint">Metadata and abstracts are stored with links to originals; no PDFs are redistributed. Summaries are original pipeline wording. Generated by research-forge.</div>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

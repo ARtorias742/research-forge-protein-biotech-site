@@ -1,0 +1,358 @@
+{
+  "domain": "protein-biotech",
+  "papers": [
+    {
+      "id": "2410.08355",
+      "title": "Metalic: Meta-Learning In-Context with Protein Language Models",
+      "url": "/papers/2410-08355/",
+      "topics": [
+        "protein-language-models",
+        "protein-design",
+        "genomics"
+      ],
+      "abstract": "Predicting the biophysical and functional properties of proteins is essential for in silico protein design. Machine learning has emerged as a promising technique for such prediction tasks. However, the relative scarcity of in vitro annotations means that these models often have little, or no, specific data on the desired fitness prediction task. As a result of limited data, protein language models",
+      "score": 0.277941,
+      "citations": 0
+    },
+    {
+      "id": "2610.35204",
+      "title": "mdRNAcat: A Molecular Dynamics RNA Catalog of REST2 Conformational Ensembles",
+      "url": "/papers/2610-35204/",
+      "topics": [
+        "molecular-dynamics",
+        "genomics"
+      ],
+      "abstract": "Learning molecular models of RNA requires simulation data that capture conformational variability and provide consistent physical training signals. Here, we introduce mdRNAcat, a curated dataset of all-atom molecular dynamics (MD) simulations of 48 RNA systems selected to promote sequence diversity. Each system is simulated using replica-exchange with solute scaling (REST2), with 32 Hamiltonian st",
+      "score": 0.208354,
+      "citations": 0
+    },
+    {
+      "id": "2402.05856",
+      "title": "Structure-Informed Protein Language Model",
+      "url": "/papers/2402-05856/",
+      "topics": [
+        "protein-language-models",
+        "structure-prediction",
+        "genomics"
+      ],
+      "abstract": "Protein language models are a powerful tool for learning protein representations through pre-training on vast protein sequence datasets. However, traditional protein language models lack explicit structural supervision, despite its relevance to protein function. To address this issue, we introduce the integration of remote homology detection to distill structural information into protein language ",
+      "score": 0.185973,
+      "citations": 0
+    },
+    {
+      "id": "2003.09432",
+      "title": "Distinguishing Cell Phenotype Using Cell Epigenotype",
+      "url": "/papers/2003-09432/",
+      "topics": [
+        "single-cell-analysis"
+      ],
+      "abstract": "The relationship between microscopic observations and macroscopic behavior is a fundamental open question in biophysical systems. Here, we develop a unified approach that---in contrast with existing methods---predicts cell type from macromolecular data even when accounting for the scale of human tissue diversity and limitations in the available data. We achieve these benefits by applying a k-neare",
+      "score": 0.144854,
+      "citations": 0
+    },
+    {
+      "id": "1508.06916",
+      "title": "Nucleosome positioning: resources and tools online",
+      "url": "/papers/1508-06916/",
+      "topics": [
+        "genomics",
+        "single-cell-analysis"
+      ],
+      "abstract": "Nucleosome positioning is an important process required for proper genome packing and its accessibility to execute the genetic program in a cell-specific, timely manner. In the recent years hundreds of papers have been devoted to the bioinformatics, physics and biology of nucleosome positioning. The purpose of this review is to cover a practical aspect of this field, namely to provide a guide to t",
+      "score": 0.142587,
+      "citations": 0
+    },
+    {
+      "id": "2506.22901",
+      "title": "Missing-Modality-Aware Graph Neural Network for Cancer Classification",
+      "url": "/papers/2506-22901/",
+      "topics": [
+        "structure-prediction"
+      ],
+      "abstract": "A key challenge in learning from multimodal biological data is missing modalities, where data from one or more modalities are absent for some patients. Existing approaches either exclude patients with missing modalities, impute missing modalities, or make predictions directly with partial modalities. However, most of these methods rely on inflexible, patient-agnostic fusion strategies and do not s",
+      "score": 0.124639,
+      "citations": 0
+    },
+    {
+      "id": "2312.17495",
+      "title": "Integrating Chemical Language and Molecular Graph in Multimodal Fused Deep Learning for Drug Property Prediction",
+      "url": "/papers/2312-17495/",
+      "topics": [
+        "docking-drug-discovery",
+        "structure-prediction",
+        "protein-language-models"
+      ],
+      "abstract": "Accurately predicting molecular properties is a challenging but essential task in drug discovery. Recently, many mono-modal deep learning methods have been successfully applied to molecular property prediction. However, the inherent limitation of mono-modal learning arises from relying solely on one modality of molecular representation, which restricts a comprehensive understanding of drug molecul",
+      "score": 0.08874,
+      "citations": 0
+    },
+    {
+      "id": "2312.01272",
+      "title": "Multiscale Topology in Interactomic Network: From Transcriptome to Antiaddiction Drug Repurposing",
+      "url": "/papers/2312-01272/",
+      "topics": [
+        "docking-drug-discovery",
+        "synthetic-biology",
+        "single-cell-analysis"
+      ],
+      "abstract": "The escalating drug addiction crisis in the United States underscores the urgent need for innovative therapeutic strategies. This study embarked on an innovative and rigorous strategy to unearth potential drug repurposing candidates for opioid and cocaine addiction treatment, bridging the gap between transcriptomic data analysis and drug discovery. We initiated our approach by conducting different",
+      "score": 0.078499,
+      "citations": 0
+    },
+    {
+      "id": "2412.13722",
+      "title": "Data-driven Discovery of Biophysical T Cell Receptor Co-specificity Rules",
+      "url": "/papers/2412-13722/",
+      "topics": [
+        "docking-drug-discovery"
+      ],
+      "abstract": "The biophysical interactions between the T cell receptor (TCR) and its ligands determine the specificity of the cellular immune response. However, the immense diversity of receptors and ligands has made it challenging to discover generalizable rules across the distinct binding affinity landscapes created by different ligands. Here, we present an optimization framework for discovering biophysical r",
+      "score": 0.063316,
+      "citations": 0
+    },
+    {
+      "id": "1911.07125",
+      "title": "Opportunities for artificial intelligence in advancing precision medicine",
+      "url": "/papers/1911-07125/",
+      "topics": [
+        "genomics",
+        "single-cell-analysis",
+        "lab-automation",
+        "structure-prediction"
+      ],
+      "abstract": "Machine learning (ML), deep learning (DL), and artificial intelligence (AI) are of increasing importance in biomedicine. The goal of this work is to show progress in ML in digital health, to exemplify future needs and trends, and to identify any essential prerequisites of AI and ML for precision health. High-throughput technologies are delivering growing volumes of biomedical data, such as large-s",
+      "score": 0.055954,
+      "citations": 0
+    },
+    {
+      "id": "2403.01078",
+      "title": "$Γ$-VAE: Curvature regularized variational autoencoders for uncovering emergent low dimensional geometric structure in high dimensional data",
+      "url": "/papers/2403-01078/",
+      "topics": [
+        "genomics",
+        "single-cell-analysis"
+      ],
+      "abstract": "Natural systems with emergent behaviors often organize along low-dimensional subsets of high-dimensional spaces. For example, despite the tens of thousands of genes in the human genome, the principled study of genomics is fruitful because biological processes rely on coordinated organization that results in lower dimensional phenotypes. To uncover this organization, many nonlinear dimensionality r",
+      "score": 0.055385,
+      "citations": 0
+    },
+    {
+      "id": "1004.5514",
+      "title": "Statistical-mechanical lattice models for protein-DNA binding in chromatin",
+      "url": "/papers/1004-5514/",
+      "topics": [
+        "genomics",
+        "docking-drug-discovery",
+        "structure-prediction"
+      ],
+      "abstract": "Statistical-mechanical lattice models for protein-DNA binding are well established as a method to describe complex ligand binding equilibriums measured in vitro with purified DNA and protein components. Recently, a new field of applications has opened up for this approach since it has become possible to experimentally quantify genome-wide protein occupancies in relation to the DNA sequence. In par",
+      "score": 0.055233,
+      "citations": 0
+    },
+    {
+      "id": "2110.07531",
+      "title": "Deep learning models for predicting RNA degradation via dual crowdsourcing",
+      "url": "/papers/2110-07531/",
+      "topics": [
+        "docking-drug-discovery",
+        "genomics",
+        "structure-prediction"
+      ],
+      "abstract": "Messenger RNA-based medicines hold immense potential, as evidenced by their rapid deployment as COVID-19 vaccines. However, worldwide distribution of mRNA molecules has been limited by their thermostability, which is fundamentally limited by the intrinsic instability of RNA molecules to a chemical degradation reaction called in-line hydrolysis. Predicting the degradation of an RNA molecule is a ke",
+      "score": 0.047953,
+      "citations": 0
+    },
+    {
+      "id": "2201.00889",
+      "title": "Biased Hypothesis Formation From Projection Pursuit",
+      "url": "/papers/2201-00889/",
+      "topics": [
+        "molecular-dynamics",
+        "structure-prediction",
+        "docking-drug-discovery"
+      ],
+      "abstract": "The effect of bias on hypothesis formation is characterized for an automated data-driven projection pursuit neural network to extract and select features for binary classification of data streams. This intelligent exploratory process partitions a complete vector state space into disjoint subspaces to create working hypotheses quantified by similarities and differences observed between two groups o",
+      "score": 0.047417,
+      "citations": 0
+    },
+    {
+      "id": "2505.11610",
+      "title": "Foundation Models for AI-Enabled Biological Design",
+      "url": "/papers/2505-11610/",
+      "topics": [
+        "docking-drug-discovery",
+        "protein-design"
+      ],
+      "abstract": "This paper surveys foundation models for AI-enabled biological design, focusing on recent developments in applying large-scale, self-supervised models to tasks such as protein engineering, small molecule design, and genomic sequence design. Though this domain is evolving rapidly, this survey presents and discusses a taxonomy of current models and methods. The focus is on challenges and solutions i",
+      "score": 0.046501,
+      "citations": 0
+    },
+    {
+      "id": "2104.04883",
+      "title": "Graph Representation Learning in Biomedicine",
+      "url": "/papers/2104-04883/",
+      "topics": [
+        "genomics",
+        "structure-prediction",
+        "protein-language-models"
+      ],
+      "abstract": "Biomedical networks (or graphs) are universal descriptors for systems of interacting elements, from molecular interactions and disease co-morbidity to healthcare systems and scientific knowledge. Advances in artificial intelligence, specifically deep learning, have enabled us to model, analyze, and learn with such networked data. In this review, we put forward an observation that long-standing pri",
+      "score": 0.04392,
+      "citations": 0
+    },
+    {
+      "id": "2107.08987",
+      "title": "Analysis of training and seed bias in small molecules generated with a conditional graph-based variational autoencoder -- Insights for practical AI-driven molecule generation",
+      "url": "/papers/2107-08987/",
+      "topics": [
+        "docking-drug-discovery"
+      ],
+      "abstract": "The application of deep learning to generative molecule design has shown early promise for accelerating lead series development. However, questions remain concerning how factors like training, dataset, and seed bias impact the technology's utility to medicine and computational chemists. In this work, we analyze the impact of seed and training bias on the output of an activity-conditioned graph-bas",
+      "score": 0.040857,
+      "citations": 0
+    },
+    {
+      "id": "2211.03208",
+      "title": "Recent Developments in Structure-Based Virtual Screening Approaches",
+      "url": "/papers/2211-03208/",
+      "topics": [
+        "docking-drug-discovery",
+        "lab-automation"
+      ],
+      "abstract": "Drug development is a wide scientific field that faces many challenges these days. Among them are extremely high development costs, long development times, as well as a low number of new drugs that are approved each year. To solve these problems, new and innovate technologies are needed that make the drug discovery process of small-molecules more time and cost-efficient, and which allow to target ",
+      "score": 0.037192,
+      "citations": 0
+    },
+    {
+      "id": "2012.04035",
+      "title": "ATOM3D: Tasks On Molecules in Three Dimensions",
+      "url": "/papers/2012-04035/",
+      "topics": [
+        "structure-prediction",
+        "docking-drug-discovery",
+        "protein-language-models",
+        "genomics"
+      ],
+      "abstract": "Computational methods that operate on three-dimensional molecular structure have the potential to solve important questions in biology and chemistry. In particular, deep neural networks have gained significant attention, but their widespread adoption in the biomolecular domain has been limited by a lack of either systematic performance benchmarks or a unified toolkit for interacting with molecular",
+      "score": 0.036021,
+      "citations": 0
+    },
+    {
+      "id": "2512.22820",
+      "title": "Epigenetic state encodes locus-specific chromatin mechanics",
+      "url": "/papers/2512-22820/",
+      "topics": [
+        "molecular-dynamics",
+        "structure-prediction",
+        "genomics",
+        "synthetic-biology"
+      ],
+      "abstract": "Chromatin is repeatedly deformed in vivo during transcription, nuclear remodeling, and confined migration - yet how mechanical response varies from locus to locus, and how it relates to epigenetic state, remains unclear. We develop a theory to infer locus-specific viscoelasticity from three-dimensional genome organization. Using chromatin structures derived from contact maps, we calculate frequenc",
+      "score": 0.029045,
+      "citations": 0
+    },
+    {
+      "id": "2601.16151",
+      "title": "In vitro binding energies capture Klf4 occupancy across the human genome",
+      "url": "/papers/2601-16151/",
+      "topics": [
+        "genomics",
+        "docking-drug-discovery"
+      ],
+      "abstract": "Transcription factors (TFs) regulate gene expression by binding to specific genomic loci determined by DNA sequence. Their sequence specificity is commonly summarized by a consensus binding motif. However, eukaryotic genomes contain billions of low-affinity DNA sequences to which TFs associate with a sequence-dependent binding energy. We currently lack insight into how the genomic sequence defines",
+      "score": 0.025175,
+      "citations": 0
+    },
+    {
+      "id": "1007.4521",
+      "title": "Rules for biological regulation based on error minimization",
+      "url": "/papers/1007-4521/",
+      "topics": [
+        "genomics",
+        "structure-prediction"
+      ],
+      "abstract": "The control of gene expression involves complex mechanisms that show large variation in design. For example, genes can be turned on either by the binding of an activator (positive control) or the unbinding of a repressor (negative control). What determines the choice of mode of control for each gene? This study proposes rules for gene regulation based on the assumption that free regulatory sites a",
+      "score": 0.010432,
+      "citations": 0
+    }
+  ],
+  "topics": [
+    {
+      "id": "structure-prediction",
+      "name": "Structure Prediction",
+      "url": "/topics/structure-prediction/"
+    },
+    {
+      "id": "protein-language-models",
+      "name": "Protein Language Models",
+      "url": "/topics/protein-language-models/"
+    },
+    {
+      "id": "protein-design",
+      "name": "Protein Design",
+      "url": "/topics/protein-design/"
+    },
+    {
+      "id": "docking-drug-discovery",
+      "name": "Docking & Drug Discovery",
+      "url": "/topics/docking-drug-discovery/"
+    },
+    {
+      "id": "genomics",
+      "name": "Genomics",
+      "url": "/topics/genomics/"
+    },
+    {
+      "id": "molecular-dynamics",
+      "name": "Molecular Dynamics",
+      "url": "/topics/molecular-dynamics/"
+    },
+    {
+      "id": "synthetic-biology",
+      "name": "Synthetic Biology",
+      "url": "/topics/synthetic-biology/"
+    },
+    {
+      "id": "single-cell-analysis",
+      "name": "Single-Cell Analysis",
+      "url": "/topics/single-cell-analysis/"
+    },
+    {
+      "id": "lab-automation",
+      "name": "Lab Automation",
+      "url": "/topics/lab-automation/"
+    }
+  ],
+  "prototypes": [
+    {
+      "slug": "2410-08355",
+      "title": "Metalic: Meta-Learning In-Context with Protein Language Models",
+      "url": "/prototypes/2410-08355/",
+      "status": "not_attempted"
+    },
+    {
+      "slug": "2610-35204",
+      "title": "mdRNAcat: A Molecular Dynamics RNA Catalog of REST2 Conformational Ensembles",
+      "url": "/prototypes/2610-35204/",
+      "status": "not_attempted"
+    },
+    {
+      "slug": "2003-09432",
+      "title": "Distinguishing Cell Phenotype Using Cell Epigenotype",
+      "url": "/prototypes/2003-09432/",
+      "status": "not_attempted"
+    },
+    {
+      "slug": "2312-17495",
+      "title": "Integrating Chemical Language and Molecular Graph in Multimodal Fused Deep Learning for Drug Property Prediction",
+      "url": "/prototypes/2312-17495/",
+      "status": "not_attempted"
+    },
+    {
+      "slug": "2110-07531",
+      "title": "Deep learning models for predicting RNA degradation via dual crowdsourcing",
+      "url": "/prototypes/2110-07531/",
+      "status": "failed"
+    }
+  ]
+}

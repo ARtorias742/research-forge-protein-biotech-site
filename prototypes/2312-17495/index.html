@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Integrating Chemical Language and Molecular Graph in Multimodal Fused Deep Learning for Drug Property Prediction · Research Forge — Protein &amp; Biotech</title>
+  <meta name="description" content="Protein science and biotechnology: structure prediction, protein language models, protein design, docking and drug discovery, genomics, molecular dynamics, synthetic biology, single-cell analysis and lab automation.">
+  <link rel="canonical" href="/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&display=swap">
+  <link rel="stylesheet" href="/assets/site.css">
+  <link rel="describedby" href="/llms.txt" type="text/plain" title="Site index for AI (llms.txt)">
+  <link rel="alternate" type="application/rss+xml" title="Weekly Letter (RSS)" href="/feed.xml">
+  <link rel="alternate" type="text/markdown" href="/prototypes/2312-17495/index.md" title="This page as Markdown">
+  <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <div class="w barin">
+    <a class="brand" href="/"><img class="mark" src="/assets/mark.svg" alt="" width="26" height="26"><span>Research Forge — Protein &amp; Biotech</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/papers/">Papers</a><a href="/topics/">Topics</a><a href="/radar/">Radar</a><a href="/prototypes/">Prototypes</a><a href="/library/">Library</a><a href="/issues/">Weekly Letter</a><a href="/about/">About</a>
+    </nav>
+    <div class="bar-actions">
+      <a class="pill" href="/llms.txt" title="Site index for AI agents">llms.txt</a>
+      <a class="pill" href="/api/v1/index.json" title="JSON API">API</a>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<section class="mast w tight">
+  <nav class="crumbs"><a href="/">Home</a> / <a href="/prototypes/">Prototypes</a> / 2312-17495</nav>
+  <div class="kicker">Template <code>ligand_property</code></div>
+  <h1>Integrating Chemical Language and Molecular Graph in Multimodal Fused Deep Learning for Drug Property Prediction</h1>
+  <div class="mast-meta">
+    <span>Status <b><span class="status st-not_attempted">not_attempted</span></b></span>
+    <span>Difficulty <b>4/5</b></span>
+    <span>Potential <b>4/5</b></span>
+  </div>
+  <div class="actions">
+    <a class="btn pri" href="/papers/2312-17495/">Paper page →</a>
+    <a class="btn" href="/prototypes/2312-17495/index.md">Markdown twin</a>
+  </div>
+</section>
+<section class="w prose">
+  <div class="warnbox">This prototype is an educational / toy-scale reproduction. Read <code>REPRODUCTION_REPORT.md</code> below before relying on any number. Reports are generated from <code>reproduction_report.json</code> and pass automated honesty checks before publication.</div>
+  <h2>README</h2>
+  <pre class="md"># Integrating Chemical Language and Molecular Graph in Multimodal Fused Deep Learning for Drug Property Prediction
+
+- **Paper:** [2312.17495](https://arxiv.org/abs/2312.17495v2)
+- **Prototype template:** `ligand_property` — Ligand-Property Model
+- **Generated:** 2026-12-21T06:51:12.438621+00:00
+
+## What
+
+Physicochemical descriptor-based model for synthetic ligand property prediction (no wet-lab or synthesis guidance).
+
+Pipeline summary of the paper (original wording, from the abstract only):
+
+&gt; Compared with mono-modal models, our multimodal fused deep learning (MMFDL) models outperform single models in accuracy, reliability, and resistance capability against noise.
+
+## Why
+
+This prototype re-implements the core mathematical or algorithmic mechanism at
+toy / property-test scale so that its behaviour can be tested against analytic
+limits. It is **not** a full-scale reproduction of the paper&#39;s experiments.
+
+## How
+
+```bash
+PYTHONPATH=src python -m pytest tests -q
+PYTHONPATH=src python benchmark.py --out results/measurements.json
+```
+
+Open `demo.ipynb` for a notebook walkthrough. Results are written to
+`results/measurements.json`; verification logs to `logs/validation.log`; the
+audited report to `REPRODUCTION_REPORT.md` + `reproduction_report.json`.
+
+## Assumptions
+
+- Toy SMILES-like descriptor strings generated synthetically.
+- Descriptor-based ridge regression; not a docking engine.
+- Split by molecular scaffold group.
+
+
+## Tool stack (domain)
+
+Biopython, RDKit, OpenMM, PyTorch, ESM/OpenFold wrappers (optional, check licenses), scanpy
+
+## Notices
+
+- BIOSAFETY NOTICE: prototypes are educational, use synthetic/public data, and must never be used to enhance pathogen transmissibility or virulence, design toxins, or evade biosecurity screening.
+- Benchmark on public datasets with split-by-sequence-identity to avoid leakage.
+- BIOSAFETY: educational prototype on synthetic data only; no synthesis routes or experimental protocols.
+
+
+## Reproduction status
+
+See `REPRODUCTION_REPORT.md`. Verdicts are generated only from measured artifacts
+and pre-declared tolerances; out-of-scope paper claims are marked NOT ATTEMPTED.
+</pre>
+  <h2 id="reproduction-report">Reproduction Report</h2>
+  <pre class="md"># Reproduction Report: Integrating Chemical Language and Molecular Graph in Multimodal Fused Deep Learning for Drug Property Prediction
+
+## 0. Summary
+
+Overall verdict: NOT ATTEMPTED; confidence: Medium. No paper claim could be measured by the prototype; all scoped metrics are recorded as NOT ATTEMPTED. Biggest caveat: the prototype is toy/property-level and cannot test full-scale paper benchmarks.
+
+## 1. Metadata
+
+- Paper id: 2312.17495
+- URL: https://arxiv.org/abs/2312.17495v2
+- Version/date: 2024-09-13
+- Report date: 2026-12-21T06:51:13.155889+00:00
+- Prototype commit: e46e71b
+- Generator: research-forge-reproduction/1.0
+- Report JSON: reproduction_report.json (report_version 1.0)
+
+## 2. Scope
+
+Claims in scope and out of scope (see table in section 3). &quot;Reproduction&quot; here means a toy/property-level re-implementation tested against analytic limits and, where a metric matches, the paper-reported value.
+
+- C1 [OUT OF SCOPE] qualitative result: NOT ATTEMPTED: no numeric paper claim was extractable from the abstract; prototype only verifies implementation properties.
+
+## 3. Results vs Paper
+
+| Claim ID | Metric | [PAPER] value (+source) | [MEASURED] mean ± std (n runs) | Tolerance rule | Delta | Verdict | Evidence file |
+|---|---|---|---|---|---|---|---|
+| C1 | qualitative result | [PAPER] Compared with mono-modal models, our multimodal fused deep learning (MMFDL) models outperform single models in accuracy, reliability, and resistance capability against noise. (https://arxiv.org/abs/2312.17495v2) | [MEASURED] NOT RUN | — | — | NOT ATTEMPTED | — |
+
+No figure is generated for a claim with no measured value.
+
+## 4. Verification Tests
+
+| Test | What it checks | Result | Command |
+|---|---|---|---|
+| test_descriptors_nonnegative_and_consistent | Descriptors are non-negative counts matching the input string | PASS | PYTHONPATH=src python -m pytest tests -q |
+| test_scaffold_split_has_no_overlap | Train/test molecule groups are disjoint by scaffold | PASS | PYTHONPATH=src python -m pytest tests -q |
+| test_ligand_model_beats_baseline | Ridge model on descriptors predicts synthetic ligand property on held-out scaffolds | PASS | PYTHONPATH=src python -m pytest tests -q |
+| determinism_check | Same seed and inputs produce identical measurements | PASS | python benchmark.py --out results/measurements.repeat.json |
+
+## 5. Implementation Fidelity
+
+| Item | Status | Note |
+|---|---|---|
+| Full paper text | Omitted | Abstract + structured summary only in the offline pipeline |
+| Official reference code | Not compared | No reference code was executed in this run |
+
+## 6. Deviations Log
+
+- No tuning toward target values was performed. No deviations logged beyond the toy-scale scope stated in section 2.
+
+## 7. Failure &amp; Discrepancy Analysis
+
+- No claim is currently in a failing/inconclusive state; out-of-scope claims are listed as NOT ATTEMPTED.
+
+## 8. Experimental Environment
+
+- OS: Linux 7.0.0-1013-oracle
+- Python: 3.12.3
+- Packages: numpy=2.5.5, pytest=9.2.0, pydantic=2.14.4
+- Hardware: x86_64; CPUs=2
+- Seeds: [0, 1, 2, 3, 4]
+- Total runtime: 0.706 s; approximate cost: $0.00
+
+## 9. How to Reproduce
+
+```bash
+cd /home/ubuntu/main_GA/research/domains/protein-biotech/prototypes/2312-17495
+PYTHONPATH=src python -m pytest tests -q
+PYTHONPATH=src python benchmark.py --out results/measurements.json
+```
+
+Commands were verified by execution.
+
+## 10. Limitations &amp; Threats to Validity
+
+- This is a property-level / toy-scale prototype, not a full-scale benchmark reproduction.
+- The paper&#39;s full datasets, compute budget and proprietary details were not available.
+- The abstract is the only paper text used by the offline summarizer; full-text details may be missing.
+- Domain notice: NOTICE: BIOSAFETY NOTICE: prototypes are educational, use synthetic/public data, and must never be used to enhance pathogen transmissibility or virulence, design toxins, or evade biosecurity screening.
+- Domain notice: NOTICE: Benchmark on public datasets with split-by-sequence-identity to avoid leakage.
+
+## 11. Application Notes
+
+- [INTERPRETATION] The implementation demonstrates the core mathematical/algorithmic mechanism on toy or analytic cases.
+- [INTERPRETATION] Applicability to real systems requires higher-fidelity models, real data and domain validation.
+
+## 12. Provenance &amp; Audit Trail
+
+- prototype_path=/home/ubuntu/main_GA/research/domains/protein-biotech/prototypes/2312-17495
+- code_commit=e46e71b
+- generated_by=research-forge reproduction auditor
+- llm_provider=mock (no cost)
+- Missing input: Full paper text (PDF) was not downloaded; abstract + metadata only.
+- Missing input: Official reference code was not executed.
+- Missing input: Real public ligand dataset not downloaded; synthetic molecules used. No synthesis guidance is produced.
+- Missing input: NOTICE: BIOSAFETY NOTICE: prototypes are educational, use synthetic/public data, and must never be used to enhance pathogen transmissibility or virulence, design toxins, or evade biosecurity screening.
+- Missing input: NOTICE: Benchmark on public datasets with split-by-sequence-identity to avoid leakage.
+</pre>
+</section>
+
+</main>
+<footer class="foot">
+  <div class="w footin">
+    <div>
+      <strong>Research Forge — Protein &amp; Biotech</strong>
+      <p>Protein science and biotechnology: structure prediction, protein language models, protein design, docking and drug discovery, genomics, molecular dynamics, synthetic biology, single-cell analysis and lab automation.</p>
+      <p class="muted">Week 2026-W52 · 22 papers · 9 topics · 5 prototypes · 3 repos</p>
+    </div>
+    <div class="footlinks">
+      <a href="/papers/">Papers</a><a href="/topics/">Topics</a><a href="/radar/">Radar</a>
+      <a href="/prototypes/">Prototypes</a><a href="/library/">Library</a><a href="/issues/">Weekly Letter</a>
+      <a href="/llms.txt">llms.txt</a><a href="/api/v1/index.json">API</a><a href="/feed.xml">RSS</a>
+    </div>
+  </div>
+  <div class="w fineprint">Metadata and abstracts are stored with links to originals; no PDFs are redistributed. Summaries are original pipeline wording. Generated by research-forge.</div>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

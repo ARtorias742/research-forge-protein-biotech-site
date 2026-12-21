@@ -1,0 +1,24 @@
+# Papers — Protein & Biotech
+
+- [Metalic: Meta-Learning In-Context with Protein Language Models](/papers/2410-08355/index.md) — 2024-10-10 · 0 citations · score 0.278 · Protein Language Models
+- [mdRNAcat: A Molecular Dynamics RNA Catalog of REST2 Conformational Ensembles](/papers/2610-35204/index.md) — 2026-10-26 · 0 citations · score 0.208 · Molecular Dynamics
+- [Structure-Informed Protein Language Model](/papers/2402-05856/index.md) — 2024-02-07 · 0 citations · score 0.186 · Protein Language Models
+- [Distinguishing Cell Phenotype Using Cell Epigenotype](/papers/2003-09432/index.md) — 2020-03-20 · 0 citations · score 0.145 · Single-Cell Analysis
+- [Nucleosome positioning: resources and tools online](/papers/1508-06916/index.md) — 2015-08-27 · 0 citations · score 0.143 · Genomics
+- [Missing-Modality-Aware Graph Neural Network for Cancer Classification](/papers/2506-22901/index.md) — 2025-06-28 · 0 citations · score 0.125 · Structure Prediction
+- [Integrating Chemical Language and Molecular Graph in Multimodal Fused Deep Learning for Drug Property Prediction](/papers/2312-17495/index.md) — 2023-12-29 · 0 citations · score 0.089 · Docking & Drug Discovery
+- [Multiscale Topology in Interactomic Network: From Transcriptome to Antiaddiction Drug Repurposing](/papers/2312-01272/index.md) — 2023-12-03 · 0 citations · score 0.078 · Docking & Drug Discovery
+- [Data-driven Discovery of Biophysical T Cell Receptor Co-specificity Rules](/papers/2412-13722/index.md) — 2024-12-18 · 0 citations · score 0.063 · Docking & Drug Discovery
+- [Opportunities for artificial intelligence in advancing precision medicine](/papers/1911-07125/index.md) — 2019-11-17 · 0 citations · score 0.056 · Genomics
+- [$Γ$-VAE: Curvature regularized variational autoencoders for uncovering emergent low dimensional geometric structure in high dimensional data](/papers/2403-01078/index.md) — 2024-03-02 · 0 citations · score 0.055 · Genomics
+- [Statistical-mechanical lattice models for protein-DNA binding in chromatin](/papers/1004-5514/index.md) — 2010-04-30 · 0 citations · score 0.055 · Genomics
+- [Deep learning models for predicting RNA degradation via dual crowdsourcing](/papers/2110-07531/index.md) — 2021-10-14 · 0 citations · score 0.048 · Docking & Drug Discovery
+- [Biased Hypothesis Formation From Projection Pursuit](/papers/2201-00889/index.md) — 2022-01-03 · 0 citations · score 0.047 · Molecular Dynamics
+- [Foundation Models for AI-Enabled Biological Design](/papers/2505-11610/index.md) — 2025-05-16 · 0 citations · score 0.047 · Docking & Drug Discovery
+- [Graph Representation Learning in Biomedicine](/papers/2104-04883/index.md) — 2021-04-11 · 0 citations · score 0.044 · Genomics
+- [Analysis of training and seed bias in small molecules generated with a conditional graph-based variational autoencoder -- Insights for practical AI-driven molecule generation](/papers/2107-08987/index.md) — 2021-07-19 · 0 citations · score 0.041 · Docking & Drug Discovery
+- [Recent Developments in Structure-Based Virtual Screening Approaches](/papers/2211-03208/index.md) — 2022-11-06 · 0 citations · score 0.037 · Docking & Drug Discovery
+- [ATOM3D: Tasks On Molecules in Three Dimensions](/papers/2012-04035/index.md) — 2020-12-07 · 0 citations · score 0.036 · Structure Prediction
+- [Epigenetic state encodes locus-specific chromatin mechanics](/papers/2512-22820/index.md) — 2025-12-28 · 0 citations · score 0.029 · Molecular Dynamics
+- [In vitro binding energies capture Klf4 occupancy across the human genome](/papers/2601-16151/index.md) — 2026-01-22 · 0 citations · score 0.025 · Genomics
+- [Rules for biological regulation based on error minimization](/papers/1007-4521/index.md) — 2010-07-26 · 0 citations · score 0.010 · Genomics

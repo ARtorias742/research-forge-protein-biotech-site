@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Research Forge — Protein &amp; Biotech</title>
+  <meta name="description" content="Protein science and biotechnology: structure prediction, protein language models, protein design, docking and drug discovery, genomics, molecular dynamics, synthetic biology, single-cell analysis and lab automation.">
+  <link rel="canonical" href="/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&display=swap">
+  <link rel="stylesheet" href="/assets/site.css">
+  <link rel="describedby" href="/llms.txt" type="text/plain" title="Site index for AI (llms.txt)">
+  <link rel="alternate" type="application/rss+xml" title="Weekly Letter (RSS)" href="/feed.xml">
+  <link rel="alternate" type="text/markdown" href="/papers/index.md" title="This page as Markdown">
+  <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <div class="w barin">
+    <a class="brand" href="/"><img class="mark" src="/assets/mark.svg" alt="" width="26" height="26"><span>Research Forge — Protein &amp; Biotech</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/papers/" class="on">Papers</a><a href="/topics/">Topics</a><a href="/radar/">Radar</a><a href="/prototypes/">Prototypes</a><a href="/library/">Library</a><a href="/issues/">Weekly Letter</a><a href="/about/">About</a>
+    </nav>
+    <div class="bar-actions">
+      <a class="pill" href="/llms.txt" title="Site index for AI agents">llms.txt</a>
+      <a class="pill" href="/api/v1/index.json" title="JSON API">API</a>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="mast w tight">
+  <nav class="crumbs"><a href="/">Home</a> / Papers</nav>
+  <div class="kicker">Protein &amp; Biotech · Week 2026-W52</div>
+  <h1>Papers</h1>
+  <p class="dek">22 screened papers with explainable scores, structured summaries, topics and buildability analysis. Filter by topic, sort by newest, most cited or score.</p>
+</section>
+<section class="w">
+  <div class="filters">
+    <input id="paper-search" class="search" type="search" placeholder="Search title, authors, abstract…" aria-label="Search papers">
+    <select id="paper-topic" aria-label="Filter by topic">
+      <option value="">All topics</option>
+      <option value="structure-prediction">Structure Prediction (11)</option><option value="protein-language-models">Protein Language Models (5)</option><option value="protein-design">Protein Design (2)</option><option value="docking-drug-discovery">Docking &amp; Drug Discovery (11)</option><option value="genomics">Genomics (13)</option><option value="molecular-dynamics">Molecular Dynamics (3)</option><option value="synthetic-biology">Synthetic Biology (2)</option><option value="single-cell-analysis">Single-Cell Analysis (5)</option><option value="lab-automation">Lab Automation (2)</option>
+    </select>
+    <select id="paper-sort" aria-label="Sort papers">
+      <option value="score">Sort: score</option>
+      <option value="newest">Sort: newest</option>
+      <option value="cited">Sort: most cited</option>
+    </select>
+    <span id="paper-count" class="muted small"></span>
+  </div>
+  <ol class="plist" id="paper-list">
+    
+    <li class="pr" data-id="2410.08355" data-topics="protein-language-models protein-design genomics " data-score="0.277941" data-published="2024-10-10" data-cited="0" data-search="Metalic: Meta-Learning In-Context with Protein Language Models Jacob Beck Shikha Surana Manus McAuliffe Oliver Bent Thomas D. Barrett Juan Jose Garau Luis Paul Duckworth Predicting the biophysical and functional properties of proteins is essential for in silico protein design. Machine learning has emerged as a promising technique for such prediction tasks. However, the relative scarcity of in vitro annotations means that these models often have little, or no, specific data on the desired fitness prediction task. As a result of limited data, protein language models (PLMs) are typically trained on general protein sequence modeling tasks, and then fine-tuned, or applied zero-shot, to protein fitness prediction. When no task data is available, the models make strong assumptions about the correlation between the protein sequence likelihood and fitness scores. In contrast, we propose meta-learning over a distribution of standard fitness prediction tasks, and demonstrate positive transfer to unseen fitness prediction tasks. Our method, called Metalic (Meta-Learning In-Context), uses in-context learning and fine-tuning, when data is available, to adapt to new tasks. Crucially, fine-tuning enables considerable generalization, even though it is not accounted for during meta-training. Our fine-tuned models achieve strong results with 18 times fewer parameters than state-of-the-art models. Moreover, our method sets a new state-of-the-art in low-data settings on ProteinGym, an established fitness-prediction benchmark. Due to data scarcity, we believe meta-learning will play a pivotal role in advancing protein engineering.">
+      <div class="pr-d">
+        <span class="rank">1</span><span class="dot">·</span>
+        <span class="src src-arxiv">arxiv</span>
+        <span class="dot">·</span><a class="topic" href="/topics/protein-language-models/">Protein Language Models</a>
+        <span class="dot">·</span><span class="chip">code</span>
+        
+      </div>
+      <h3><a href="/papers/2410-08355/">Metalic: Meta-Learning In-Context with Protein Language Models</a></h3>
+      <p class="pm">Jacob Beck, Shikha Surana, Manus McAuliffe, Oliver Bent, Thomas D. Barrett, Juan Jose Garau Luis, Paul Duckworth · 2024-10-10 · 0 citations · score 0.2779</p>
+      <p class="dek2">Our fine-tuned models achieve strong results with 18 times fewer parameters than state-of-the-art models.</p>
+      <div class="tagrow">
+        <a class="tag" href="/topics/protein-language-models/">Protein Language Models</a><a class="tag" href="/topics/protein-design/">Protein Design</a><a class="tag" href="/topics/genomics/">Genomics</a>
+        <span class="muted small">difficulty 1/5 · potential 5/5</span>
+      </div>
+    </li>
+    
+    <li class="pr" data-id="2610.35204" data-topics="molecular-dynamics genomics " data-score="0.208354" data-published="2026-10-26" data-cited="0" data-search="mdRNAcat: A Molecular Dynamics RNA Catalog of REST2 Conformational Ensembles Anton E. Dorn Emile de Bruyn Fabrice von der Lehr Philipp Knechtges Stefan Kesselheim Alexander Schug Learning molecular models of RNA requires simulation data that capture conformational variability and provide consistent physical training signals. Here, we introduce mdRNAcat, a curated dataset of all-atom molecular dynamics (MD) simulations of 48 RNA systems selected to promote sequence diversity. Each system is simulated using replica-exchange with solute scaling (REST2), with 32 Hamiltonian states and production lengths of 200-300 ns per state. The dataset provides atomic coordinates, instantaneous forces, and forces reevaluated under the unscaled reference Hamiltonian, together with structural annotations and replica-exchange metadata. Coordinates and forces are available at 1 ps intervals for the reference state and 100 ps intervals across all states in a standardized HDF5 format. We characterize conformational sampling, exchange behavior, base pairing, and sugar-pucker distributions to document the properties of the simulated ensembles. mdRNAcat provides a reusable resource for developing and evaluating data-driven RNA models, including coarse-grained force fields.">
+      <div class="pr-d">
+        <span class="rank">2</span><span class="dot">·</span>
+        <span class="src src-arxiv">arxiv</span>
+        <span class="dot">·</span><a class="topic" href="/topics/molecular-dynamics/">Molecular Dynamics</a>
+        
+        <span class="chip">data</span>
+      </div>
+      <h3><a href="/papers/2610-35204/">mdRNAcat: A Molecular Dynamics RNA Catalog of REST2 Conformational Ensembles</a></h3>
+      <p class="pm">Anton E. Dorn, Emile de Bruyn, Fabrice von der Lehr, Philipp Knechtges, Stefan Kesselheim, Alexander Schug · 2026-10-26 · 0 citations · score 0.2084</p>
+      <p class="dek2">Here, we introduce mdRNAcat, a curated dataset of all-atom molecular dynamics (MD) simulations of 48 RNA systems selected to promote sequence diversity.</p>
+      <div class="tagrow">
+        <a class="tag" href="/topics/molecular-dynamics/">Molecular Dynamics</a><a class="tag" href="/topics/genomics/">Genomics</a>
+        <span class="muted small">difficulty 3/5 · potential 4/5</span>
+      </div>
+    </li>
+    
+    <li class="pr" data-id="2402.05856" data-topics="protein-language-models structure-prediction genomics " data-score="0.185973" data-published="2024-02-07" data-cited="0" data-search="Structure-Informed Protein Language Model Zuobai Zhang Jiarui Lu Vijil Chenthamarakshan Aurélie Lozano Payel Das Jian Tang Protein language models are a powerful tool for learning protein representations through pre-training on vast protein sequence datasets. However, traditional protein language models lack explicit structural supervision, despite its relevance to protein function. To address this issue, we introduce the integration of remote homology detection to distill structural information into protein language models without requiring explicit protein structures as input. We evaluate the impact of this structure-informed training on downstream protein function prediction tasks. Experimental results reveal consistent improvements in function annotation accuracy for EC number and GO term prediction. Performance on mutant datasets, however, varies based on the relationship between targeted properties and protein structures. This underscores the importance of considering this relationship when applying structure-aware training to protein function prediction tasks. Code and model weights are available at https://github.com/DeepGraphLearning/esm-s.">
+      <div class="pr-d">
+        <span class="rank">3</span><span class="dot">·</span>
+        <span class="src src-arxiv">arxiv</span>
+        <span class="dot">·</span><a class="topic" href="/topics/protein-language-models/">Protein Language Models</a>
+        <span class="dot">·</span><span class="chip">code</span>
+        
+      </div>
+      <h3><a href="/papers/2402-05856/">Structure-Informed Protein Language Model</a></h3>
+      <p class="pm">Zuobai Zhang, Jiarui Lu, Vijil Chenthamarakshan, Aurélie Lozano, Payel Das, Jian Tang · 2024-02-07 · 0 citations · score 0.1860</p>
+      <p class="dek2">Experimental results reveal consistent improvements in function annotation accuracy for EC number and GO term prediction.</p>
+      <div class="tagrow">
+        <a class="tag" href="/topics/protein-language-models/">Protein Language Models</a><a class="tag" href="/topics/structure-prediction/">Structure Prediction</a><a class="tag" href="/topics/genomics/">Genomics</a>
+        <span class="muted small">difficulty 2/5 · potential 5/5</span>
+      </div>
+    </li>
+    
+    <li class="pr" data-id="2003.09432" data-topics="single-cell-analysis " data-score="0.144854" data-published="2020-03-20" data-cited="0" data-search="Distinguishing Cell Phenotype Using Cell Epigenotype Thomas P. Wytock Adilson E. Motter The relationship between microscopic observations and macroscopic behavior is a fundamental open question in biophysical systems. Here, we develop a unified approach that---in contrast with existing methods---predicts cell type from macromolecular data even when accounting for the scale of human tissue diversity and limitations in the available data. We achieve these benefits by applying a k-nearest-neighbors algorithm after projecting our data onto the eigenvectors of the correlation matrix inferred from many observations of gene expression or chromatin conformation. Our approach identifies variations in epigenotype that impact cell type, thereby supporting the cell type attractor hypothesis and representing the first step toward model-independent control strategies in biological systems.">
+      <div class="pr-d">
+        <span class="rank">4</span><span class="dot">·</span>
+        <span class="src src-arxiv">arxiv</span>
+        <span class="dot">·</span><a class="topic" href="/topics/single-cell-analysis/">Single-Cell Analysis</a>
+        
+        
+      </div>
+      <h3><a href="/papers/2003-09432/">Distinguishing Cell Phenotype Using Cell Epigenotype</a></h3>
+      <p class="pm">Thomas P. Wytock, Adilson E. Motter · 2020-03-20 · 0 citations · score 0.1449</p>
+      <p class="dek2">We achieve these benefits by applying a k-nearest-neighbors algorithm after projecting our data onto the eigenvectors of the correlation matrix inferred from many observations of gene expression or chromatin conformation.</p>
+      <div class="tagrow">
+        <a class="tag" href="/topics/single-cell-analysis/">Single-Cell Analysis</a>
+        <span class="muted small">difficulty 4/5 · potential 4/5</span>
+      </div>
+    </li>
+    
+    <li class="pr" data-id="1508.06916" data-topics="genomics single-cell-analysis " data-score="0.142587" data-published="2015-08-27" data-cited="0" data-search="Nucleosome positioning: resources and tools online Vladimir B. Teif Nucleosome positioning is an important process required for proper genome packing and its accessibility to execute the genetic program in a cell-specific, timely manner. In the recent years hundreds of papers have been devoted to the bioinformatics, physics and biology of nucleosome positioning. The purpose of this review is to cover a practical aspect of this field, namely to provide a guide to the multitude of nucleosome positioning resources available online. These include almost 300 experimental datasets of genome-wide nucleosome occupancy profiles determined in different cell types and more than 40 computational tools for the analysis of experimental nucleosome positioning data and prediction of intrinsic nucleosome formation probabilities from the DNA sequence. A manually curated, up to date list of these resources will be maintained at http://generegulation.info.">
+      <div class="pr-d">
+        <span class="rank">5</span><span class="dot">·</span>
+        <span class="src src-arxiv">arxiv</span>
+        <span class="dot">·</span><a class="topic" href="/topics/genomics/">Genomics</a>
+        
+        
+      </div>
+      <h3><a href="/papers/1508-06916/">Nucleosome positioning: resources and tools online</a></h3>
+      <p class="pm">Vladimir B. Teif · 2015-08-27 · 0 citations · score 0.1426</p>
+      <p class="dek2">These include almost 300 experimental datasets of genome-wide nucleosome occupancy profiles determined in different cell types and more than 40 computational tools for the analysis of experimental nucleosome positioning data and prediction…</p>
+      <div class="tagrow">
+        <a class="tag" href="/topics/genomics/">Genomics</a><a class="tag" href="/topics/single-cell-analysis/">Single-Cell Analysis</a>
+        <span class="muted small">difficulty 3/5 · potential 4/5</span>
+      </div>
+    </li>
+    
+    <li class="pr" data-id="2506.22901" data-topics="structure-prediction " data-score="0.124639" data-published="2025-06-28" data-cited="0" data-search="Missing-Modality-Aware Graph Neural Network for Cancer Classification Sina Tabakhi Chen Chen Haiping Lu A key challenge in learning from multimodal biological data is missing modalities, where data from one or more modalities are absent for some patients. Existing approaches either exclude patients with missing modalities, impute missing modalities, or make predictions directly with partial modalities. However, most of these methods rely on inflexible, patient-agnostic fusion strategies and do not scale computationally to the combinatorial growth of missing-modality patterns as the number of modalities increases. To address these limitations, we propose MAGNET (Missing-modality-Aware Graph neural NETwork) to enhance multimodal prediction with partial modalities, featuring a dynamic patient-modality multi-head attention mechanism to fuse lower-dimensional modality embeddings based on their contribution and missingness. MAGNET fusion&#39;s complexity increases linearly with the number of modalities while adapting to missing-pattern variability. To generate predictions, MAGNET further constructs a patient graph with fused multimodal embeddings as node features and connectivity determined by the modality missingness, followed by a graph neural network. Experiments on three public multiomics datasets for cancer classification, with real-world missingness, show that MAGNET outperforms state-of-the-art fusion methods. The data and code are available at https://github.com/SinaTabakhi/MAGNET.">
+      <div class="pr-d">
+        <span class="rank">6</span><span class="dot">·</span>
+        <span class="src src-arxiv">arxiv</span>
+        <span class="dot">·</span><a class="topic" href="/topics/structure-prediction/">Structure Prediction</a>
+        <span class="dot">·</span><span class="chip">code</span>
+        
+      </div>
+      <h3><a href="/papers/2506-22901/">Missing-Modality-Aware Graph Neural Network for Cancer Classification</a></h3>
+      <p class="pm">Sina Tabakhi, Chen, Chen, Haiping Lu · 2025-06-28 · 0 citations · score 0.1246</p>
+      <p class="dek2">However, most of these methods rely on inflexible, patient-agnostic fusion strategies and do not scale computationally to the combinatorial growth of missing-modality patterns as the number of modalities increases.</p>
+      <div class="tagrow">
+        <a class="tag" href="/topics/structure-prediction/">Structure Prediction</a>
+        <span class="muted small">difficulty 3/5 · potential 4/5</span>
+      </div>
+    </li>
+    
+    <li class="pr" data-id="2312.17495" data-topics="docking-drug-discovery structure-prediction protein-language-models " data-score="0.08874" data-published="2023-12-29" data-cited="0" data-search="Integrating Chemical Language and Molecular Graph in Multimodal Fused Deep Learning for Drug Property Prediction Xiaohua Lu Liangxu Xie Lei Xu Rongzhi Mao Shan Chang Xiaojun Xu Accurately predicting molecular properties is a challenging but essential task in drug discovery. Recently, many mono-modal deep learning methods have been successfully applied to molecular property prediction. However, the inherent limitation of mono-modal learning arises from relying solely on one modality of molecular representation, which restricts a comprehensive understanding of drug molecules and hampers their resilience against data noise. To overcome the limitations, we construct multimodal deep learning models to cover different molecular representations. We convert drug molecules into three molecular representations, SMILES-encoded vectors, ECFP fingerprints, and molecular graphs. To process the modal information, Transformer-Encoder, bi-directional gated recurrent units (BiGRU), and graph convolutional network (GCN) are utilized for feature learning respectively, which can enhance the model capability to acquire complementary and naturally occurring bioinformatics information. We evaluated our triple-modal model on six molecule datasets. Different from bi-modal learning models, we adopt five fusion methods to capture the specific features and leverage the contribution of each modal information better. Compared with mono-modal models, our multimodal fused deep learning (MMFDL) models outperform single models in accuracy, reliability, and resistance capability against noise. Moreover, we demonstrate its generalization ability in the prediction of binding constants for protein-ligand complex molecules in the refined set of PDBbind. The advantage of the multimodal model lies in its ability to process diverse sources of data using proper models and suitable fusion methods, which would enhance the noise resistance of the model while obtaining data diversity.">
+      <div class="pr-d">
+        <span class="rank">7</span><span class="dot">·</span>
+        <span class="src src-arxiv">arxiv</span>
+        <span class="dot">·</span><a class="topic" href="/topics/docking-drug-discovery/">Docking &amp; Drug Discovery</a>
+        
+        
+      </div>
+      <h3><a href="/papers/2312-17495/">Integrating Chemical Language and Molecular Graph in Multimodal Fused Deep Learning for Drug Property Prediction</a></h3>
+      <p class="pm">Xiaohua Lu, Liangxu Xie, Lei Xu, Rongzhi Mao, Shan Chang, Xiaojun Xu · 2023-12-29 · 0 citations · score 0.0887</p>
+      <p class="dek2">Compared with mono-modal models, our multimodal fused deep learning (MMFDL) models outperform single models in accuracy, reliability, and resistance capability against noise.</p>
+      <div class="tagrow">
+        <a class="tag" href="/topics/docking-drug-discovery/">Docking &amp; Drug Discovery</a><a class="tag" href="/topics/structure-prediction/">Structure Prediction</a><a class="tag" href="/topics/protein-language-models/">Protein Language Models</a>
+        <span class="muted small">difficulty 4/5 · potential 4/5</span>
+      </div>
+    </li>
+    
+    <li class="pr" data-id="2312.01272" data-topics="docking-drug-discovery synthetic-biology single-cell-analysis " data-score="0.078499" data-published="2023-12-03" data-cited="0" data-search="Multiscale Topology in Interactomic Network: From Transcriptome to Antiaddiction Drug Repurposing Hongyan Du Guo-Wei Wei Tingjun Hou The escalating drug addiction crisis in the United States underscores the urgent need for innovative therapeutic strategies. This study embarked on an innovative and rigorous strategy to unearth potential drug repurposing candidates for opioid and cocaine addiction treatment, bridging the gap between transcriptomic data analysis and drug discovery. We initiated our approach by conducting differential gene expression analysis on addiction-related transcriptomic data to identify key genes. We propose a novel topological differentiation to identify key genes from a protein-protein interaction (PPI) network derived from DEGs. This method utilizes persistent Laplacians to accurately single out pivotal nodes within the network, conducting this analysis in a multiscale manner to ensure high reliability. Through rigorous literature validation, pathway analysis, and data-availability scrutiny, we identified three pivotal molecular targets, mTOR, mGluR5, and NMDAR, for drug repurposing from DrugBank. We crafted machine learning models employing two natural language processing (NLP)-based embeddings and a traditional 2D fingerprint, which demonstrated robust predictive ability in gauging binding affinities of DrugBank compounds to selected targets. Furthermore, we elucidated the interactions of promising drugs with the targets and evaluated their drug-likeness. This study delineates a multi-faceted and comprehensive analytical framework, amalgamating bioinformatics, topological data analysis and machine learning, for drug repurposing in addiction treatment, setting the stage for subsequent experimental validation. The versatility of the methods we developed allows for applications across a range of diseases and transcriptomic datasets.">
+      <div class="pr-d">
+        <span class="rank">8</span><span class="dot">·</span>
+        <span class="src src-arxiv">arxiv</span>
+        <span class="dot">·</span><a class="topic" href="/topics/docking-drug-discovery/">Docking &amp; Drug Discovery</a>
+        
+        
+      </div>
+      <h3><a href="/papers/2312-01272/">Multiscale Topology in Interactomic Network: From Transcriptome to Antiaddiction Drug Repurposing</a></h3>
+      <p class="pm">Hongyan Du, Guo-Wei Wei, Tingjun Hou · 2023-12-03 · 0 citations · score 0.0785</p>
+      <p class="dek2">Through rigorous literature validation, pathway analysis, and data-availability scrutiny, we identified three pivotal molecular targets, mTOR, mGluR5, and NMDAR, for drug repurposing from DrugBank.</p>
+      <div class="tagrow">
+        <a class="tag" href="/topics/docking-drug-discovery/">Docking &amp; Drug Discovery</a><a class="tag" href="/topics/synthetic-biology/">Synthetic Biology</a><a class="tag" href="/topics/single-cell-analysis/">Single-Cell Analysis</a>
+        <span class="muted small">difficulty 4/5 · potential 4/5</span>
+      </div>
+    </li>
+    
+    <li class="pr" data-id="2412.13722" data-topics="docking-drug-discovery " data-score="0.063316" data-published="2024-12-18" data-cited="0" data-search="Data-driven Discovery of Biophysical T Cell Receptor Co-specificity Rules Andrew G. T. Pyo Yuta Nagano Martina Milighetti James Henderson Curtis G. Callan Benny Chain Ned S. Wingreen Andreas Tiffeau-Mayer The biophysical interactions between the T cell receptor (TCR) and its ligands determine the specificity of the cellular immune response. However, the immense diversity of receptors and ligands has made it challenging to discover generalizable rules across the distinct binding affinity landscapes created by different ligands. Here, we present an optimization framework for discovering biophysical rules that predict whether TCRs share specificity to a ligand. Applying this framework to TCRs associated with a collection of SARS-CoV-2 peptides we systematically characterize how co-specificity depends on the type and position of amino-acid differences between receptors. We also demonstrate that the inferred rules generalize to ligands highly dissimilar to any seen during training. Our analysis reveals that matching of steric properties between substituted amino acids is more important for receptor co-specificity than the hydrophobic properties that prominently determine evolutionary substitutability. Our analysis also quantifies the substantial importance of positions not in direct contact with the peptide for specificity. These findings highlight the potential for data-driven approaches to uncover the molecular mechanisms underpinning the specificity of adaptive immune responses.">
+      <div class="pr-d">
+        <span class="rank">9</span><span class="dot">·</span>
+        <span class="src src-arxiv">arxiv</span>
+        <span class="dot">·</span><a class="topic" href="/topics/docking-drug-discovery/">Docking &amp; Drug Discovery</a>
+        
+        
+      </div>
+      <h3><a href="/papers/2412-13722/">Data-driven Discovery of Biophysical T Cell Receptor Co-specificity Rules</a></h3>
+      <p class="pm">Andrew G. T. Pyo, Yuta Nagano, Martina Milighetti, James Henderson, Curtis G. Callan, Benny Chain, Ned S. Wingreen, And… · 2024-12-18 · 0 citations · score 0.0633</p>
+      <p class="dek2">Applying this framework to TCRs associated with a collection of SARS-CoV-2 peptides we systematically characterize how co-specificity depends on the type and position of amino-acid differences between receptors.</p>
+      <div class="tagrow">
+        <a class="tag" href="/topics/docking-drug-discovery/">Docking &amp; Drug Discovery</a>
+        <span class="muted small">difficulty 4/5 · potential 4/5</span>
+      </div>
+    </li>
+    
+    <li class="pr" data-id="1911.07125" data-topics="genomics single-cell-analysis lab-automation structure-prediction " data-score="0.055954" data-published="2019-11-17" data-cited="0" data-search="Opportunities for artificial intelligence in advancing precision medicine Fabian V. Filipp Machine learning (ML), deep learning (DL), and artificial intelligence (AI) are of increasing importance in biomedicine. The goal of this work is to show progress in ML in digital health, to exemplify future needs and trends, and to identify any essential prerequisites of AI and ML for precision health. High-throughput technologies are delivering growing volumes of biomedical data, such as large-scale genome-wide sequencing assays, libraries of medical images, or drug perturbation screens of healthy, developing, and diseased tissue. Multi-omics data in biomedicine is deep and complex, offering an opportunity for data-driven insights and automated disease classification. Learning from these data will open our understanding and definition of healthy baselines and disease signatures. State-of-the-art applications of deep neural networks include digital image recognition, single cell clustering, and virtual drug screens, demonstrating breadths and power of ML in biomedicine. Significantly, AI and systems biology have embraced big data challenges and may enable novel biotechnology-derived therapies to facilitate the implementation of precision medicine approaches.">
+      <div class="pr-d">
+        <span class="rank">10</span><span class="dot">·</span>
+        <span class="src src-arxiv">arxiv</span>
+        <span class="dot">·</span><a class="topic" href="/topics/genomics/">Genomics</a>
+        
+        
+      </div>
+      <h3><a href="/papers/1911-07125/">Opportunities for artificial intelligence in advancing precision medicine</a></h3>
+      <p class="pm">Fabian V. Filipp · 2019-11-17 · 0 citations · score 0.0560</p>
+      <p class="dek2">Significantly, AI and systems biology have embraced big data challenges and may enable novel biotechnology-derived therapies to facilitate the implementation of precision medicine approaches.</p>
+      <div class="tagrow">
+        <a class="tag" href="/topics/genomics/">Genomics</a><a class="tag" href="/topics/single-cell-analysis/">Single-Cell Analysis</a><a class="tag" href="/topics/lab-automation/">Lab Automation</a><a class="tag" href="/topics/structure-prediction/">Structure Prediction</a>
+        <span class="muted small">difficulty 4/5 · potential 4/5</span>
+      </div>
+    </li>
+    
+    <li class="pr" data-id="2403.01078" data-topics="genomics single-cell-analysis " data-score="0.055385" data-published="2024-03-02" data-cited="0" data-search="$Γ$-VAE: Curvature regularized variational autoencoders for uncovering emergent low dimensional geometric structure in high dimensional data Jason Z. Kim Nicolas Perrin-Gilbert Erkan Narmanli Paul Klein Christopher R. Myers Itai Cohen Joshua J. Waterfall James P. Sethna Natural systems with emergent behaviors often organize along low-dimensional subsets of high-dimensional spaces. For example, despite the tens of thousands of genes in the human genome, the principled study of genomics is fruitful because biological processes rely on coordinated organization that results in lower dimensional phenotypes. To uncover this organization, many nonlinear dimensionality reduction techniques have successfully embedded high-dimensional data into low-dimensional spaces by preserving local similarities between data points. However, the nonlinearities in these methods allow for too much curvature to preserve general trends across multiple non-neighboring data clusters, thereby limiting their interpretability and generalizability to out-of-distribution data. Here, we address both of these limitations by regularizing the curvature of manifolds generated by variational autoencoders, a process we coin ``$Γ$-VAE&#39;&#39;. We demonstrate its utility using two example data sets: bulk RNA-seq from the The Cancer Genome Atlas (TCGA) and the Genotype Tissue Expression (GTEx); and single cell RNA-seq from a lineage tracing experiment in hematopoietic stem cell differentiation. We find that the resulting regularized manifolds identify mesoscale structure associated with different cancer cell types, and accurately re-embed tissues from completely unseen, out-of distribution cancers as if they were originally trained on them. Finally, we show that preserving long-range relationships to differentiated cells separates undifferentiated cells -- which have not yet specialized -- according to their eventual fate. Broadly, we anticipate that regularizing the curvature of generative models will enable more consistent, predictive, and generalizable models in any high-dimensional system with emergent low-dimensional behavior.">
+      <div class="pr-d">
+        <span class="rank">11</span><span class="dot">·</span>
+        <span class="src src-arxiv">arxiv</span>
+        <span class="dot">·</span><a class="topic" href="/topics/genomics/">Genomics</a>
+        
+        
+      </div>
+      <h3><a href="/papers/2403-01078/">$Γ$-VAE: Curvature regularized variational autoencoders for uncovering emergent low dimensional geometric structure in high dimensional data</a></h3>
+      <p class="pm">Jason Z. Kim, Nicolas Perrin-Gilbert, Erkan Narmanli, Paul Klein, Christopher R. Myers, Itai Cohen, Joshua J. Waterfall… · 2024-03-02 · 0 citations · score 0.0554</p>
+      <p class="dek2">Broadly, we anticipate that regularizing the curvature of generative models will enable more consistent, predictive, and generalizable models in any high-dimensional system with emergent low-dimensional behavior.</p>
+      <div class="tagrow">
+        <a class="tag" href="/topics/genomics/">Genomics</a><a class="tag" href="/topics/single-cell-analysis/">Single-Cell Analysis</a>
+        <span class="muted small">difficulty 4/5 · potential 3/5</span>
+      </div>
+    </li>
+    
+    <li class="pr" data-id="1004.5514" data-topics="genomics docking-drug-discovery structure-prediction " data-score="0.055233" data-published="2010-04-30" data-cited="0" data-search="Statistical-mechanical lattice models for protein-DNA binding in chromatin Vladimir B. Teif Karsten Rippe Statistical-mechanical lattice models for protein-DNA binding are well established as a method to describe complex ligand binding equilibriums measured in vitro with purified DNA and protein components. Recently, a new field of applications has opened up for this approach since it has become possible to experimentally quantify genome-wide protein occupancies in relation to the DNA sequence. In particular, the organization of the eukaryotic genome by histone proteins into a nucleoprotein complex termed chromatin has been recognized as a key parameter that controls the access of transcription factors to the DNA sequence. New approaches have to be developed to derive statistical mechanical lattice descriptions of chromatin-associated protein-DNA interactions. Here, we present the theoretical framework for lattice models of histone-DNA interactions in chromatin and investigate the (competitive) DNA binding of other chromosomal proteins and transcription factors. The results have a number of applications for quantitative models for the regulation of gene expression.">
+      <div class="pr-d">
+        <span class="rank">12</span><span class="dot">·</span>
+        <span class="src src-arxiv">arxiv</span>
+        <span class="dot">·</span><a class="topic" href="/topics/genomics/">Genomics</a>
+        
+        
+      </div>
+      <h3><a href="/papers/1004-5514/">Statistical-mechanical lattice models for protein-DNA binding in chromatin</a></h3>
+      <p class="pm">Vladimir B. Teif, Karsten Rippe · 2010-04-30 · 0 citations · score 0.0552</p>
+      <p class="dek2">The results have a number of applications for quantitative models for the regulation of gene expression.</p>
+      <div class="tagrow">
+        <a class="tag" href="/topics/genomics/">Genomics</a><a class="tag" href="/topics/docking-drug-discovery/">Docking &amp; Drug Discovery</a><a class="tag" href="/topics/structure-prediction/">Structure Prediction</a>
+        <span class="muted small">difficulty 4/5 · potential 4/5</span>
+      </div>
+    </li>
+    
+    <li class="pr" data-id="2110.07531" data-topics="docking-drug-discovery genomics structure-prediction " data-score="0.047953" data-published="2021-10-14" data-cited="0" data-search="Deep learning models for predicting RNA degradation via dual crowdsourcing Hannah K. Wayment-Steele Wipapat Kladwang Andrew M. Watkins Do Soon Kim Bojan Tunguz Walter Reade Maggie Demkin Jonathan Romano Roger Wellington-Oguri John J. Nicol Jiayang Gao Kazuki Onodera Kazuki Fujikawa Hanfei Mao Gilles Vandewiele Michele Tinti Bram Steenwinckel Takuya Ito Taiga Noumi Shujun He Keiichiro Ishi Youhan Lee Fatih Öztürk Anthony Chiu Emin Öztürk Karim Amer Mohamed Fares Eterna Participants Rhiju Das Messenger RNA-based medicines hold immense potential, as evidenced by their rapid deployment as COVID-19 vaccines. However, worldwide distribution of mRNA molecules has been limited by their thermostability, which is fundamentally limited by the intrinsic instability of RNA molecules to a chemical degradation reaction called in-line hydrolysis. Predicting the degradation of an RNA molecule is a key task in designing more stable RNA-based therapeutics. Here, we describe a crowdsourced machine learning competition (&quot;Stanford OpenVaccine&quot;) on Kaggle, involving single-nucleotide resolution measurements on 6043 102-130-nucleotide diverse RNA constructs that were themselves solicited through crowdsourcing on the RNA design platform Eterna. The entire experiment was completed in less than 6 months, and 41% of nucleotide-level predictions from the winning model were within experimental error of the ground truth measurement. Furthermore, these models generalized to blindly predicting orthogonal degradation data on much longer mRNA molecules (504-1588 nucleotides) with improved accuracy compared to previously published models. Top teams integrated natural language processing architectures and data augmentation techniques with predictions from previous dynamic programming models for RNA secondary structure. These results indicate that such models are capable of representing in-line hydrolysis with excellent accuracy, supporting their use for designing stabilized messenger RNAs. The integration of two crowdsourcing platforms, one for data set creation and another for machine learning, may be fruitful for other urgent problems that demand scientific discovery on rapid timescales.">
+      <div class="pr-d">
+        <span class="rank">13</span><span class="dot">·</span>
+        <span class="src src-arxiv">arxiv</span>
+        <span class="dot">·</span><a class="topic" href="/topics/docking-drug-discovery/">Docking &amp; Drug Discovery</a>
+        
+        
+      </div>
+      <h3><a href="/papers/2110-07531/">Deep learning models for predicting RNA degradation via dual crowdsourcing</a></h3>
+      <p class="pm">Hannah K. Wayment-Steele, Wipapat Kladwang, Andrew M. Watkins, Do Soon Kim, Bojan Tunguz, Walter Reade, Maggie Demkin, … · 2021-10-14 · 0 citations · score 0.0480</p>
+      <p class="dek2">Messenger RNA-based medicines hold immense potential, as evidenced by their rapid deployment as COVID-19 vaccines.</p>
+      <div class="tagrow">
+        <a class="tag" href="/topics/docking-drug-discovery/">Docking &amp; Drug Discovery</a><a class="tag" href="/topics/genomics/">Genomics</a><a class="tag" href="/topics/structure-prediction/">Structure Prediction</a>
+        <span class="muted small">difficulty 3/5 · potential 4/5</span>
+      </div>
+    </li>
+    
+    <li class="pr" data-id="2201.00889" data-topics="molecular-dynamics structure-prediction docking-drug-discovery " data-score="0.047417" data-published="2022-01-03" data-cited="0" data-search="Biased Hypothesis Formation From Projection Pursuit John Patterson Chris Avery Tyler Grear Donald J. Jacobs The effect of bias on hypothesis formation is characterized for an automated data-driven projection pursuit neural network to extract and select features for binary classification of data streams. This intelligent exploratory process partitions a complete vector state space into disjoint subspaces to create working hypotheses quantified by similarities and differences observed between two groups of labeled data streams. Data streams are typically time sequenced, and may exhibit complex spatio-temporal patterns. For example, given atomic trajectories from molecular dynamics simulation, the machine&#39;s task is to quantify dynamical mechanisms that promote function by comparing protein mutants, some known to function while others are nonfunctional. Utilizing synthetic two-dimensional molecules that mimic the dynamics of functional and nonfunctional proteins, biases are identified and controlled in both the machine learning model and selected training data under different contexts. The refinement of a working hypothesis converges to a statistically robust multivariate perception of the data based on a context-dependent perspective. Including diverse perspectives during data exploration enhances interpretability of the multivariate characterization of similarities and differences.">
+      <div class="pr-d">
+        <span class="rank">14</span><span class="dot">·</span>
+        <span class="src src-arxiv">arxiv</span>
+        <span class="dot">·</span><a class="topic" href="/topics/molecular-dynamics/">Molecular Dynamics</a>
+        
+        
+      </div>
+      <h3><a href="/papers/2201-00889/">Biased Hypothesis Formation From Projection Pursuit</a></h3>
+      <p class="pm">John Patterson, Chris Avery, Tyler Grear, Donald J. Jacobs · 2022-01-03 · 0 citations · score 0.0474</p>
+      <p class="dek2">Including diverse perspectives during data exploration enhances interpretability of the multivariate characterization of similarities and differences.</p>
+      <div class="tagrow">
+        <a class="tag" href="/topics/molecular-dynamics/">Molecular Dynamics</a><a class="tag" href="/topics/structure-prediction/">Structure Prediction</a><a class="tag" href="/topics/docking-drug-discovery/">Docking &amp; Drug Discovery</a>
+        <span class="muted small">difficulty 4/5 · potential 4/5</span>
+      </div>
+    </li>
+    
+    <li class="pr" data-id="2505.11610" data-topics="docking-drug-discovery protein-design " data-score="0.046501" data-published="2025-05-16" data-cited="0" data-search="Foundation Models for AI-Enabled Biological Design Asher Moldwin Amarda Shehu This paper surveys foundation models for AI-enabled biological design, focusing on recent developments in applying large-scale, self-supervised models to tasks such as protein engineering, small molecule design, and genomic sequence design. Though this domain is evolving rapidly, this survey presents and discusses a taxonomy of current models and methods. The focus is on challenges and solutions in adapting these models for biological applications, including biological sequence modeling architectures, controllability in generation, and multi-modal integration. The survey concludes with a discussion of open problems and future directions, offering concrete next-steps to improve the quality of biological sequence generation.">
+      <div class="pr-d">
+        <span class="rank">15</span><span class="dot">·</span>
+        <span class="src src-arxiv">arxiv</span>
+        <span class="dot">·</span><a class="topic" href="/topics/docking-drug-discovery/">Docking &amp; Drug Discovery</a>
+        
+        
+      </div>
+      <h3><a href="/papers/2505-11610/">Foundation Models for AI-Enabled Biological Design</a></h3>
+      <p class="pm">Asher Moldwin, Amarda Shehu · 2025-05-16 · 0 citations · score 0.0465</p>
+      <p class="dek2">The survey concludes with a discussion of open problems and future directions, offering concrete next-steps to improve the quality of biological sequence generation.</p>
+      <div class="tagrow">
+        <a class="tag" href="/topics/docking-drug-discovery/">Docking &amp; Drug Discovery</a><a class="tag" href="/topics/protein-design/">Protein Design</a>
+        <span class="muted small">difficulty 5/5 · potential 3/5</span>
+      </div>
+    </li>
+    
+    <li class="pr" data-id="2104.04883" data-topics="genomics structure-prediction protein-language-models " data-score="0.04392" data-published="2021-04-11" data-cited="0" data-search="Graph Representation Learning in Biomedicine Michelle M. Li Kexin Huang Marinka Zitnik Biomedical networks (or graphs) are universal descriptors for systems of interacting elements, from molecular interactions and disease co-morbidity to healthcare systems and scientific knowledge. Advances in artificial intelligence, specifically deep learning, have enabled us to model, analyze, and learn with such networked data. In this review, we put forward an observation that long-standing principles of systems biology and medicine -- while often unspoken in machine learning research -- provide the conceptual grounding for representation learning on graphs, explain its current successes and limitations, and even inform future advancements. We synthesize a spectrum of algorithmic approaches that, at their core, leverage graph topology to embed networks into compact vector spaces. We also capture the breadth of ways in which representation learning has dramatically improved the state-of-the-art in biomedical machine learning. Exemplary domains covered include identifying variants underlying complex traits, disentangling behaviors of single cells and their effects on health, assisting in diagnosis and treatment of patients, and developing safe and effective medicines.">
+      <div class="pr-d">
+        <span class="rank">16</span><span class="dot">·</span>
+        <span class="src src-arxiv">arxiv</span>
+        <span class="dot">·</span><a class="topic" href="/topics/genomics/">Genomics</a>
+        
+        
+      </div>
+      <h3><a href="/papers/2104-04883/">Graph Representation Learning in Biomedicine</a></h3>
+      <p class="pm">Michelle M. Li, Kexin Huang, Marinka Zitnik · 2021-04-11 · 0 citations · score 0.0439</p>
+      <p class="dek2">We also capture the breadth of ways in which representation learning has dramatically improved the state-of-the-art in biomedical machine learning.</p>
+      <div class="tagrow">
+        <a class="tag" href="/topics/genomics/">Genomics</a><a class="tag" href="/topics/structure-prediction/">Structure Prediction</a><a class="tag" href="/topics/protein-language-models/">Protein Language Models</a>
+        <span class="muted small">difficulty 5/5 · potential 2/5</span>
+      </div>
+    </li>
+    
+    <li class="pr" data-id="2107.08987" data-topics="docking-drug-discovery " data-score="0.040857" data-published="2021-07-19" data-cited="0" data-search="Analysis of training and seed bias in small molecules generated with a conditional graph-based variational autoencoder -- Insights for practical AI-driven molecule generation Seung-gu Kang Joseph A. Morrone Jeffrey K. Weber Wendy D. Cornell The application of deep learning to generative molecule design has shown early promise for accelerating lead series development. However, questions remain concerning how factors like training, dataset, and seed bias impact the technology&#39;s utility to medicine and computational chemists. In this work, we analyze the impact of seed and training bias on the output of an activity-conditioned graph-based variational autoencoder (VAE). Leveraging a massive, labeled dataset corresponding to the dopamine D2 receptor, our graph-based generative model is shown to excel in producing desired conditioned activities and favorable unconditioned physical properties in generated molecules. We implement an activity swapping method that allows for the activation, deactivation, or retention of activity of molecular seeds, and we apply independent deep learning classifiers to verify the generative results. Overall, we uncover relationships between noise, molecular seeds, and training set selection across a range of latent-space sampling procedures, providing important insights for practical AI-driven molecule generation.">
+      <div class="pr-d">
+        <span class="rank">17</span><span class="dot">·</span>
+        <span class="src src-arxiv">arxiv</span>
+        <span class="dot">·</span><a class="topic" href="/topics/docking-drug-discovery/">Docking &amp; Drug Discovery</a>
+        
+        
+      </div>
+      <h3><a href="/papers/2107-08987/">Analysis of training and seed bias in small molecules generated with a conditional graph-based variational autoencoder -- Insights for practical AI-driven molecule generation</a></h3>
+      <p class="pm">Seung-gu Kang, Joseph A. Morrone, Jeffrey K. Weber, Wendy D. Cornell · 2021-07-19 · 0 citations · score 0.0409</p>
+      <p class="dek2">Leveraging a massive, labeled dataset corresponding to the dopamine D2 receptor, our graph-based generative model is shown to excel in producing desired conditioned activities and favorable unconditioned physical properties in generated mo…</p>
+      <div class="tagrow">
+        <a class="tag" href="/topics/docking-drug-discovery/">Docking &amp; Drug Discovery</a>
+        <span class="muted small">difficulty 5/5 · potential 3/5</span>
+      </div>
+    </li>
+    
+    <li class="pr" data-id="2211.03208" data-topics="docking-drug-discovery lab-automation " data-score="0.037192" data-published="2022-11-06" data-cited="0" data-search="Recent Developments in Structure-Based Virtual Screening Approaches Christoph Gorgulla Drug development is a wide scientific field that faces many challenges these days. Among them are extremely high development costs, long development times, as well as a low number of new drugs that are approved each year. To solve these problems, new and innovate technologies are needed that make the drug discovery process of small-molecules more time and cost-efficient, and which allow to target previously undruggable target classes such as protein-protein interactions. Structure-based virtual screenings have become a leading contender in this context. In this review, we give an introduction to the foundations of structure-based virtual screenings, and survey their progress in the past few years. We outline key principles, recent success stories, new methods, available software, and promising future research directions. Virtual screenings have an enormous potential for the development of new small-molecule drugs, and are already starting to transform early-stage drug discovery.">
+      <div class="pr-d">
+        <span class="rank">18</span><span class="dot">·</span>
+        <span class="src src-arxiv">arxiv</span>
+        <span class="dot">·</span><a class="topic" href="/topics/docking-drug-discovery/">Docking &amp; Drug Discovery</a>
+        
+        
+      </div>
+      <h3><a href="/papers/2211-03208/">Recent Developments in Structure-Based Virtual Screening Approaches</a></h3>
+      <p class="pm">Christoph Gorgulla · 2022-11-06 · 0 citations · score 0.0372</p>
+      <p class="dek2">Virtual screenings have an enormous potential for the development of new small-molecule drugs, and are already starting to transform early-stage drug discovery.</p>
+      <div class="tagrow">
+        <a class="tag" href="/topics/docking-drug-discovery/">Docking &amp; Drug Discovery</a><a class="tag" href="/topics/lab-automation/">Lab Automation</a>
+        <span class="muted small">difficulty 4/5 · potential 4/5</span>
+      </div>
+    </li>
+    
+    <li class="pr" data-id="2012.04035" data-topics="structure-prediction docking-drug-discovery protein-language-models genomics " data-score="0.036021" data-published="2020-12-07" data-cited="0" data-search="ATOM3D: Tasks On Molecules in Three Dimensions Raphael J. L. Townshend Martin Vögele Patricia Suriana Alexander Derry Alexander Powers Yianni Laloudakis Sidhika Balachandar Bowen Jing Brandon Anderson Stephan Eismann Risi Kondor Russ B. Altman Ron O. Dror Computational methods that operate on three-dimensional molecular structure have the potential to solve important questions in biology and chemistry. In particular, deep neural networks have gained significant attention, but their widespread adoption in the biomolecular domain has been limited by a lack of either systematic performance benchmarks or a unified toolkit for interacting with molecular data. To address this, we present ATOM3D, a collection of both novel and existing benchmark datasets spanning several key classes of biomolecules. We implement several classes of three-dimensional molecular learning methods for each of these tasks and show that they consistently improve performance relative to methods based on one- and two-dimensional representations. The specific choice of architecture proves to be critical for performance, with three-dimensional convolutional networks excelling at tasks involving complex geometries, graph networks performing well on systems requiring detailed positional information, and the more recently developed equivariant networks showing significant promise. Our results indicate that many molecular problems stand to gain from three-dimensional molecular learning, and that there is potential for improvement on many tasks which remain underexplored. To lower the barrier to entry and facilitate further developments in the field, we also provide a comprehensive suite of tools for dataset processing, model training, and evaluation in our open-source atom3d Python package. All datasets are available for download from https://www.atom3d.ai .">
+      <div class="pr-d">
+        <span class="rank">19</span><span class="dot">·</span>
+        <span class="src src-arxiv">arxiv</span>
+        <span class="dot">·</span><a class="topic" href="/topics/structure-prediction/">Structure Prediction</a>
+        
+        
+      </div>
+      <h3><a href="/papers/2012-04035/">ATOM3D: Tasks On Molecules in Three Dimensions</a></h3>
+      <p class="pm">Raphael J. L. Townshend, Martin Vögele, Patricia Suriana, Alexander Derry, Alexander Powers, Yianni Laloudakis, Sidhika… · 2020-12-07 · 0 citations · score 0.0360</p>
+      <p class="dek2">To address this, we present ATOM3D, a collection of both novel and existing benchmark datasets spanning several key classes of biomolecules.</p>
+      <div class="tagrow">
+        <a class="tag" href="/topics/structure-prediction/">Structure Prediction</a><a class="tag" href="/topics/docking-drug-discovery/">Docking &amp; Drug Discovery</a><a class="tag" href="/topics/protein-language-models/">Protein Language Models</a><a class="tag" href="/topics/genomics/">Genomics</a>
+        <span class="muted small">difficulty 5/5 · potential 3/5</span>
+      </div>
+    </li>
+    
+    <li class="pr" data-id="2512.22820" data-topics="molecular-dynamics structure-prediction genomics synthetic-biology " data-score="0.029045" data-published="2025-12-28" data-cited="0" data-search="Epigenetic state encodes locus-specific chromatin mechanics Guang Shi D. Thirumalai Chromatin is repeatedly deformed in vivo during transcription, nuclear remodeling, and confined migration - yet how mechanical response varies from locus to locus, and how it relates to epigenetic state, remains unclear. We develop a theory to infer locus-specific viscoelasticity from three-dimensional genome organization. Using chromatin structures derived from contact maps, we calculate frequency-dependent storage and loss moduli for individual loci and establish that the mechanical properties are determined both by chromatin epigenetic marks and organization. On large length scales, chromatin exhibits Rouse-like viscoelastic scaling, but this coarse behavior masks extensive heterogeneity at the single-locus level. Loci segregate into two mechanical subpopulations with distinct longest relaxation times: one characterized by single-timescale and another by multi-timescale relaxation. The multi-timescale loci are strongly enriched in active marks, and the longest relaxation time for individual loci correlates inversely with effective local stiffness. Pull-release simulations further predict a time-dependent susceptibility: H3K27ac-rich loci deform more under sustained forcing yet can resist brief, large impulses. At finer genomic scales, promoters, enhancers, and gene bodies emerge as &quot;viscoelastic islands&quot; aligned with their focal interactions. Together, these results suggest that chromatin viscoelasticity is an organized, epigenetically coupled property of the 3D genome, providing a mechanistic layer that may influence enhancer-promoter communication, condensate-mediated organization, and response to cellular mechanical stress. The prediction that locus-specific mechanics in chromatin are controlled by 3D structures as well as the epigenetic states is amenable to experimental test.">
+      <div class="pr-d">
+        <span class="rank">20</span><span class="dot">·</span>
+        <span class="src src-arxiv">arxiv</span>
+        <span class="dot">·</span><a class="topic" href="/topics/molecular-dynamics/">Molecular Dynamics</a>
+        
+        
+      </div>
+      <h3><a href="/papers/2512-22820/">Epigenetic state encodes locus-specific chromatin mechanics</a></h3>
+      <p class="pm">Guang Shi, D. Thirumalai · 2025-12-28 · 0 citations · score 0.0290</p>
+      <p class="dek2">Pull-release simulations further predict a time-dependent susceptibility: H3K27ac-rich loci deform more under sustained forcing yet can resist brief, large impulses.</p>
+      <div class="tagrow">
+        <a class="tag" href="/topics/molecular-dynamics/">Molecular Dynamics</a><a class="tag" href="/topics/structure-prediction/">Structure Prediction</a><a class="tag" href="/topics/genomics/">Genomics</a><a class="tag" href="/topics/synthetic-biology/">Synthetic Biology</a>
+        <span class="muted small">difficulty 4/5 · potential 4/5</span>
+      </div>
+    </li>
+    
+    <li class="pr" data-id="2601.16151" data-topics="genomics docking-drug-discovery " data-score="0.025175" data-published="2026-01-22" data-cited="0" data-search="In vitro binding energies capture Klf4 occupancy across the human genome Anne Schwager Jonas Neipel Yahor Savich Douglas Diehl Frank Jülicher Anthony A. Hyman Stephan W. Grill Transcription factors (TFs) regulate gene expression by binding to specific genomic loci determined by DNA sequence. Their sequence specificity is commonly summarized by a consensus binding motif. However, eukaryotic genomes contain billions of low-affinity DNA sequences to which TFs associate with a sequence-dependent binding energy. We currently lack insight into how the genomic sequence defines this spectrum of binding energies and the resulting pattern of TF localization. Here, we set out to obtain a quantitative understanding of sequence-dependent TF binding to both motif and non-motif sequences. We achieve this by first pursuing accurate measurements of physical binding energies of the human TF Klf4 to a library of short DNA sequences in a fluorescence-anisotropy-based bulk competitive binding assay. Second, we show that the highly non-linear sequence dependence of Klf4 binding energies can be captured by combining a linear model of binding energies with an Ising model of the coupled recognition of nucleotides by a TF. We find that this statistical mechanics model parametrized by our in vitro measurements captures Klf4 binding patterns on individual long DNA molecules stretched in the optical tweezer, and is predictive for Klf4 occupancy across the entire human genome without additional fit parameters.">
+      <div class="pr-d">
+        <span class="rank">21</span><span class="dot">·</span>
+        <span class="src src-arxiv">arxiv</span>
+        <span class="dot">·</span><a class="topic" href="/topics/genomics/">Genomics</a>
+        
+        
+      </div>
+      <h3><a href="/papers/2601-16151/">In vitro binding energies capture Klf4 occupancy across the human genome</a></h3>
+      <p class="pm">Anne Schwager, Jonas Neipel, Yahor Savich, Douglas Diehl, Frank Jülicher, Anthony A. Hyman, Stephan W. Grill · 2026-01-22 · 0 citations · score 0.0252</p>
+      <p class="dek2">We achieve this by first pursuing accurate measurements of physical binding energies of the human TF Klf4 to a library of short DNA sequences in a fluorescence-anisotropy-based bulk competitive binding assay.</p>
+      <div class="tagrow">
+        <a class="tag" href="/topics/genomics/">Genomics</a><a class="tag" href="/topics/docking-drug-discovery/">Docking &amp; Drug Discovery</a>
+        <span class="muted small">difficulty 5/5 · potential 2/5</span>
+      </div>
+    </li>
+    
+    <li class="pr" data-id="1007.4521" data-topics="genomics structure-prediction " data-score="0.010432" data-published="2010-07-26" data-cited="0" data-search="Rules for biological regulation based on error minimization Guy Shinar Erez Dekel Tsvi Tlusty Uri Alon The control of gene expression involves complex mechanisms that show large variation in design. For example, genes can be turned on either by the binding of an activator (positive control) or the unbinding of a repressor (negative control). What determines the choice of mode of control for each gene? This study proposes rules for gene regulation based on the assumption that free regulatory sites are exposed to nonspecific binding errors, whereas sites bound to their cognate regulators are protected from errors. Hence, the selected mechanisms keep the sites bound to their designated regulators for most of the time, thus minimizing fitness-reducing errors. This offers an explanation of the empirically demonstrated Savageau demand rule: Genes that are needed often in the natural environment tend to be regulated by activators, and rarely needed genes tend to be regulated by repressors; in both cases, sites are bound for most of the time, and errors are minimized. The fitness advantage of error minimization appears to be readily selectable. The present approach can also generate rules for multi-regulator systems. The error-minimization framework raises several experimentally testable hypotheses. It may also apply to other biological regulation systems, such as those involving protein-protein interactions.">
+      <div class="pr-d">
+        <span class="rank">22</span><span class="dot">·</span>
+        <span class="src src-arxiv">arxiv</span>
+        <span class="dot">·</span><a class="topic" href="/topics/genomics/">Genomics</a>
+        
+        
+      </div>
+      <h3><a href="/papers/1007-4521/">Rules for biological regulation based on error minimization</a></h3>
+      <p class="pm">Guy Shinar, Erez Dekel, Tsvi Tlusty, Uri Alon · 2010-07-26 · 0 citations · score 0.0104</p>
+      <p class="dek2">It may also apply to other biological regulation systems, such as those involving protein-protein interactions.</p>
+      <div class="tagrow">
+        <a class="tag" href="/topics/genomics/">Genomics</a><a class="tag" href="/topics/structure-prediction/">Structure Prediction</a>
+        <span class="muted small">difficulty 5/5 · potential 3/5</span>
+      </div>
+    </li>
+    
+  </ol>
+</section>
+
+</main>
+<footer class="foot">
+  <div class="w footin">
+    <div>
+      <strong>Research Forge — Protein &amp; Biotech</strong>
+      <p>Protein science and biotechnology: structure prediction, protein language models, protein design, docking and drug discovery, genomics, molecular dynamics, synthetic biology, single-cell analysis and lab automation.</p>
+      <p class="muted">Week 2026-W52 · 22 papers · 9 topics · 5 prototypes · 3 repos</p>
+    </div>
+    <div class="footlinks">
+      <a href="/papers/">Papers</a><a href="/topics/">Topics</a><a href="/radar/">Radar</a>
+      <a href="/prototypes/">Prototypes</a><a href="/library/">Library</a><a href="/issues/">Weekly Letter</a>
+      <a href="/llms.txt">llms.txt</a><a href="/api/v1/index.json">API</a><a href="/feed.xml">RSS</a>
+    </div>
+  </div>
+  <div class="w fineprint">Metadata and abstracts are stored with links to originals; no PDFs are redistributed. Summaries are original pipeline wording. Generated by research-forge.</div>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

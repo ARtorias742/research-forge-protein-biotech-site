@@ -62,6 +62,161 @@ See `REPRODUCTION_REPORT.md`. Verdicts are generated only from measured artifact
 and pre-declared tolerances; out-of-scope paper claims are marked NOT ATTEMPTED.
 
 
+## Implementation — `src/method.py`
+
+```python
+"""Synthetic single-cell RNA-seq normalization, variable-gene selection, k-means clustering
+and Adjusted Rand Index evaluation. Synthetic data only — educational workflow.
+"""
+from __future__ import annotations
+import numpy as np
+
+
+def make_counts(n_cells=60, n_genes=30, n_types=3, seed=0):
+    rng = np.random.default_rng(seed)
+    types = np.repeat(np.arange(n_types), n_cells // n_types)
+    if len(types) < n_cells:
+        types = np.concatenate([types, [n_types - 1] * (n_cells - len(types))])
+    base = rng.gamma(shape=1.5, scale=2.0, size=(n_cells, n_genes))
+    markers = [0, 1, 2]
+    for c in range(n_cells):
+        t = types[c]
+        base[c, markers[t] * 5: markers[t] * 5 + 5] += 12.0
+    counts = rng.poisson(base).astype(float)
+    return counts, types
+
+
+def normalize_log1p(counts):
+    lib = counts.sum(axis=1, keepdims=True)
+    lib[lib == 0] = 1.0
+    return np.log1p(counts / lib * np.median(lib.sum(axis=1)))
+
+
+def select_variable_genes(X, n_genes=10):
+    var = X.var(axis=0)
+    idx = np.argsort(var)[::-1][:n_genes]
+    return X[:, idx]
+
+
+def kmeans(X, k=3, seed=0, iterations=50):
+    rng = np.random.default_rng(seed)
+    # deterministic k-means++-style init
+    centers = [X[rng.integers(len(X))]]
+    for _ in range(1, k):
+        d = np.min(np.stack([np.sum((X - c) ** 2, axis=1) for c in centers]), axis=0)
+        probs = d / d.sum() if d.sum() > 0 else np.ones(len(X)) / len(X)
+        centers.append(X[rng.choice(len(X), p=probs)])
+    centers = np.array(centers)
+    labels = np.zeros(len(X), dtype=int)
+    for _ in range(iterations):
+        dists = np.stack([np.sum((X - c) ** 2, axis=1) for c in centers], axis=1)
+        new_labels = np.argmin(dists, axis=1)
+        if np.array_equal(new_labels, labels):
+            break
+        labels = new_labels
+        for j in range(k):
+            members = X[labels == j]
+            if len(members):
+                centers[j] = members.mean(axis=0)
+    return labels, centers
+
+
+def adjusted_rand_index(a, b):
+    a = np.asarray(a); b = np.asarray(b)
+    n = len(a)
+    if n < 2:
+        return 1.0
+    comb = lambda x: x * (x - 1) / 2.0
+    # contingency table
+    classes_a = sorted(set(a.tolist())); classes_b = sorted(set(b.tolist()))
+    table = np.array([[np.sum((a == ca) & (b == cb)) for cb in classes_b] for ca in classes_a])
+    sum_ij = float(np.sum(comb(table)))
+    sum_i = float(np.sum(comb(table.sum(axis=1))))
+    sum_j = float(np.sum(comb(table.sum(axis=0))))
+    total = comb(n)
+    expected = sum_i * sum_j / total if total > 0 else 0.0
+    max_index = 0.5 * (sum_i + sum_j)
+    denom = max_index - expected
+    return 1.0 if denom == 0 else (sum_ij - expected) / denom
+
+
+def pipeline(seed=0):
+    counts, types = make_counts(seed=seed)
+    X = normalize_log1p(counts)
+    X = select_variable_genes(X, 10)
+    X = (X - X.mean(axis=0)) / (X.std(axis=0) + 1e-9)
+    labels, _centers = kmeans(X, k=3, seed=seed)
+    return adjusted_rand_index(types, labels), labels, types
+
+```
+
+## Verification tests — `tests/test_method.py`
+
+```python
+import sys
+from pathlib import Path
+import numpy as np
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+import method
+
+
+def test_ari_identity_and_permutation():
+    """ARI is 1 for identical clusterings, invariant to label permutation, 0 for random-ish"""
+    a = np.array([0, 0, 1, 1, 2, 2])
+    assert abs(method.adjusted_rand_index(a, a) - 1.0) < 1e-9
+    assert abs(method.adjusted_rand_index(a, np.array([2, 2, 0, 0, 1, 1])) - 1.0) < 1e-9
+    assert method.adjusted_rand_index(a, np.array([0, 1, 0, 1, 0, 1])) < 1.0
+
+
+def test_normalization_and_shapes():
+    """Normalized counts are log1p non-negative and have expected shape"""
+    counts, types = method.make_counts(seed=0)
+    X = method.normalize_log1p(counts)
+    assert X.shape == counts.shape
+    assert np.all(X >= 0)
+    assert len(types) == counts.shape[0]
+
+
+def test_clustering_recovers_planted_cell_types():
+    """k-means on variable genes recovers planted cell types (ARI > 0.6)"""
+    ari, labels, types = method.pipeline(seed=0)
+    assert ari > 0.6
+    assert len(set(labels.tolist())) <= 3
+
+
+def test_pipeline_deterministic_for_seed():
+    """Same seed yields identical cluster labels"""
+    _, l1, _ = method.pipeline(seed=3)
+    _, l2, _ = method.pipeline(seed=3)
+    assert np.array_equal(l1, l2)
+
+```
+
+## Benchmark — `benchmark.py`
+
+```python
+import argparse, json, sys
+from pathlib import Path
+import numpy as np
+sys.path.insert(0, "src")
+import method
+
+def main():
+    ap = argparse.ArgumentParser(); ap.add_argument("--seeds", type=int, default=5); ap.add_argument("--out", default="results/measurements.json")
+    a = ap.parse_args()
+    aris = [method.pipeline(seed=s)[0] for s in range(a.seeds)]
+    out = {"deterministic": False, "seeds": list(range(a.seeds)),
+           "measurements": {
+               "adjusted_rand_index": {"mean": float(np.mean(aris)), "std": float(np.std(aris)), "n": a.seeds, "deterministic": False, "aliases": ["ari", "clustering accuracy"], "evidence": "results/measurements.json"}},
+           "properties": [{"name": "ari_above_0.6", "passed": float(np.mean(aris)) > 0.6}],
+           "missing_inputs": ["Real public scRNA dataset not downloaded; synthetic count matrix used."]}
+    Path(a.out).parent.mkdir(parents=True, exist_ok=True)
+    Path(a.out).write_text(json.dumps(out, indent=2))
+if __name__ == "__main__":
+    main()
+
+```
+
 ## Reproduction Report
 
 # Reproduction Report: Distinguishing Cell Phenotype Using Cell Epigenotype

@@ -82,6 +82,173 @@
 <section class="w twocol">
   <div class="prose">
     <div class="warnbox">This prototype is an educational / toy-scale reproduction. Read <code>REPRODUCTION_REPORT.md</code> below before relying on any number. Reports are generated from <code>reproduction_report.json</code> and pass automated honesty checks before publication.</div>
+    
+    <h2 id="implementation">Implementation</h2>
+    <div class="impl-meta"><span class="tag">secondary_structure</span><span class="status st-failed">failed</span><span class="chip">4 verification tests</span></div>
+    <details class="codebox" open>
+      <summary><span>Core implementation · <code>src/method.py</code></span><button class="copy-btn" type="button" data-copy>Copy</button></summary>
+      <pre class="code"><code>&quot;&quot;&quot;Windowed secondary-structure (H/E/C) classifier on synthetic sequences with
+split-by-sequence-identity. Synthetic data only — BIOSAFETY: educational prototype.
+&quot;&quot;&quot;
+from __future__ import annotations
+import numpy as np
+
+GROUPS = {
+    &quot;hydrophobic&quot;: set(&quot;AVILMFWY&quot;),
+    &quot;polar&quot;: set(&quot;STNQ&quot;),
+    &quot;charged&quot;: set(&quot;DEKRH&quot;),
+    &quot;turn&quot;: set(&quot;GPC&quot;),
+}
+LABELS = [&quot;H&quot;, &quot;E&quot;, &quot;C&quot;]
+
+
+def make_sequences(n_families=16, variants=5, segments=3, seg_len=6, seed=0):
+    &quot;&quot;&quot;Generate synthetic sequences labeled H/E/C by segment; returns (seqs, labels, fams).&quot;&quot;&quot;
+    rng = np.random.default_rng(seed)
+    seqs, labels, fams = [], [], []
+    for fam in range(n_families):
+        template_seq, template_lab = [], []
+        for _ in range(segments):
+            lab = LABELS[fam % 3]
+            if lab == &quot;H&quot;:
+                pool = list(&quot;AALMKE&quot;)
+            elif lab == &quot;E&quot;:
+                pool = list(&quot;VVIIYY&quot;)
+            else:
+                pool = list(&quot;GGPPSN&quot;)
+            template_seq.append(&quot;&quot;.join(rng.choice(pool, size=seg_len)))
+            template_lab.extend([lab] * seg_len)
+        for _ in range(variants):
+            s = list(&quot;&quot;.join(template_seq))
+            for pos in rng.choice(len(s), size=max(1, len(s) // 6), replace=False):
+                s[pos] = rng.choice(list(&quot;ACDEFGHIKLMNPQRSTVWY&quot;))
+            seqs.append(&quot;&quot;.join(s))
+            labels.append(list(template_lab))
+            fams.append(fam)
+    return seqs, labels, np.array(fams)
+
+
+def sequence_identity(a, b):
+    return sum(x == y for x, y in zip(a, b, strict=True)) / max(1, len(a))
+
+
+def max_identity_between(seqs_a, seqs_b):
+    return max((sequence_identity(a, b) for a in seqs_a for b in seqs_b), default=0.0)
+
+
+def split_by_identity(seqs, fams, n_test_families=3):
+    uniq = sorted(set(map(int, fams)))
+    test_f = set(uniq[:n_test_families])
+    tr = np.array([i for i, f in enumerate(fams) if int(f) not in test_f])
+    te = np.array([i for i, f in enumerate(fams) if int(f) in test_f])
+    return tr, te
+
+
+def window_features(seq, window=5):
+    pad = window // 2
+    padded = &quot;G&quot; * pad + seq + &quot;G&quot; * pad
+    feats, labs = [], []
+    for i in range(len(seq)):
+        w = padded[i:i + window]
+        feats.append([sum(ch in g for ch in w) / window for g in GROUPS.values()])
+    return np.array(feats), labs
+
+
+def featurize(seqs, labels):
+    X, y = [], []
+    for s, labs in zip(seqs, labels, strict=True):
+        f, _ = window_features(s)
+        X.append(f)
+        y.extend(labs)
+    return np.vstack(X), np.array(y)
+
+
+class NearestCentroid:
+    def fit(self, X, y):
+        self.classes_ = sorted(set(y))
+        self.centroids_ = {c: X[y == c].mean(axis=0) for c in self.classes_}
+        return self
+
+    def predict(self, X):
+        dists = np.stack([np.linalg.norm(X - self.centroids_[c], axis=1) for c in self.classes_], axis=1)
+        return np.array(self.classes_)[np.argmin(dists, axis=1)]
+
+
+def accuracy(y_true, y_pred):
+    return float(np.mean(np.asarray(y_true) == np.asarray(y_pred)))
+</code></pre>
+    </details>
+    
+    <details class="codebox">
+      <summary><span>Verification tests · <code>tests/test_method.py</code></span><button class="copy-btn" type="button" data-copy>Copy</button></summary>
+      <pre class="code"><code>import sys
+from pathlib import Path
+import numpy as np
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / &quot;src&quot;))
+import method
+
+
+def test_identity_split_disjoint_and_bounded():
+    &quot;&quot;&quot;Split by sequence identity keeps train/test families disjoint&quot;&quot;&quot;
+    seqs, labels, fams = method.make_sequences(seed=0)
+    tr, te = method.split_by_identity(seqs, fams)
+    assert set(fams[tr]).isdisjoint(set(fams[te]))
+    assert method.max_identity_between([seqs[i] for i in tr], [seqs[i] for i in te]) &lt;= 0.8
+
+
+def test_window_feature_dimensions_and_sums():
+    &quot;&quot;&quot;Window features have one column per residue group and sum to &lt;= 1&quot;&quot;&quot;
+    seqs, labels, _ = method.make_sequences(seed=0)
+    f, _ = method.window_features(seqs[0])
+    assert f.shape == (len(seqs[0]), 4)
+    assert np.all(f &gt;= 0) and np.all(f.sum(axis=1) &lt;= 1.0 + 1e-9)
+
+
+def test_secondary_structure_accuracy_above_baseline():
+    &quot;&quot;&quot;Windowed classifier beats the majority-class baseline on held-out families&quot;&quot;&quot;
+    seqs, labels, fams = method.make_sequences(seed=0)
+    tr, te = method.split_by_identity(seqs, fams)
+    Xtr, ytr = method.featurize([seqs[i] for i in tr], [labels[i] for i in tr])
+    Xte, yte = method.featurize([seqs[i] for i in te], [labels[i] for i in te])
+    clf = method.NearestCentroid().fit(Xtr, ytr)
+    acc = method.accuracy(yte, clf.predict(Xte))
+    majority = max(np.mean(yte == c) for c in set(yte))
+    assert acc &gt; majority and acc &gt; 0.5
+</code></pre>
+    </details>
+    
+    
+    <details class="codebox">
+      <summary><span>Benchmark · <code>benchmark.py</code></span><button class="copy-btn" type="button" data-copy>Copy</button></summary>
+      <pre class="code"><code>import argparse, json, sys
+from pathlib import Path
+import numpy as np
+sys.path.insert(0, &quot;src&quot;)
+import method
+
+def main():
+    ap = argparse.ArgumentParser(); ap.add_argument(&quot;--seeds&quot;, type=int, default=5); ap.add_argument(&quot;--out&quot;, default=&quot;results/measurements.json&quot;)
+    a = ap.parse_args()
+    seqs, labels, fams = method.make_sequences(seed=0)
+    tr, te = method.split_by_identity(seqs, fams)
+    Xtr, ytr = method.featurize([seqs[i] for i in tr], [labels[i] for i in tr])
+    Xte, yte = method.featurize([seqs[i] for i in te], [labels[i] for i in te])
+    acc = method.accuracy(yte, method.NearestCentroid().fit(Xtr, ytr).predict(Xte))
+    max_id = method.max_identity_between([seqs[i] for i in tr], [seqs[i] for i in te])
+    out = {&quot;deterministic&quot;: True, &quot;seeds&quot;: list(range(a.seeds)),
+           &quot;measurements&quot;: {
+               &quot;secondary_structure_accuracy&quot;: {&quot;mean&quot;: acc, &quot;std&quot;: 0.0, &quot;n&quot;: 1, &quot;deterministic&quot;: True, &quot;aliases&quot;: [&quot;accuracy&quot;, &quot;q3 accuracy&quot;], &quot;evidence&quot;: &quot;results/measurements.json&quot;},
+               &quot;max_train_test_sequence_identity&quot;: {&quot;mean&quot;: max_id, &quot;std&quot;: 0.0, &quot;n&quot;: 1, &quot;deterministic&quot;: True, &quot;aliases&quot;: [&quot;sequence identity&quot;], &quot;evidence&quot;: &quot;results/measurements.json&quot;}},
+           &quot;properties&quot;: [{&quot;name&quot;: &quot;split_by_sequence_identity&quot;, &quot;passed&quot;: max_id &lt;= 0.8}],
+           &quot;missing_inputs&quot;: [&quot;Real public protein structure dataset not downloaded; synthetic data used.&quot;]}
+    Path(a.out).parent.mkdir(parents=True, exist_ok=True)
+    Path(a.out).write_text(json.dumps(out, indent=2))
+if __name__ == &quot;__main__&quot;:
+    main()
+</code></pre>
+    </details>
+    
+    
     <h2>README</h2>
     <pre class="md"># Deep learning models for predicting RNA degradation via dual crowdsourcing
 

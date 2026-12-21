@@ -62,6 +62,166 @@ See `REPRODUCTION_REPORT.md`. Verdicts are generated only from measured artifact
 and pre-declared tolerances; out-of-scope paper claims are marked NOT ATTEMPTED.
 
 
+## Implementation — `src/method.py`
+
+```python
+"""k-mer protein sequence embeddings + ridge property predictor with split-by-sequence-identity.
+Synthetic data only — BIOSAFETY: educational prototype, no pathogen/toxin/virulence work.
+"""
+from __future__ import annotations
+import hashlib
+import numpy as np
+
+ALPHABET = "ACDEFGHIKLMNPQRSTVWY"
+AA_WEIGHT = {"C": 1.5, "W": 1.0, "K": 0.5, "H": 0.4, "M": 0.3}
+
+
+def make_sequences(n_families=16, variants=5, length=12, seed=0):
+    """Return (sequences, property, family_ids) with family-clustered sequence variants."""
+    rng = np.random.default_rng(seed)
+    seqs, props, fams = [], [], []
+    for fam in range(n_families):
+        template = list(rng.choice(list(ALPHABET), size=length))
+        for _ in range(variants):
+            s = template.copy()
+            for pos in rng.choice(length, size=max(1, length // 4), replace=False):
+                s[pos] = rng.choice(list(ALPHABET))
+            seq = "".join(s)
+            seqs.append(seq)
+            props.append(sum(AA_WEIGHT.get(ch, 0.0) for ch in seq) + rng.normal(0, 0.15))
+            fams.append(fam)
+    return seqs, np.array(props), np.array(fams)
+
+
+def sequence_identity(a, b):
+    """Positional identity fraction between equal-length sequences."""
+    if len(a) != len(b) or not a:
+        return 0.0
+    return sum(x == y for x, y in zip(a, b, strict=True)) / len(a)
+
+
+def max_identity_between(seqs_a, seqs_b):
+    if not len(seqs_a) or not len(seqs_b):
+        return 0.0
+    return max(sequence_identity(a, b) for a in seqs_a for b in seqs_b)
+
+
+def split_by_identity(seqs, fams, n_test_families=3):
+    """Split by family (sequence identity groups) to prevent leakage."""
+    uniq = sorted(set(map(int, fams)))
+    test_f = set(uniq[:n_test_families])
+    tr = np.array([i for i, f in enumerate(fams) if int(f) not in test_f])
+    te = np.array([i for i, f in enumerate(fams) if int(f) in test_f])
+    return tr, te
+
+
+def kmer_embed(seq, k=2, dim=128):
+    """Hashed k-mer count vector: explicit unigram counts (20 dims) + hashed bigrams."""
+    vec = np.zeros(dim)
+    for ch in seq:
+        if ch in ALPHABET:
+            vec[ALPHABET.index(ch)] += 1.0
+    for i in range(len(seq) - k + 1):
+        kmer = seq[i:i+k]
+        h = int.from_bytes(hashlib.blake2b(kmer.encode(), digest_size=4).digest(), "big")
+        vec[20 + (h % (dim - 20))] += 1.0
+    return vec
+
+
+def featurize(seqs):
+    return np.vstack([kmer_embed(s) for s in seqs])
+
+
+def fit_ridge(X, y, lam=1.0):
+    Xb = np.column_stack([X, np.ones(len(X))])
+    reg = np.eye(Xb.shape[1]) * lam
+    reg[-1, -1] = 0.0
+    return np.linalg.solve(Xb.T @ Xb + reg, Xb.T @ np.asarray(y))
+
+
+def predict(coeffs, X):
+    Xb = np.column_stack([X, np.ones(len(X))])
+    return Xb @ coeffs
+
+
+def r_squared(y_true, y_pred):
+    ss_res = float(np.sum((np.asarray(y_true) - np.asarray(y_pred)) ** 2))
+    ss_tot = float(np.sum((np.asarray(y_true) - np.mean(y_true)) ** 2))
+    return 1.0 - ss_res / max(ss_tot, 1e-12)
+
+```
+
+## Verification tests — `tests/test_method.py`
+
+```python
+import sys
+from pathlib import Path
+import numpy as np
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+import method
+
+
+def test_identity_split_has_no_leakage():
+    """Train/test sequences share no family and stay below identity threshold"""
+    seqs, y, fams = method.make_sequences(seed=0)
+    tr, te = method.split_by_identity(seqs, fams)
+    assert set(fams[tr]).isdisjoint(set(fams[te]))
+    assert method.max_identity_between([seqs[i] for i in tr], [seqs[i] for i in te]) <= 0.75
+
+
+def test_embedding_is_normalised_and_deterministic():
+    """k-mer embedding is deterministic, non-negative and length-sensitive"""
+    v = method.kmer_embed("ACDEFGHIKLMN")
+    v2 = method.kmer_embed("ACDEFGHIKLMN")
+    assert np.allclose(v, v2)
+    assert np.all(v >= 0)
+    assert v.sum() > method.kmer_embed("ACD").sum()
+
+
+def test_property_predictor_beats_baseline():
+    """Ridge predictor on k-mer embeddings beats mean baseline on held-out families (R^2 > 0.5)"""
+    seqs, y, fams = method.make_sequences(seed=0)
+    tr, te = method.split_by_identity(seqs, fams)
+    X = method.featurize(seqs)
+    coeffs = method.fit_ridge(X[tr], y[tr])
+    pred = method.predict(coeffs, X[te])
+    r2 = method.r_squared(y[te], pred)
+    baseline_r2 = method.r_squared(y[te], np.full(len(te), np.mean(y[tr])))
+    assert r2 > 0.5 and r2 > baseline_r2
+
+```
+
+## Benchmark — `benchmark.py`
+
+```python
+import argparse, json, sys
+from pathlib import Path
+import numpy as np
+sys.path.insert(0, "src")
+import method
+
+def main():
+    ap = argparse.ArgumentParser(); ap.add_argument("--seeds", type=int, default=5); ap.add_argument("--out", default="results/measurements.json")
+    a = ap.parse_args()
+    seqs, y, fams = method.make_sequences(seed=0)
+    tr, te = method.split_by_identity(seqs, fams)
+    X = method.featurize(seqs)
+    coeffs = method.fit_ridge(X[tr], y[tr])
+    r2 = method.r_squared(y[te], method.predict(coeffs, X[te]))
+    max_id = method.max_identity_between([seqs[i] for i in tr], [seqs[i] for i in te])
+    out = {"deterministic": True, "seeds": list(range(a.seeds)),
+           "measurements": {
+               "heldout_r2_identity_split": {"mean": r2, "std": 0.0, "n": 1, "deterministic": True, "aliases": ["r2", "property prediction"], "evidence": "results/measurements.json"},
+               "max_train_test_sequence_identity": {"mean": max_id, "std": 0.0, "n": 1, "deterministic": True, "aliases": ["sequence identity"], "evidence": "results/measurements.json"}},
+           "properties": [{"name": "split_by_sequence_identity", "passed": max_id <= 0.75}],
+           "missing_inputs": ["Real public protein dataset not downloaded; synthetic family-clustered sequences used."]}
+    Path(a.out).parent.mkdir(parents=True, exist_ok=True)
+    Path(a.out).write_text(json.dumps(out, indent=2))
+if __name__ == "__main__":
+    main()
+
+```
+
 ## Reproduction Report
 
 # Reproduction Report: Metalic: Meta-Learning In-Context with Protein Language Models

@@ -272,3 +272,19 @@ pre.md{white-space:pre-wrap;word-break:break-word;background:var(--surface);bord
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
 }
+
+/* implementation / code viewer */
+.impl-meta{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:10px 0 16px}
+.codebox{border:1px solid var(--rule);border-radius:13px;background:var(--surface);margin:0 0 14px;overflow:hidden}
+.codebox>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 14px;cursor:pointer;list-style:none;font:600 13px/1.3 var(--sans);color:var(--ink);background:var(--sunk);border-bottom:1px solid transparent}
+.codebox>summary::-webkit-details-marker{display:none}
+.codebox[open]>summary{border-bottom-color:var(--rule)}
+.codebox>summary::before{content:"▸";color:var(--muted);margin-right:2px;transition:transform .15s}
+.codebox[open]>summary::before{transform:rotate(90deg)}
+.codebox>summary>span{flex:1}
+.copy-btn{border:1px solid var(--rule-2);border-radius:7px;background:var(--surface);color:var(--muted);font:600 11px/1 var(--sans);padding:5px 9px;cursor:pointer}
+.copy-btn:hover{color:var(--ink);border-color:var(--ink)}
+pre.code{margin:0;padding:16px;overflow-x:auto;font:12px/1.65 var(--mono);color:var(--ink-2);background:color-mix(in srgb,var(--surface) 88%,var(--sunk));tab-size:4}
+.runrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:11px 13px;border:1px dashed var(--rule-2);border-radius:11px;margin:0 0 16px;font-size:12.5px}
+.runrow strong{font:700 10.5px/1 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.runrow code{white-space:pre-wrap;word-break:break-word}

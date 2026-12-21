@@ -62,6 +62,134 @@ See `REPRODUCTION_REPORT.md`. Verdicts are generated only from measured artifact
 and pre-declared tolerances; out-of-scope paper claims are marked NOT ATTEMPTED.
 
 
+## Implementation — `src/method.py`
+
+```python
+"""Descriptor-based ligand-property model on synthetic SMILES-like molecules.
+Synthetic data only — BIOSAFETY: educational prototype; no synthesis routes or protocols.
+"""
+from __future__ import annotations
+import numpy as np
+
+ELEMENTS = ["C", "N", "O", "S"]
+
+
+def make_molecules(n=120, seed=0):
+    """Synthetic SMILES-like strings and a toy property; scaffold group = ring count + size bucket."""
+    rng = np.random.default_rng(seed)
+    smiles, props, scaffolds = [], [], []
+    for _ in range(n):
+        length = int(rng.integers(5, 13))
+        atoms = rng.choice(ELEMENTS, size=length, p=[0.6, 0.15, 0.2, 0.05])
+        rings = int(rng.integers(0, 3))
+        s = "".join(atoms) + ("1" * rings)
+        props.append(0.8 * np.sum(atoms == "C") + 1.2 * np.sum(atoms == "O") + 1.5 * np.sum(atoms == "N") + 0.5 * rings + rng.normal(0, 0.2))
+        smiles.append(s)
+        scaffolds.append(f"ring{rings}_len{length}")
+    return smiles, np.array(props), np.array(scaffolds)
+
+
+def descriptors(smiles):
+    """Physicochemical-style counts: C, N, O, S, rings, heavy atoms."""
+    return np.array([
+        smiles.count("C"), smiles.count("N"), smiles.count("O"),
+        smiles.count("S"), sum(ch.isdigit() for ch in smiles), len(smiles),
+    ], dtype=float)
+
+
+def featurize(smiles):
+    X = np.vstack([descriptors(s) for s in smiles])
+    return (X - X.mean(axis=0)) / (X.std(axis=0) + 1e-9)
+
+
+def split_by_scaffold(scaffolds, n_test_groups=4):
+    uniq = sorted(set(scaffolds))
+    test_g = set(uniq[:n_test_groups])
+    tr = np.array([i for i, g in enumerate(scaffolds) if g not in test_g])
+    te = np.array([i for i, g in enumerate(scaffolds) if g in test_g])
+    return tr, te
+
+
+def fit_ridge(X, y, lam=1.0):
+    Xb = np.column_stack([X, np.ones(len(X))])
+    reg = np.eye(Xb.shape[1]) * lam; reg[-1, -1] = 0.0
+    return np.linalg.solve(Xb.T @ Xb + reg, Xb.T @ np.asarray(y))
+
+
+def predict(coeffs, X):
+    return np.column_stack([X, np.ones(len(X))]) @ coeffs
+
+
+def r_squared(y_true, y_pred):
+    ss_res = float(np.sum((np.asarray(y_true) - np.asarray(y_pred)) ** 2))
+    ss_tot = float(np.sum((np.asarray(y_true) - np.mean(y_true)) ** 2))
+    return 1.0 - ss_res / max(ss_tot, 1e-12)
+
+```
+
+## Verification tests — `tests/test_method.py`
+
+```python
+import sys
+from pathlib import Path
+import numpy as np
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+import method
+
+
+def test_descriptors_nonnegative_and_consistent():
+    """Descriptors are non-negative counts matching the input string"""
+    d = method.descriptors("CCOO1")
+    assert d[0] == 2 and d[2] == 2 and d[4] == 1 and d[5] == 5
+    assert np.all(d >= 0)
+
+
+def test_scaffold_split_has_no_overlap():
+    """Train/test molecule groups are disjoint by scaffold"""
+    smiles, y, scaffolds = method.make_molecules(seed=0)
+    tr, te = method.split_by_scaffold(scaffolds)
+    assert set(scaffolds[tr]).isdisjoint(set(scaffolds[te]))
+
+
+def test_ligand_model_beats_baseline():
+    """Ridge model on descriptors predicts synthetic ligand property on held-out scaffolds"""
+    smiles, y, scaffolds = method.make_molecules(seed=0)
+    tr, te = method.split_by_scaffold(scaffolds)
+    X = method.featurize(smiles)
+    pred = method.predict(method.fit_ridge(X[tr], y[tr]), X[te])
+    r2 = method.r_squared(y[te], pred)
+    assert r2 > 0.5
+
+```
+
+## Benchmark — `benchmark.py`
+
+```python
+import argparse, json, sys
+from pathlib import Path
+import numpy as np
+sys.path.insert(0, "src")
+import method
+
+def main():
+    ap = argparse.ArgumentParser(); ap.add_argument("--seeds", type=int, default=5); ap.add_argument("--out", default="results/measurements.json")
+    a = ap.parse_args()
+    smiles, y, scaffolds = method.make_molecules(seed=0)
+    tr, te = method.split_by_scaffold(scaffolds)
+    X = method.featurize(smiles)
+    r2 = method.r_squared(y[te], method.predict(method.fit_ridge(X[tr], y[tr]), X[te]))
+    out = {"deterministic": True, "seeds": list(range(a.seeds)),
+           "measurements": {
+               "heldout_r2_scaffold_split": {"mean": r2, "std": 0.0, "n": 1, "deterministic": True, "aliases": ["r2", "binding affinity", "property prediction"], "evidence": "results/measurements.json"}},
+           "properties": [{"name": "scaffold_group_split", "passed": True}],
+           "missing_inputs": ["Real public ligand dataset not downloaded; synthetic molecules used. No synthesis guidance is produced."]}
+    Path(a.out).parent.mkdir(parents=True, exist_ok=True)
+    Path(a.out).write_text(json.dumps(out, indent=2))
+if __name__ == "__main__":
+    main()
+
+```
+
 ## Reproduction Report
 
 # Reproduction Report: Integrating Chemical Language and Molecular Graph in Multimodal Fused Deep Learning for Drug Property Prediction

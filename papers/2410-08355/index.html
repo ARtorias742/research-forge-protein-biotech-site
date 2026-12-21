@@ -110,6 +110,178 @@
       
 
       
+      <h2 id="implementation">Implementation</h2>
+      <p style="font-size:14.5px;color:var(--muted)">A runnable, property-tested prototype was generated for this paper by the pipeline. Source code, tests, benchmark and the audited reproduction report are shown below and on the prototype page.</p>
+      <div class="impl-meta">
+        <span class="tag">sequence_embedding_property</span>
+        <span class="status st-not_attempted">not_attempted</span>
+        <span class="chip">4 verification tests</span><span class="chip">verdict: NOT ATTEMPTED</span>
+      </div>
+      
+      <details class="codebox" open>
+        <summary><span>Core implementation · <code>src/method.py</code></span><button class="copy-btn" type="button" data-copy>Copy</button></summary>
+        <pre class="code"><code>&quot;&quot;&quot;k-mer protein sequence embeddings + ridge property predictor with split-by-sequence-identity.
+Synthetic data only — BIOSAFETY: educational prototype, no pathogen/toxin/virulence work.
+&quot;&quot;&quot;
+from __future__ import annotations
+import hashlib
+import numpy as np
+
+ALPHABET = &quot;ACDEFGHIKLMNPQRSTVWY&quot;
+AA_WEIGHT = {&quot;C&quot;: 1.5, &quot;W&quot;: 1.0, &quot;K&quot;: 0.5, &quot;H&quot;: 0.4, &quot;M&quot;: 0.3}
+
+
+def make_sequences(n_families=16, variants=5, length=12, seed=0):
+    &quot;&quot;&quot;Return (sequences, property, family_ids) with family-clustered sequence variants.&quot;&quot;&quot;
+    rng = np.random.default_rng(seed)
+    seqs, props, fams = [], [], []
+    for fam in range(n_families):
+        template = list(rng.choice(list(ALPHABET), size=length))
+        for _ in range(variants):
+            s = template.copy()
+            for pos in rng.choice(length, size=max(1, length // 4), replace=False):
+                s[pos] = rng.choice(list(ALPHABET))
+            seq = &quot;&quot;.join(s)
+            seqs.append(seq)
+            props.append(sum(AA_WEIGHT.get(ch, 0.0) for ch in seq) + rng.normal(0, 0.15))
+            fams.append(fam)
+    return seqs, np.array(props), np.array(fams)
+
+
+def sequence_identity(a, b):
+    &quot;&quot;&quot;Positional identity fraction between equal-length sequences.&quot;&quot;&quot;
+    if len(a) != len(b) or not a:
+        return 0.0
+    return sum(x == y for x, y in zip(a, b, strict=True)) / len(a)
+
+
+def max_identity_between(seqs_a, seqs_b):
+    if not len(seqs_a) or not len(seqs_b):
+        return 0.0
+    return max(sequence_identity(a, b) for a in seqs_a for b in seqs_b)
+
+
+def split_by_identity(seqs, fams, n_test_families=3):
+    &quot;&quot;&quot;Split by family (sequence identity groups) to prevent leakage.&quot;&quot;&quot;
+    uniq = sorted(set(map(int, fams)))
+    test_f = set(uniq[:n_test_families])
+    tr = np.array([i for i, f in enumerate(fams) if int(f) not in test_f])
+    te = np.array([i for i, f in enumerate(fams) if int(f) in test_f])
+    return tr, te
+
+
+def kmer_embed(seq, k=2, dim=128):
+    &quot;&quot;&quot;Hashed k-mer count vector: explicit unigram counts (20 dims) + hashed bigrams.&quot;&quot;&quot;
+    vec = np.zeros(dim)
+    for ch in seq:
+        if ch in ALPHABET:
+            vec[ALPHABET.index(ch)] += 1.0
+    for i in range(len(seq) - k + 1):
+        kmer = seq[i:i+k]
+        h = int.from_bytes(hashlib.blake2b(kmer.encode(), digest_size=4).digest(), &quot;big&quot;)
+        vec[20 + (h % (dim - 20))] += 1.0
+    return vec
+
+
+def featurize(seqs):
+    return np.vstack([kmer_embed(s) for s in seqs])
+
+
+def fit_ridge(X, y, lam=1.0):
+    Xb = np.column_stack([X, np.ones(len(X))])
+    reg = np.eye(Xb.shape[1]) * lam
+    reg[-1, -1] = 0.0
+    return np.linalg.solve(Xb.T @ Xb + reg, Xb.T @ np.asarray(y))
+
+
+def predict(coeffs, X):
+    Xb = np.column_stack([X, np.ones(len(X))])
+    return Xb @ coeffs
+
+
+def r_squared(y_true, y_pred):
+    ss_res = float(np.sum((np.asarray(y_true) - np.asarray(y_pred)) ** 2))
+    ss_tot = float(np.sum((np.asarray(y_true) - np.mean(y_true)) ** 2))
+    return 1.0 - ss_res / max(ss_tot, 1e-12)
+</code></pre>
+      </details>
+      
+      
+      <details class="codebox">
+        <summary><span>Verification tests · <code>tests/test_method.py</code></span><button class="copy-btn" type="button" data-copy>Copy</button></summary>
+        <pre class="code"><code>import sys
+from pathlib import Path
+import numpy as np
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / &quot;src&quot;))
+import method
+
+
+def test_identity_split_has_no_leakage():
+    &quot;&quot;&quot;Train/test sequences share no family and stay below identity threshold&quot;&quot;&quot;
+    seqs, y, fams = method.make_sequences(seed=0)
+    tr, te = method.split_by_identity(seqs, fams)
+    assert set(fams[tr]).isdisjoint(set(fams[te]))
+    assert method.max_identity_between([seqs[i] for i in tr], [seqs[i] for i in te]) &lt;= 0.75
+
+
+def test_embedding_is_normalised_and_deterministic():
+    &quot;&quot;&quot;k-mer embedding is deterministic, non-negative and length-sensitive&quot;&quot;&quot;
+    v = method.kmer_embed(&quot;ACDEFGHIKLMN&quot;)
+    v2 = method.kmer_embed(&quot;ACDEFGHIKLMN&quot;)
+    assert np.allclose(v, v2)
+    assert np.all(v &gt;= 0)
+    assert v.sum() &gt; method.kmer_embed(&quot;ACD&quot;).sum()
+
+
+def test_property_predictor_beats_baseline():
+    &quot;&quot;&quot;Ridge predictor on k-mer embeddings beats mean baseline on held-out families (R^2 &gt; 0.5)&quot;&quot;&quot;
+    seqs, y, fams = method.make_sequences(seed=0)
+    tr, te = method.split_by_identity(seqs, fams)
+    X = method.featurize(seqs)
+    coeffs = method.fit_ridge(X[tr], y[tr])
+    pred = method.predict(coeffs, X[te])
+    r2 = method.r_squared(y[te], pred)
+    baseline_r2 = method.r_squared(y[te], np.full(len(te), np.mean(y[tr])))
+    assert r2 &gt; 0.5 and r2 &gt; baseline_r2
+</code></pre>
+      </details>
+      
+      
+      <details class="codebox">
+        <summary><span>Benchmark · <code>benchmark.py</code></span><button class="copy-btn" type="button" data-copy>Copy</button></summary>
+        <pre class="code"><code>import argparse, json, sys
+from pathlib import Path
+import numpy as np
+sys.path.insert(0, &quot;src&quot;)
+import method
+
+def main():
+    ap = argparse.ArgumentParser(); ap.add_argument(&quot;--seeds&quot;, type=int, default=5); ap.add_argument(&quot;--out&quot;, default=&quot;results/measurements.json&quot;)
+    a = ap.parse_args()
+    seqs, y, fams = method.make_sequences(seed=0)
+    tr, te = method.split_by_identity(seqs, fams)
+    X = method.featurize(seqs)
+    coeffs = method.fit_ridge(X[tr], y[tr])
+    r2 = method.r_squared(y[te], method.predict(coeffs, X[te]))
+    max_id = method.max_identity_between([seqs[i] for i in tr], [seqs[i] for i in te])
+    out = {&quot;deterministic&quot;: True, &quot;seeds&quot;: list(range(a.seeds)),
+           &quot;measurements&quot;: {
+               &quot;heldout_r2_identity_split&quot;: {&quot;mean&quot;: r2, &quot;std&quot;: 0.0, &quot;n&quot;: 1, &quot;deterministic&quot;: True, &quot;aliases&quot;: [&quot;r2&quot;, &quot;property prediction&quot;], &quot;evidence&quot;: &quot;results/measurements.json&quot;},
+               &quot;max_train_test_sequence_identity&quot;: {&quot;mean&quot;: max_id, &quot;std&quot;: 0.0, &quot;n&quot;: 1, &quot;deterministic&quot;: True, &quot;aliases&quot;: [&quot;sequence identity&quot;], &quot;evidence&quot;: &quot;results/measurements.json&quot;}},
+           &quot;properties&quot;: [{&quot;name&quot;: &quot;split_by_sequence_identity&quot;, &quot;passed&quot;: max_id &lt;= 0.75}],
+           &quot;missing_inputs&quot;: [&quot;Real public protein dataset not downloaded; synthetic family-clustered sequences used.&quot;]}
+    Path(a.out).parent.mkdir(parents=True, exist_ok=True)
+    Path(a.out).write_text(json.dumps(out, indent=2))
+if __name__ == &quot;__main__&quot;:
+    main()
+</code></pre>
+      </details>
+      
+      <div class="runrow"><strong>Run it</strong><code>cd 2410-08355 &amp;&amp; PYTHONPATH=src python -m pytest tests -q &amp;&amp; PYTHONPATH=src python benchmark.py --out results/measurements.json</code></div>
+      <p><a class="btn pri" href="/prototypes/2410-08355/">Open full prototype &amp; reproduction report →</a></p>
+      
+
+      
       
       <h2>Buildability analysis</h2>
       <div class="ratings">

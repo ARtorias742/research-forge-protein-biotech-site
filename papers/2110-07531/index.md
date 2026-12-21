@@ -42,8 +42,101 @@ Messenger RNA-based medicines hold immense potential, as evidenced by their rapi
 - Inputs: paper abstract and metadata; toy/synthetic inputs per template secondary_structure
 - Outputs: measured properties / benchmark results; REPRODUCTION_REPORT.md
 
-## Prototype
+## Implementation
 
 - Status: **failed** · Template: `secondary_structure`
-- [Prototype page](/research-forge-protein-biotech-site/prototypes/2110-07531/index.md)
+- Files: `README.md`, `benchmark.py`, `demo.ipynb`, `requirements.txt`, `src/method.py`, `tests/test_method.py`
+- [Prototype & source code](/research-forge-protein-biotech-site/prototypes/2110-07531/index.md)
 - [REPRODUCTION_REPORT.md](/research-forge-protein-biotech-site/prototypes/2110-07531/index.md#reproduction-report)
+
+```python
+"""Windowed secondary-structure (H/E/C) classifier on synthetic sequences with
+split-by-sequence-identity. Synthetic data only — BIOSAFETY: educational prototype.
+"""
+from __future__ import annotations
+import numpy as np
+
+GROUPS = {
+    "hydrophobic": set("AVILMFWY"),
+    "polar": set("STNQ"),
+    "charged": set("DEKRH"),
+    "turn": set("GPC"),
+}
+LABELS = ["H", "E", "C"]
+
+
+def make_sequences(n_families=16, variants=5, segments=3, seg_len=6, seed=0):
+    """Generate synthetic sequences labeled H/E/C by segment; returns (seqs, labels, fams)."""
+    rng = np.random.default_rng(seed)
+    seqs, labels, fams = [], [], []
+    for fam in range(n_families):
+        template_seq, template_lab = [], []
+        for _ in range(segments):
+            lab = LABELS[fam % 3]
+            if lab == "H":
+                pool = list("AALMKE")
+            elif lab == "E":
+                pool = list("VVIIYY")
+            else:
+                pool = list("GGPPSN")
+            template_seq.append("".join(rng.choice(pool, size=seg_len)))
+            template_lab.extend([lab] * seg_len)
+        for _ in range(variants):
+            s = list("".join(template_seq))
+            for pos in rng.choice(len(s), size=max(1, len(s) // 6), replace=False):
+                s[pos] = rng.choice(list("ACDEFGHIKLMNPQRSTVWY"))
+            seqs.append("".join(s))
+            labels.append(list(template_lab))
+            fams.append(fam)
+    return seqs, labels, np.array(fams)
+
+
+def sequence_identity(a, b):
+    return sum(x == y for x, y in zip(a, b, strict=True)) / max(1, len(a))
+
+
+def max_identity_between(seqs_a, seqs_b):
+    return max((sequence_identity(a, b) for a in seqs_a for b in seqs_b), default=0.0)
+
+
+def split_by_identity(seqs, fams, n_test_families=3):
+    uniq = sorted(set(map(int, fams)))
+    test_f = set(uniq[:n_test_families])
+    tr = np.array([i for i, f in enumerate(fams) if int(f) not in test_f])
+    te = np.array([i for i, f in enumerate(fams) if int(f) in test_f])
+    return tr, te
+
+
+def window_features(seq, window=5):
+    pad = window // 2
+    padded = "G" * pad + seq + "G" * pad
+    feats, labs = [], []
+    for i in range(len(seq)):
+        w = padded[i:i + window]
+        feats.append([sum(ch in g for ch in w) / window for g in GROUPS.values()])
+    return np.array(feats), labs
+
+
+def featurize(seqs, labels):
+    X, y = [], []
+    for s, labs in zip(seqs, labels, strict=True):
+        f, _ = window_features(s)
+        X.append(f)
+        y.extend(labs)
+    return np.vstack(X), np.array(y)
+
+
+class NearestCentroid:
+    def fit(self, X, y):
+        self.classes_ = sorted(set(y))
+        self.centroids_ = {c: X[y == c].mean(axis=0) for c in self.classes_}
+        return self
+
+    def predict(self, X):
+        dists = np.stack([np.linalg.norm(X - self.centroids_[c], axis=1) for c in self.classes_], axis=1)
+        return np.array(self.classes_)[np.argmin(dists, axis=1)]
+
+
+def accuracy(y_true, y_pred):
+    return float(np.mean(np.asarray(y_true) == np.asarray(y_pred)))
+```

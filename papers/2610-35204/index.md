@@ -41,8 +41,77 @@ Learning molecular models of RNA requires simulation data that capture conformat
 - Inputs: paper abstract and metadata; dataset: The; toy/synthetic inputs per template md_toy
 - Outputs: measured properties / benchmark results; REPRODUCTION_REPORT.md
 
-## Prototype
+## Implementation
 
 - Status: **not_attempted** · Template: `md_toy`
-- [Prototype page](/research-forge-protein-biotech-site/prototypes/2610-35204/index.md)
+- Files: `README.md`, `benchmark.py`, `demo.ipynb`, `requirements.txt`, `src/method.py`, `tests/test_method.py`
+- [Prototype & source code](/research-forge-protein-biotech-site/prototypes/2610-35204/index.md)
 - [REPRODUCTION_REPORT.md](/research-forge-protein-biotech-site/prototypes/2610-35204/index.md#reproduction-report)
+
+```python
+"""Velocity-Verlet integration of a toy Lennard-Jones particle system (dimensionless units).
+Educational physics simulation — BIOSAFETY: no biological protocols.
+"""
+from __future__ import annotations
+import numpy as np
+
+EPSILON = 1.0
+SIGMA = 1.0
+MASS = 1.0
+
+
+def lj_potential(r):
+    sr6 = (SIGMA / r) ** 6
+    return 4.0 * EPSILON * (sr6 * sr6 - sr6)
+
+
+def lj_force_magnitude(r):
+    """Radial force magnitude F(r) = -dV/dr (positive = repulsive)."""
+    sr6 = (SIGMA / r) ** 6
+    return 24.0 * EPSILON / r * (2.0 * sr6 * sr6 - sr6)
+
+
+def total_energy(pos, vel):
+    pe = 0.0
+    n = len(pos)
+    for i in range(n):
+        for j in range(i + 1, n):
+            r = float(np.linalg.norm(pos[i] - pos[j]))
+            pe += lj_potential(r)
+    ke = 0.5 * MASS * float(np.sum(vel * vel))
+    return ke + pe, ke, pe
+
+
+def forces(pos):
+    f = np.zeros_like(pos)
+    n = len(pos)
+    for i in range(n):
+        for j in range(n):
+            if i == j:
+                continue
+            d = pos[i] - pos[j]
+            r = float(np.linalg.norm(d))
+            fmag = lj_force_magnitude(r)
+            f[i] += fmag * d / r
+    return f
+
+
+def velocity_verlet(pos, vel, dt=0.002, steps=500):
+    pos = np.asarray(pos, dtype=float).copy()
+    vel = np.asarray(vel, dtype=float).copy()
+    f = forces(pos)
+    energies = [total_energy(pos, vel)[0]]
+    for _ in range(steps):
+        vel = vel + 0.5 * dt * f / MASS
+        pos = pos + dt * vel
+        f = forces(pos)
+        vel = vel + 0.5 * dt * f / MASS
+        energies.append(total_energy(pos, vel)[0])
+    return pos, vel, np.array(energies)
+
+
+def dimer_initial(separation=1.12):
+    pos = np.array([[0.0, 0.0, 0.0], [separation, 0.0, 0.0]])
+    vel = np.array([[0.0, 0.0, 0.0], [0.0, 0.0, 0.0]])
+    return pos, vel
+```

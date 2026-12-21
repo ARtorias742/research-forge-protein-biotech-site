@@ -104,6 +104,173 @@
       
 
       
+      <h2 id="implementation">Implementation</h2>
+      <p style="font-size:14.5px;color:var(--muted)">A runnable, property-tested prototype was generated for this paper by the pipeline. Source code, tests, benchmark and the audited reproduction report are shown below and on the prototype page.</p>
+      <div class="impl-meta">
+        <span class="tag">scrna_clustering</span>
+        <span class="status st-not_attempted">not_attempted</span>
+        <span class="chip">4 verification tests</span><span class="chip">verdict: NOT ATTEMPTED</span>
+      </div>
+      
+      <details class="codebox" open>
+        <summary><span>Core implementation · <code>src/method.py</code></span><button class="copy-btn" type="button" data-copy>Copy</button></summary>
+        <pre class="code"><code>&quot;&quot;&quot;Synthetic single-cell RNA-seq normalization, variable-gene selection, k-means clustering
+and Adjusted Rand Index evaluation. Synthetic data only — educational workflow.
+&quot;&quot;&quot;
+from __future__ import annotations
+import numpy as np
+
+
+def make_counts(n_cells=60, n_genes=30, n_types=3, seed=0):
+    rng = np.random.default_rng(seed)
+    types = np.repeat(np.arange(n_types), n_cells // n_types)
+    if len(types) &lt; n_cells:
+        types = np.concatenate([types, [n_types - 1] * (n_cells - len(types))])
+    base = rng.gamma(shape=1.5, scale=2.0, size=(n_cells, n_genes))
+    markers = [0, 1, 2]
+    for c in range(n_cells):
+        t = types[c]
+        base[c, markers[t] * 5: markers[t] * 5 + 5] += 12.0
+    counts = rng.poisson(base).astype(float)
+    return counts, types
+
+
+def normalize_log1p(counts):
+    lib = counts.sum(axis=1, keepdims=True)
+    lib[lib == 0] = 1.0
+    return np.log1p(counts / lib * np.median(lib.sum(axis=1)))
+
+
+def select_variable_genes(X, n_genes=10):
+    var = X.var(axis=0)
+    idx = np.argsort(var)[::-1][:n_genes]
+    return X[:, idx]
+
+
+def kmeans(X, k=3, seed=0, iterations=50):
+    rng = np.random.default_rng(seed)
+    # deterministic k-means++-style init
+    centers = [X[rng.integers(len(X))]]
+    for _ in range(1, k):
+        d = np.min(np.stack([np.sum((X - c) ** 2, axis=1) for c in centers]), axis=0)
+        probs = d / d.sum() if d.sum() &gt; 0 else np.ones(len(X)) / len(X)
+        centers.append(X[rng.choice(len(X), p=probs)])
+    centers = np.array(centers)
+    labels = np.zeros(len(X), dtype=int)
+    for _ in range(iterations):
+        dists = np.stack([np.sum((X - c) ** 2, axis=1) for c in centers], axis=1)
+        new_labels = np.argmin(dists, axis=1)
+        if np.array_equal(new_labels, labels):
+            break
+        labels = new_labels
+        for j in range(k):
+            members = X[labels == j]
+            if len(members):
+                centers[j] = members.mean(axis=0)
+    return labels, centers
+
+
+def adjusted_rand_index(a, b):
+    a = np.asarray(a); b = np.asarray(b)
+    n = len(a)
+    if n &lt; 2:
+        return 1.0
+    comb = lambda x: x * (x - 1) / 2.0
+    # contingency table
+    classes_a = sorted(set(a.tolist())); classes_b = sorted(set(b.tolist()))
+    table = np.array([[np.sum((a == ca) &amp; (b == cb)) for cb in classes_b] for ca in classes_a])
+    sum_ij = float(np.sum(comb(table)))
+    sum_i = float(np.sum(comb(table.sum(axis=1))))
+    sum_j = float(np.sum(comb(table.sum(axis=0))))
+    total = comb(n)
+    expected = sum_i * sum_j / total if total &gt; 0 else 0.0
+    max_index = 0.5 * (sum_i + sum_j)
+    denom = max_index - expected
+    return 1.0 if denom == 0 else (sum_ij - expected) / denom
+
+
+def pipeline(seed=0):
+    counts, types = make_counts(seed=seed)
+    X = normalize_log1p(counts)
+    X = select_variable_genes(X, 10)
+    X = (X - X.mean(axis=0)) / (X.std(axis=0) + 1e-9)
+    labels, _centers = kmeans(X, k=3, seed=seed)
+    return adjusted_rand_index(types, labels), labels, types
+</code></pre>
+      </details>
+      
+      
+      <details class="codebox">
+        <summary><span>Verification tests · <code>tests/test_method.py</code></span><button class="copy-btn" type="button" data-copy>Copy</button></summary>
+        <pre class="code"><code>import sys
+from pathlib import Path
+import numpy as np
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / &quot;src&quot;))
+import method
+
+
+def test_ari_identity_and_permutation():
+    &quot;&quot;&quot;ARI is 1 for identical clusterings, invariant to label permutation, 0 for random-ish&quot;&quot;&quot;
+    a = np.array([0, 0, 1, 1, 2, 2])
+    assert abs(method.adjusted_rand_index(a, a) - 1.0) &lt; 1e-9
+    assert abs(method.adjusted_rand_index(a, np.array([2, 2, 0, 0, 1, 1])) - 1.0) &lt; 1e-9
+    assert method.adjusted_rand_index(a, np.array([0, 1, 0, 1, 0, 1])) &lt; 1.0
+
+
+def test_normalization_and_shapes():
+    &quot;&quot;&quot;Normalized counts are log1p non-negative and have expected shape&quot;&quot;&quot;
+    counts, types = method.make_counts(seed=0)
+    X = method.normalize_log1p(counts)
+    assert X.shape == counts.shape
+    assert np.all(X &gt;= 0)
+    assert len(types) == counts.shape[0]
+
+
+def test_clustering_recovers_planted_cell_types():
+    &quot;&quot;&quot;k-means on variable genes recovers planted cell types (ARI &gt; 0.6)&quot;&quot;&quot;
+    ari, labels, types = method.pipeline(seed=0)
+    assert ari &gt; 0.6
+    assert len(set(labels.tolist())) &lt;= 3
+
+
+def test_pipeline_deterministic_for_seed():
+    &quot;&quot;&quot;Same seed yields identical cluster labels&quot;&quot;&quot;
+    _, l1, _ = method.pipeline(seed=3)
+    _, l2, _ = method.pipeline(seed=3)
+    assert np.array_equal(l1, l2)
+</code></pre>
+      </details>
+      
+      
+      <details class="codebox">
+        <summary><span>Benchmark · <code>benchmark.py</code></span><button class="copy-btn" type="button" data-copy>Copy</button></summary>
+        <pre class="code"><code>import argparse, json, sys
+from pathlib import Path
+import numpy as np
+sys.path.insert(0, &quot;src&quot;)
+import method
+
+def main():
+    ap = argparse.ArgumentParser(); ap.add_argument(&quot;--seeds&quot;, type=int, default=5); ap.add_argument(&quot;--out&quot;, default=&quot;results/measurements.json&quot;)
+    a = ap.parse_args()
+    aris = [method.pipeline(seed=s)[0] for s in range(a.seeds)]
+    out = {&quot;deterministic&quot;: False, &quot;seeds&quot;: list(range(a.seeds)),
+           &quot;measurements&quot;: {
+               &quot;adjusted_rand_index&quot;: {&quot;mean&quot;: float(np.mean(aris)), &quot;std&quot;: float(np.std(aris)), &quot;n&quot;: a.seeds, &quot;deterministic&quot;: False, &quot;aliases&quot;: [&quot;ari&quot;, &quot;clustering accuracy&quot;], &quot;evidence&quot;: &quot;results/measurements.json&quot;}},
+           &quot;properties&quot;: [{&quot;name&quot;: &quot;ari_above_0.6&quot;, &quot;passed&quot;: float(np.mean(aris)) &gt; 0.6}],
+           &quot;missing_inputs&quot;: [&quot;Real public scRNA dataset not downloaded; synthetic count matrix used.&quot;]}
+    Path(a.out).parent.mkdir(parents=True, exist_ok=True)
+    Path(a.out).write_text(json.dumps(out, indent=2))
+if __name__ == &quot;__main__&quot;:
+    main()
+</code></pre>
+      </details>
+      
+      <div class="runrow"><strong>Run it</strong><code>cd 2003-09432 &amp;&amp; PYTHONPATH=src python -m pytest tests -q &amp;&amp; PYTHONPATH=src python benchmark.py --out results/measurements.json</code></div>
+      <p><a class="btn pri" href="/prototypes/2003-09432/">Open full prototype &amp; reproduction report →</a></p>
+      
+
+      
       
       <h2>Buildability analysis</h2>
       <div class="ratings">

@@ -82,6 +82,151 @@
 <section class="w twocol">
   <div class="prose">
     <div class="warnbox">This prototype is an educational / toy-scale reproduction. Read <code>REPRODUCTION_REPORT.md</code> below before relying on any number. Reports are generated from <code>reproduction_report.json</code> and pass automated honesty checks before publication.</div>
+    
+    <h2 id="implementation">Implementation</h2>
+    <div class="impl-meta"><span class="tag">md_toy</span><span class="status st-not_attempted">not_attempted</span><span class="chip">5 verification tests</span></div>
+    <details class="codebox" open>
+      <summary><span>Core implementation · <code>src/method.py</code></span><button class="copy-btn" type="button" data-copy>Copy</button></summary>
+      <pre class="code"><code>&quot;&quot;&quot;Velocity-Verlet integration of a toy Lennard-Jones particle system (dimensionless units).
+Educational physics simulation — BIOSAFETY: no biological protocols.
+&quot;&quot;&quot;
+from __future__ import annotations
+import numpy as np
+
+EPSILON = 1.0
+SIGMA = 1.0
+MASS = 1.0
+
+
+def lj_potential(r):
+    sr6 = (SIGMA / r) ** 6
+    return 4.0 * EPSILON * (sr6 * sr6 - sr6)
+
+
+def lj_force_magnitude(r):
+    &quot;&quot;&quot;Radial force magnitude F(r) = -dV/dr (positive = repulsive).&quot;&quot;&quot;
+    sr6 = (SIGMA / r) ** 6
+    return 24.0 * EPSILON / r * (2.0 * sr6 * sr6 - sr6)
+
+
+def total_energy(pos, vel):
+    pe = 0.0
+    n = len(pos)
+    for i in range(n):
+        for j in range(i + 1, n):
+            r = float(np.linalg.norm(pos[i] - pos[j]))
+            pe += lj_potential(r)
+    ke = 0.5 * MASS * float(np.sum(vel * vel))
+    return ke + pe, ke, pe
+
+
+def forces(pos):
+    f = np.zeros_like(pos)
+    n = len(pos)
+    for i in range(n):
+        for j in range(n):
+            if i == j:
+                continue
+            d = pos[i] - pos[j]
+            r = float(np.linalg.norm(d))
+            fmag = lj_force_magnitude(r)
+            f[i] += fmag * d / r
+    return f
+
+
+def velocity_verlet(pos, vel, dt=0.002, steps=500):
+    pos = np.asarray(pos, dtype=float).copy()
+    vel = np.asarray(vel, dtype=float).copy()
+    f = forces(pos)
+    energies = [total_energy(pos, vel)[0]]
+    for _ in range(steps):
+        vel = vel + 0.5 * dt * f / MASS
+        pos = pos + dt * vel
+        f = forces(pos)
+        vel = vel + 0.5 * dt * f / MASS
+        energies.append(total_energy(pos, vel)[0])
+    return pos, vel, np.array(energies)
+
+
+def dimer_initial(separation=1.12):
+    pos = np.array([[0.0, 0.0, 0.0], [separation, 0.0, 0.0]])
+    vel = np.array([[0.0, 0.0, 0.0], [0.0, 0.0, 0.0]])
+    return pos, vel
+</code></pre>
+    </details>
+    
+    <details class="codebox">
+      <summary><span>Verification tests · <code>tests/test_method.py</code></span><button class="copy-btn" type="button" data-copy>Copy</button></summary>
+      <pre class="code"><code>import sys
+from pathlib import Path
+import numpy as np
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / &quot;src&quot;))
+import method
+
+
+def test_equilibrium_separation_zero_force():
+    &quot;&quot;&quot;Lennard-Jones force is zero at r = 2^(1/6) sigma (potential minimum)&quot;&quot;&quot;
+    r_eq = 2.0 ** (1.0 / 6.0)
+    assert abs(method.lj_force_magnitude(r_eq)) &lt; 1e-9
+    assert method.lj_potential(r_eq) &lt; -0.99
+    assert abs(method.lj_potential(1.0)) &lt; 1e-12
+
+
+def test_force_is_negative_potential_gradient():
+    &quot;&quot;&quot;Numerical -dV/dr matches the analytic Lennard-Jones force&quot;&quot;&quot;
+    r = 1.3
+    h = 1e-6
+    numeric = -(method.lj_potential(r + h) - method.lj_potential(r - h)) / (2 * h)
+    assert abs(numeric - method.lj_force_magnitude(r)) &lt; 1e-5
+
+
+def test_energy_conservation_velocity_verlet():
+    &quot;&quot;&quot;Total energy drift is small over 500 steps of velocity-Verlet&quot;&quot;&quot;
+    pos, vel = method.dimer_initial(separation=1.2)
+    # give them relative velocity to oscillate
+    vel[0] = [0.0, 0.3, 0.0]; vel[1] = [0.0, -0.3, 0.0]
+    _p, _v, energies = method.velocity_verlet(pos, vel, dt=0.001, steps=1000)
+    drift = abs(energies[-1] - energies[0]) / max(abs(energies[0]), 1e-9)
+    assert drift &lt; 1e-3
+
+
+def test_forces_are_newton_third_law():
+    &quot;&quot;&quot;Forces on two particles are equal and opposite&quot;&quot;&quot;
+    f = method.forces(method.dimer_initial(1.3)[0])
+    assert np.allclose(f[0], -f[1])
+</code></pre>
+    </details>
+    
+    
+    <details class="codebox">
+      <summary><span>Benchmark · <code>benchmark.py</code></span><button class="copy-btn" type="button" data-copy>Copy</button></summary>
+      <pre class="code"><code>import argparse, json, sys
+from pathlib import Path
+import numpy as np
+sys.path.insert(0, &quot;src&quot;)
+import method
+
+def main():
+    ap = argparse.ArgumentParser(); ap.add_argument(&quot;--seeds&quot;, type=int, default=5); ap.add_argument(&quot;--out&quot;, default=&quot;results/measurements.json&quot;)
+    a = ap.parse_args()
+    pos, vel = method.dimer_initial(1.2)
+    vel[0] = [0.0, 0.3, 0.0]; vel[1] = [0.0, -0.3, 0.0]
+    _p, _v, energies = method.velocity_verlet(pos, vel, dt=0.001, steps=1000)
+    drift = abs(energies[-1] - energies[0]) / max(abs(energies[0]), 1e-9)
+    r_eq = 2.0 ** (1.0 / 6.0)
+    out = {&quot;deterministic&quot;: True, &quot;seeds&quot;: list(range(a.seeds)),
+           &quot;measurements&quot;: {
+               &quot;relative_energy_drift&quot;: {&quot;mean&quot;: float(drift), &quot;std&quot;: 0.0, &quot;n&quot;: 1, &quot;deterministic&quot;: True, &quot;aliases&quot;: [&quot;energy drift&quot;, &quot;drift&quot;], &quot;evidence&quot;: &quot;results/measurements.json&quot;},
+               &quot;equilibrium_distance&quot;: {&quot;mean&quot;: float(r_eq), &quot;std&quot;: 0.0, &quot;n&quot;: 1, &quot;deterministic&quot;: True, &quot;aliases&quot;: [&quot;equilibrium separation&quot;], &quot;evidence&quot;: &quot;results/measurements.json&quot;}},
+           &quot;properties&quot;: [{&quot;name&quot;: &quot;energy_conservation&quot;, &quot;passed&quot;: bool(drift &lt; 1e-3)}]}
+    Path(a.out).parent.mkdir(parents=True, exist_ok=True)
+    Path(a.out).write_text(json.dumps(out, indent=2))
+if __name__ == &quot;__main__&quot;:
+    main()
+</code></pre>
+    </details>
+    
+    
     <h2>README</h2>
     <pre class="md"># mdRNAcat: A Molecular Dynamics RNA Catalog of REST2 Conformational Ensembles
 

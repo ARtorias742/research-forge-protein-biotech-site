@@ -139,3 +139,16 @@
     document.querySelectorAll(".reveal").forEach((el) => el.classList.add("in"));
   }
 })();
+
+// Copy-to-clipboard for implementation code blocks
+document.addEventListener("click", (e) => {
+  const btn = e.target.closest && e.target.closest("[data-copy]");
+  if (!btn) return;
+  const box = btn.closest(".codebox");
+  const code = box ? box.querySelector("pre.code") : null;
+  if (!code) return;
+  const text = code.textContent || "";
+  const done = () => { const old = btn.textContent; btn.textContent = "Copied ✓"; setTimeout(() => { btn.textContent = old; }, 1400); };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done).catch(() => {});
+  else { const ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); done(); } catch (err) {} ta.remove(); }
+});

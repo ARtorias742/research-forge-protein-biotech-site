@@ -3,7 +3,7 @@
   "domain": "protein-biotech",
   "description": "Protein science and biotechnology: structure prediction, protein language models, protein design, docking and drug discovery, genomics, molecular dynamics, synthetic biology, single-cell analysis and lab automation.",
   "updated": "2026-12-21",
-  "build": "2026-12-21T09:13:37.177503+00:00",
+  "build": "2026-12-21T10:36:21.175352+00:00",
   "counts": {
     "papers": 22,
     "topics": 9,

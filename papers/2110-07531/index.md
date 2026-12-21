@@ -45,5 +45,5 @@ Messenger RNA-based medicines hold immense potential, as evidenced by their rapi
 ## Prototype
 
 - Status: **failed** · Template: `secondary_structure`
-- [Prototype page](/prototypes/2110-07531/index.md)
-- [REPRODUCTION_REPORT.md](/prototypes/2110-07531/index.md#reproduction-report)
+- [Prototype page](/research-forge-protein-biotech-site/prototypes/2110-07531/index.md)
+- [REPRODUCTION_REPORT.md](/research-forge-protein-biotech-site/prototypes/2110-07531/index.md#reproduction-report)

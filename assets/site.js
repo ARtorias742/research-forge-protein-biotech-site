@@ -71,6 +71,7 @@
   }
 
   // Command palette search
+  const RF_BASE = document.querySelector('meta[name="rf-base"]')?.content || "";
   const dialog = document.getElementById("searchDialog");
   const input = document.getElementById("searchInput");
   const results = document.getElementById("searchResults");
@@ -83,7 +84,7 @@
     input?.focus();
     if (!index) {
       try {
-        index = await fetch("/api/v1/search.json").then((r) => r.json());
+        index = await fetch(`${RF_BASE}/api/v1/search.json`).then((r) => r.json());
         const papers = (index.papers || []).map((p) => ({ kind: "Paper", title: p.title, sub: (p.topics || []).join(", "), url: p.url, hay: `${p.title} ${p.abstract} ${(p.topics || []).join(" ")}` }));
         const topics = (index.topics || []).map((t) => ({ kind: "Topic", title: t.name, sub: "Taxonomy", url: t.url, hay: t.name }));
         const protos = (index.prototypes || []).map((p) => ({ kind: "Prototype", title: p.title, sub: p.status, url: p.url, hay: `${p.title} ${p.status}` }));

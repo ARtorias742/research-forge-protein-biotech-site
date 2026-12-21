@@ -40,5 +40,5 @@ Predicting the biophysical and functional properties of proteins is essential fo
 ## Prototype
 
 - Status: **not_attempted** · Template: `sequence_embedding_property`
-- [Prototype page](/prototypes/2410-08355/index.md)
-- [REPRODUCTION_REPORT.md](/prototypes/2410-08355/index.md#reproduction-report)
+- [Prototype page](/research-forge-protein-biotech-site/prototypes/2410-08355/index.md)
+- [REPRODUCTION_REPORT.md](/research-forge-protein-biotech-site/prototypes/2410-08355/index.md#reproduction-report)

@@ -4,7 +4,7 @@
     {
       "id": "2410.08355",
       "title": "Metalic: Meta-Learning In-Context with Protein Language Models",
-      "url": "/papers/2410-08355/",
+      "url": "/research-forge-protein-biotech-site/papers/2410-08355/",
       "topics": [
         "protein-language-models",
         "protein-design",
@@ -17,7 +17,7 @@
     {
       "id": "2610.35204",
       "title": "mdRNAcat: A Molecular Dynamics RNA Catalog of REST2 Conformational Ensembles",
-      "url": "/papers/2610-35204/",
+      "url": "/research-forge-protein-biotech-site/papers/2610-35204/",
       "topics": [
         "molecular-dynamics",
         "genomics"
@@ -29,7 +29,7 @@
     {
       "id": "2402.05856",
       "title": "Structure-Informed Protein Language Model",
-      "url": "/papers/2402-05856/",
+      "url": "/research-forge-protein-biotech-site/papers/2402-05856/",
       "topics": [
         "protein-language-models",
         "structure-prediction",
@@ -42,7 +42,7 @@
     {
       "id": "2003.09432",
       "title": "Distinguishing Cell Phenotype Using Cell Epigenotype",
-      "url": "/papers/2003-09432/",
+      "url": "/research-forge-protein-biotech-site/papers/2003-09432/",
       "topics": [
         "single-cell-analysis"
       ],
@@ -53,7 +53,7 @@
     {
       "id": "1508.06916",
       "title": "Nucleosome positioning: resources and tools online",
-      "url": "/papers/1508-06916/",
+      "url": "/research-forge-protein-biotech-site/papers/1508-06916/",
       "topics": [
         "genomics",
         "single-cell-analysis"
@@ -65,7 +65,7 @@
     {
       "id": "2506.22901",
       "title": "Missing-Modality-Aware Graph Neural Network for Cancer Classification",
-      "url": "/papers/2506-22901/",
+      "url": "/research-forge-protein-biotech-site/papers/2506-22901/",
       "topics": [
         "structure-prediction"
       ],
@@ -76,7 +76,7 @@
     {
       "id": "2312.17495",
       "title": "Integrating Chemical Language and Molecular Graph in Multimodal Fused Deep Learning for Drug Property Prediction",
-      "url": "/papers/2312-17495/",
+      "url": "/research-forge-protein-biotech-site/papers/2312-17495/",
       "topics": [
         "docking-drug-discovery",
         "structure-prediction",
@@ -89,7 +89,7 @@
     {
       "id": "2312.01272",
       "title": "Multiscale Topology in Interactomic Network: From Transcriptome to Antiaddiction Drug Repurposing",
-      "url": "/papers/2312-01272/",
+      "url": "/research-forge-protein-biotech-site/papers/2312-01272/",
       "topics": [
         "docking-drug-discovery",
         "synthetic-biology",
@@ -102,7 +102,7 @@
     {
       "id": "2412.13722",
       "title": "Data-driven Discovery of Biophysical T Cell Receptor Co-specificity Rules",
-      "url": "/papers/2412-13722/",
+      "url": "/research-forge-protein-biotech-site/papers/2412-13722/",
       "topics": [
         "docking-drug-discovery"
       ],
@@ -113,7 +113,7 @@
     {
       "id": "1911.07125",
       "title": "Opportunities for artificial intelligence in advancing precision medicine",
-      "url": "/papers/1911-07125/",
+      "url": "/research-forge-protein-biotech-site/papers/1911-07125/",
       "topics": [
         "genomics",
         "single-cell-analysis",
@@ -127,7 +127,7 @@
     {
       "id": "2403.01078",
       "title": "$Γ$-VAE: Curvature regularized variational autoencoders for uncovering emergent low dimensional geometric structure in high dimensional data",
-      "url": "/papers/2403-01078/",
+      "url": "/research-forge-protein-biotech-site/papers/2403-01078/",
       "topics": [
         "genomics",
         "single-cell-analysis"
@@ -139,7 +139,7 @@
     {
       "id": "1004.5514",
       "title": "Statistical-mechanical lattice models for protein-DNA binding in chromatin",
-      "url": "/papers/1004-5514/",
+      "url": "/research-forge-protein-biotech-site/papers/1004-5514/",
       "topics": [
         "genomics",
         "docking-drug-discovery",
@@ -152,7 +152,7 @@
     {
       "id": "2110.07531",
       "title": "Deep learning models for predicting RNA degradation via dual crowdsourcing",
-      "url": "/papers/2110-07531/",
+      "url": "/research-forge-protein-biotech-site/papers/2110-07531/",
       "topics": [
         "docking-drug-discovery",
         "genomics",
@@ -165,7 +165,7 @@
     {
       "id": "2201.00889",
       "title": "Biased Hypothesis Formation From Projection Pursuit",
-      "url": "/papers/2201-00889/",
+      "url": "/research-forge-protein-biotech-site/papers/2201-00889/",
       "topics": [
         "molecular-dynamics",
         "structure-prediction",
@@ -178,7 +178,7 @@
     {
       "id": "2505.11610",
       "title": "Foundation Models for AI-Enabled Biological Design",
-      "url": "/papers/2505-11610/",
+      "url": "/research-forge-protein-biotech-site/papers/2505-11610/",
       "topics": [
         "docking-drug-discovery",
         "protein-design"
@@ -190,7 +190,7 @@
     {
       "id": "2104.04883",
       "title": "Graph Representation Learning in Biomedicine",
-      "url": "/papers/2104-04883/",
+      "url": "/research-forge-protein-biotech-site/papers/2104-04883/",
       "topics": [
         "genomics",
         "structure-prediction",
@@ -203,7 +203,7 @@
     {
       "id": "2107.08987",
       "title": "Analysis of training and seed bias in small molecules generated with a conditional graph-based variational autoencoder -- Insights for practical AI-driven molecule generation",
-      "url": "/papers/2107-08987/",
+      "url": "/research-forge-protein-biotech-site/papers/2107-08987/",
       "topics": [
         "docking-drug-discovery"
       ],
@@ -214,7 +214,7 @@
     {
       "id": "2211.03208",
       "title": "Recent Developments in Structure-Based Virtual Screening Approaches",
-      "url": "/papers/2211-03208/",
+      "url": "/research-forge-protein-biotech-site/papers/2211-03208/",
       "topics": [
         "docking-drug-discovery",
         "lab-automation"
@@ -226,7 +226,7 @@
     {
       "id": "2012.04035",
       "title": "ATOM3D: Tasks On Molecules in Three Dimensions",
-      "url": "/papers/2012-04035/",
+      "url": "/research-forge-protein-biotech-site/papers/2012-04035/",
       "topics": [
         "structure-prediction",
         "docking-drug-discovery",
@@ -240,7 +240,7 @@
     {
       "id": "2512.22820",
       "title": "Epigenetic state encodes locus-specific chromatin mechanics",
-      "url": "/papers/2512-22820/",
+      "url": "/research-forge-protein-biotech-site/papers/2512-22820/",
       "topics": [
         "molecular-dynamics",
         "structure-prediction",
@@ -254,7 +254,7 @@
     {
       "id": "2601.16151",
       "title": "In vitro binding energies capture Klf4 occupancy across the human genome",
-      "url": "/papers/2601-16151/",
+      "url": "/research-forge-protein-biotech-site/papers/2601-16151/",
       "topics": [
         "genomics",
         "docking-drug-discovery"
@@ -266,7 +266,7 @@
     {
       "id": "1007.4521",
       "title": "Rules for biological regulation based on error minimization",
-      "url": "/papers/1007-4521/",
+      "url": "/research-forge-protein-biotech-site/papers/1007-4521/",
       "topics": [
         "genomics",
         "structure-prediction"
@@ -280,78 +280,78 @@
     {
       "id": "structure-prediction",
       "name": "Structure Prediction",
-      "url": "/topics/structure-prediction/"
+      "url": "/research-forge-protein-biotech-site/topics/structure-prediction/"
     },
     {
       "id": "protein-language-models",
       "name": "Protein Language Models",
-      "url": "/topics/protein-language-models/"
+      "url": "/research-forge-protein-biotech-site/topics/protein-language-models/"
     },
     {
       "id": "protein-design",
       "name": "Protein Design",
-      "url": "/topics/protein-design/"
+      "url": "/research-forge-protein-biotech-site/topics/protein-design/"
     },
     {
       "id": "docking-drug-discovery",
       "name": "Docking & Drug Discovery",
-      "url": "/topics/docking-drug-discovery/"
+      "url": "/research-forge-protein-biotech-site/topics/docking-drug-discovery/"
     },
     {
       "id": "genomics",
       "name": "Genomics",
-      "url": "/topics/genomics/"
+      "url": "/research-forge-protein-biotech-site/topics/genomics/"
     },
     {
       "id": "molecular-dynamics",
       "name": "Molecular Dynamics",
-      "url": "/topics/molecular-dynamics/"
+      "url": "/research-forge-protein-biotech-site/topics/molecular-dynamics/"
     },
     {
       "id": "synthetic-biology",
       "name": "Synthetic Biology",
-      "url": "/topics/synthetic-biology/"
+      "url": "/research-forge-protein-biotech-site/topics/synthetic-biology/"
     },
     {
       "id": "single-cell-analysis",
       "name": "Single-Cell Analysis",
-      "url": "/topics/single-cell-analysis/"
+      "url": "/research-forge-protein-biotech-site/topics/single-cell-analysis/"
     },
     {
       "id": "lab-automation",
       "name": "Lab Automation",
-      "url": "/topics/lab-automation/"
+      "url": "/research-forge-protein-biotech-site/topics/lab-automation/"
     }
   ],
   "prototypes": [
     {
       "slug": "2410-08355",
       "title": "Metalic: Meta-Learning In-Context with Protein Language Models",
-      "url": "/prototypes/2410-08355/",
+      "url": "/research-forge-protein-biotech-site/prototypes/2410-08355/",
       "status": "not_attempted"
     },
     {
       "slug": "2610-35204",
       "title": "mdRNAcat: A Molecular Dynamics RNA Catalog of REST2 Conformational Ensembles",
-      "url": "/prototypes/2610-35204/",
+      "url": "/research-forge-protein-biotech-site/prototypes/2610-35204/",
       "status": "not_attempted"
     },
     {
       "slug": "2003-09432",
       "title": "Distinguishing Cell Phenotype Using Cell Epigenotype",
-      "url": "/prototypes/2003-09432/",
+      "url": "/research-forge-protein-biotech-site/prototypes/2003-09432/",
       "status": "not_attempted"
     },
     {
       "slug": "2312-17495",
       "title": "Integrating Chemical Language and Molecular Graph in Multimodal Fused Deep Learning for Drug Property Prediction",
-      "url": "/prototypes/2312-17495/",
+      "url": "/research-forge-protein-biotech-site/prototypes/2312-17495/",
       "status": "not_attempted"
     },
     {
       "slug": "2110-07531",
       "title": "Deep learning models for predicting RNA degradation via dual crowdsourcing",
-      "url": "/prototypes/2110-07531/",
+      "url": "/research-forge-protein-biotech-site/prototypes/2110-07531/",
       "status": "failed"
     }
   ]

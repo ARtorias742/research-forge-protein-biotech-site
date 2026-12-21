@@ -1,6 +1,6 @@
 # Prototype: Deep learning models for predicting RNA degradation via dual crowdsourcing
 
-- Paper: [paper page](/papers/2110-07531/index.md)
+- Paper: [paper page](/research-forge-protein-biotech-site/papers/2110-07531/index.md)
 - Template: `secondary_structure`
 - Reproduction status: **failed**
 - Difficulty: 3/5 · Application potential: 4/5

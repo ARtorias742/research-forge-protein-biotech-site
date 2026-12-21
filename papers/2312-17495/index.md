@@ -38,5 +38,5 @@ Accurately predicting molecular properties is a challenging but essential task i
 ## Prototype
 
 - Status: **not_attempted** · Template: `ligand_property`
-- [Prototype page](/prototypes/2312-17495/index.md)
-- [REPRODUCTION_REPORT.md](/prototypes/2312-17495/index.md#reproduction-report)
+- [Prototype page](/research-forge-protein-biotech-site/prototypes/2312-17495/index.md)
+- [REPRODUCTION_REPORT.md](/research-forge-protein-biotech-site/prototypes/2312-17495/index.md#reproduction-report)

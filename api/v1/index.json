@@ -3,7 +3,7 @@
   "domain": "protein-biotech",
   "description": "Protein science and biotechnology: structure prediction, protein language models, protein design, docking and drug discovery, genomics, molecular dynamics, synthetic biology, single-cell analysis and lab automation.",
   "updated": "2026-12-21",
-  "build": "2026-12-21T08:52:06.218986+00:00",
+  "build": "2026-12-21T09:02:28.862779+00:00",
   "counts": {
     "papers": 22,
     "topics": 9,
@@ -12,15 +12,15 @@
     "repos": 3
   },
   "endpoints": {
-    "papers": "/api/v1/papers.json",
-    "topics": "/api/v1/topics.json",
-    "prototypes": "/api/v1/prototypes.json",
-    "issues": "/api/v1/issues.json",
-    "search": "/api/v1/search.json",
-    "library": "/api/v1/library.json"
+    "papers": "/research-forge-protein-biotech-site/api/v1/papers.json",
+    "topics": "/research-forge-protein-biotech-site/api/v1/topics.json",
+    "prototypes": "/research-forge-protein-biotech-site/api/v1/prototypes.json",
+    "issues": "/research-forge-protein-biotech-site/api/v1/issues.json",
+    "search": "/research-forge-protein-biotech-site/api/v1/search.json",
+    "library": "/research-forge-protein-biotech-site/api/v1/library.json"
   },
-  "llms": "/llms.txt",
-  "rss": "/feed.xml",
-  "sitemap": "/sitemap.xml",
+  "llms": "/research-forge-protein-biotech-site/llms.txt",
+  "rss": "/research-forge-protein-biotech-site/feed.xml",
+  "sitemap": "/research-forge-protein-biotech-site/sitemap.xml",
   "markdown_convention": "Append index.md to any page route for the Markdown twin."
 }

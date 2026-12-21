@@ -1,6 +1,6 @@
 # Prototype: Metalic: Meta-Learning In-Context with Protein Language Models
 
-- Paper: [paper page](/papers/2410-08355/index.md)
+- Paper: [paper page](/research-forge-protein-biotech-site/papers/2410-08355/index.md)
 - Template: `sequence_embedding_property`
 - Reproduction status: **not_attempted**
 - Difficulty: 1/5 · Application potential: 5/5

@@ -1,6 +1,6 @@
 # Prototype: Integrating Chemical Language and Molecular Graph in Multimodal Fused Deep Learning for Drug Property Prediction
 
-- Paper: [paper page](/papers/2312-17495/index.md)
+- Paper: [paper page](/research-forge-protein-biotech-site/papers/2312-17495/index.md)
 - Template: `ligand_property`
 - Reproduction status: **not_attempted**
 - Difficulty: 4/5 · Application potential: 4/5

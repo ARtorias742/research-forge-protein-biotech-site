@@ -1,6 +1,6 @@
 # Prototype: Distinguishing Cell Phenotype Using Cell Epigenotype
 
-- Paper: [paper page](/papers/2003-09432/index.md)
+- Paper: [paper page](/research-forge-protein-biotech-site/papers/2003-09432/index.md)
 - Template: `scrna_clustering`
 - Reproduction status: **not_attempted**
 - Difficulty: 4/5 · Application potential: 4/5

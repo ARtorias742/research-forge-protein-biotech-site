@@ -1,6 +1,6 @@
 # Prototype: mdRNAcat: A Molecular Dynamics RNA Catalog of REST2 Conformational Ensembles
 
-- Paper: [paper page](/papers/2610-35204/index.md)
+- Paper: [paper page](/research-forge-protein-biotech-site/papers/2610-35204/index.md)
 - Template: `md_toy`
 - Reproduction status: **not_attempted**
 - Difficulty: 3/5 · Application potential: 4/5

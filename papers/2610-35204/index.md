@@ -44,5 +44,5 @@ Learning molecular models of RNA requires simulation data that capture conformat
 ## Prototype
 
 - Status: **not_attempted** · Template: `md_toy`
-- [Prototype page](/prototypes/2610-35204/index.md)
-- [REPRODUCTION_REPORT.md](/prototypes/2610-35204/index.md#reproduction-report)
+- [Prototype page](/research-forge-protein-biotech-site/prototypes/2610-35204/index.md)
+- [REPRODUCTION_REPORT.md](/research-forge-protein-biotech-site/prototypes/2610-35204/index.md#reproduction-report)

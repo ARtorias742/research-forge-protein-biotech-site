@@ -38,5 +38,5 @@ The relationship between microscopic observations and macroscopic behavior is a 
 ## Prototype
 
 - Status: **not_attempted** · Template: `scrna_clustering`
-- [Prototype page](/prototypes/2003-09432/index.md)
-- [REPRODUCTION_REPORT.md](/prototypes/2003-09432/index.md#reproduction-report)
+- [Prototype page](/research-forge-protein-biotech-site/prototypes/2003-09432/index.md)
+- [REPRODUCTION_REPORT.md](/research-forge-protein-biotech-site/prototypes/2003-09432/index.md#reproduction-report)
